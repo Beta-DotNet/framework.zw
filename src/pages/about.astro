@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AboutView from '@/components/views/AboutView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="About Us"
+  description="Frameworkz — established in 2026 as Zimbabwe's online-first custom wooden framing studio. Learn about our mission, vision and values."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <AboutView locale={locale} />
+</BaseLayout>

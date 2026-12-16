@@ -1,0 +1,50 @@
+---
+import { getDict } from '@/i18n';
+import type { Locale } from '@/i18n/routes';
+import CorporateQuoteForm from '@/components/CorporateQuoteForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+
+const audiences = isSn
+  ? ['Makambani neMahofisi', 'Zvikoro neMayunivhesiti', 'Machechi', 'Makirabhu eMitambo', 'Vatori veMifananidzo', 'Vashongedzi veDzimba', 'Varongi veZviitiko', 'Masangano']
+  : ['Companies & Corporate Offices', 'Schools & Universities', 'Churches', 'Sports Clubs', 'Photographers', 'Interior Designers', 'Event Organisers', 'Institutions'];
+---
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">{t.corporate.eyebrow}</p>
+    <h1>{t.corporate.title}</h1>
+    <p class="lead" style="max-width: 62ch;">{t.corporate.subtitle}</p>
+
+    <div class="audience-chips" style="margin-block: 1.5rem 2.25rem;">
+      {audiences.map((aud) => (
+        <span class="badge">{aud}</span>
+      ))}
+    </div>
+
+    <div class="grid grid--2" style="margin-bottom: 2.5rem;">
+      {t.corporate.benefits.map((b, i) => (
+        <div class="card card--cream">
+          <span class="eyebrow" style="margin-bottom: 0;">0{i + 1}</span>
+          <p style="font-weight: 500;">{b}</p>
+        </div>
+      ))}
+    </div>
+
+    <CorporateQuoteForm locale={locale} />
+  </div>
+</section>
+
+<style>
+  .audience-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+</style>

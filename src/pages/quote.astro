@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuoteStudio from '@/components/QuoteStudio.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Request a Quote"
+  description="Upload artwork for a local live preview, choose A4–A0 or custom dimensions, frame finish, and mat, then send your quotation request via WhatsApp."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <QuoteStudio locale={locale} />
+</BaseLayout>

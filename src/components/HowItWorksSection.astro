@@ -1,0 +1,80 @@
+---
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+  showCta?: boolean;
+}
+
+const { locale, showCta = true } = Astro.props;
+const t = getDict(locale);
+---
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{t.home.howEyebrow}</p>
+        <h2>{t.home.howTitle}</h2>
+      </div>
+      {showCta && (
+        <a class="btn btn--secondary" href={getRoute('howItWorks', locale)}>
+          {t.cta.howItWorks}
+        </a>
+      )}
+    </div>
+
+    <ol class="steps-grid">
+      {t.howItWorksSteps.map((s) => (
+        <li class="card step-card">
+          <span class="step-num" aria-hidden="true">{s.step}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .steps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+
+  .step-card {
+    position: relative;
+  }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-walnut);
+    line-height: 1;
+  }
+
+  .step-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .step-card p {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+</style>

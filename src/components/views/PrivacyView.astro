@@ -1,0 +1,103 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isSn = locale === 'sn';
+---
+
+<section class="section">
+  <div class="container container--narrow legal-doc">
+    <p class="eyebrow">Privacy &amp; Data Protection (Zimbabwe)</p>
+    <h1>{isSn ? 'Privacy Notice (Draft — English Legal Text Pending Shona Review)' : 'Privacy Notice (Pre-Launch Draft)'}</h1>
+
+    {isSn && (
+      <div class="callout callout--warning" style="margin-bottom: 1.5rem;">
+        <strong>Chiziviso Chemutemo (Rule 19 / FR-06):</strong> Mashoko emutemo eChishona haasati aongororwa nenyanzvi yemutauro kana gweta, naizvozvo hazvibvumirwi kubudisa mutemo weChishona usina kuongororwa. Pazasi pane chinyorwa cheChirungu chakamirira kutenderwa.
+      </div>
+    )}
+
+    <div class="callout callout--warning" style="margin-bottom: 2rem;">
+      <strong>LAUNCH BLOCKER — STATUTORY CONTROLLER DETAILS REQUIRED (OD-01, OD-02, OD-03, OD-12):</strong>
+      <p style="margin-top: 0.45rem;">
+        Under Zimbabwe’s <em>Cyber and Data Protection Act [Chapter 12:07]</em>, <em>Statutory Instrument 155 of 2024</em>, and <em>POTRAZ CDPG 7 of 2025 (MSME Guidelines)</em>, this notice must not be treated as final legal compliance until the business owner confirms and populates the verified statutory items below.
+      </p>
+    </div>
+
+    <article class="card legal-card">
+      <h2>1. Data Controller Identity &amp; Contact</h2>
+      <ul>
+        <li><strong>Trading Name:</strong> {SITE_CONFIG.brandName}</li>
+        <li><strong>Legal Controller Name:</strong> {SITE_CONFIG.legalLaunchGates.controllerName}</li>
+        <li><strong>Registered / Legal Address:</strong> {SITE_CONFIG.legalLaunchGates.controllerAddress}</li>
+        <li><strong>Privacy &amp; Data-Subject Rights Contact:</strong> {SITE_CONFIG.legalLaunchGates.privacyContact}</li>
+        <li><strong>WhatsApp Business Channel:</strong> {SITE_CONFIG.whatsapp.displayNumber}</li>
+      </ul>
+      <p class="field__hint">
+        Note: Vassan Building, Harare CBD is an arranged order collection point only and must not be represented as Frameworkz’s registered legal address unless separately confirmed.
+      </p>
+
+      <h2>2. How This MVP Website Processes Information</h2>
+      <ul>
+        <li><strong>No Server-Side Customer Database:</strong> In the zero-budget MVP, Quote Studio and the For Businesses brief compose your enquiry locally in your web browser. Frameworkz does not store quote submissions, phone numbers, or customer photos on website servers.</li>
+        <li><strong>No Direct Website File Uploads:</strong> Reference images are never uploaded to this website; you choose whether to attach photos inside your WhatsApp conversation.</li>
+        <li><strong>No Third-Party Analytics or Ad Trackers:</strong> Third-party analytics and advertising trackers are disabled by default until privacy, processor, and cross-border assessments are approved.</li>
+      </ul>
+
+      <h2>3. Purpose &amp; Lawful Processing (WhatsApp &amp; Enquiries)</h2>
+      <p>
+        When you choose to message Frameworkz via WhatsApp ({SITE_CONFIG.whatsapp.displayNumber}), personal information you provide (such as name, telephone number, town/delivery destination, item specifications, and reference photographs) is processed solely to prepare your quotation, verify payments, manufacture your frame, and coordinate collection or delivery. Marketing permission is kept separate from quotation requests.
+      </p>
+
+      <h2>4. Processors &amp; Cross-Border Transfers</h2>
+      <p>
+        Frameworkz uses WhatsApp as its primary communication channel and static web hosting / public-content workflows. Before full commercial launch, the owner must confirm the complete processor list, data storage locations, Data Processing Agreements, POTRAZ MSME under-50 or Tier licensing status, DPO applicability, and any required POTRAZ cross-border transfer notifications.
+      </p>
+
+      <h2>5. Retention &amp; Data-Subject Rights</h2>
+      <p>
+        Under the Cyber and Data Protection Act [Chapter 12:07], you have the right to be informed, request access to personal information held about you, object to processing (including direct marketing), and request correction or deletion of false or misleading personal data. Contact details for exercising these rights will be published upon completion of OD-01.
+      </p>
+
+      <div style="margin-top: 1rem;">
+        <a class="btn btn--secondary btn--sm" href={getRoute('terms', locale)}>
+          View Terms &amp; Conditions
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .legal-card {
+    gap: 0.9rem;
+  }
+
+  .legal-card h2 {
+    font-size: 1.45rem;
+    margin-top: 0.85rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .legal-card h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-card ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .legal-card p {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+</style>

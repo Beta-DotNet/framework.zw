@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HowItWorksView from '@/components/views/HowItWorksView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="How It Works"
+  description="From quotation request to finished frame — the complete Frameworkz ordering process, deposit structure, production timeline, and collection or delivery."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <HowItWorksView locale={locale} />
+</BaseLayout>

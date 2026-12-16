@@ -1,0 +1,105 @@
+---
+import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/site';
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+const waHref = buildWhatsAppUrl(
+  isSn
+    ? 'Mhoro Frameworkz, ndinoda kubata nemi nezvekufurema.'
+    : 'Hello Frameworkz, I would like to discuss a custom framing order.',
+);
+---
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">{t.contact.eyebrow}</p>
+    <h1>{t.contact.title}</h1>
+    <p class="lead" style="max-width: 60ch;">{t.contact.subtitle}</p>
+
+    <div class="grid grid--3 contact-methods" style="margin-top: 2rem;">
+      <article class="card">
+        <span class="badge">Primary Channel</span>
+        <h2>WhatsApp &amp; Telephone</h2>
+        <p style="font-size: 1.4rem; font-family: var(--font-display); font-weight: 700;">
+          {SITE_CONFIG.whatsapp.displayNumber}
+        </p>
+        <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+          {isSn
+            ? 'Tumira mibvunzo yako, saizi, kana mifananidzo paWhatsApp kuti uwane rubatsiro nekukasika.'
+            : 'Send measurements, framing questions, and reference photos directly on WhatsApp.'}
+        </p>
+        <a class="btn btn--whatsapp" href={waHref} target="_blank" rel="noopener noreferrer" style="margin-top: auto;">
+          {t.cta.whatsappLabel}
+        </a>
+        <p style="font-size: var(--text-xs); color: var(--color-ink-subtle); margin-top: 0.4rem;">
+          {isSn
+            ? `Kana link ikatadza kuvhurika, nyora nhamba ${SITE_CONFIG.whatsapp.displayNumber} (+263 71 924 5537) muWhatsApp kana kufona.`
+            : `Fallback: save ${SITE_CONFIG.whatsapp.displayNumber} (+263 71 924 5537) in your contacts to message or call directly.`}
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="badge">Social Showcase</span>
+        <h2>Instagram</h2>
+        <p style="font-size: 1.4rem; font-family: var(--font-display); font-weight: 700;">
+          {SITE_CONFIG.instagram.handle}
+        </p>
+        <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+          {isSn
+            ? 'Ona zvirongwa zvedu zveFrame It Friday, Behind the Frame, neClient Camera.'
+            : 'Follow Frame It Friday, Behind the Frame, Frame Guide, and Client Camera highlights.'}
+        </p>
+        <a
+          class="btn btn--secondary"
+          href={SITE_CONFIG.instagram.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          style="margin-top: auto;"
+        >
+          Open Instagram
+        </a>
+      </article>
+
+      <article class="card">
+        <span class="badge">{isSn ? 'Kutora Nekuronga Chete' : 'Arranged Collection Only'}</span>
+        <h2>{SITE_CONFIG.collection.locationName}</h2>
+        <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+          {isSn
+            ? 'Frameworkz inoshanda paonline uye haina chitoro chekupinda chero nguva. Kutora kunorongwa paVassan Building, Harare CBD kana basa rako rapera.'
+            : 'Frameworkz operates online-first without a public walk-in retail shop. Finished orders can be collected strictly by prior arrangement at Vassan Building, Harare CBD.'}
+        </p>
+        <a class="btn btn--primary" href={getRoute('quote', locale)} style="margin-top: auto;">
+          {t.cta.requestQuote}
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-methods {
+    align-items: stretch;
+  }
+
+  .contact-methods > .card {
+    min-height: 100%;
+    padding: clamp(1.35rem, 3vw, 2rem);
+    border-top: 3px solid var(--color-walnut);
+  }
+
+  .contact-methods > .card h2 {
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+  }
+
+  .contact-methods > .card > p:nth-of-type(1) {
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem) !important;
+    overflow-wrap: anywhere;
+  }
+</style>

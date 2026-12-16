@@ -1,0 +1,163 @@
+---
+import type { ServiceItem } from '@/i18n/types';
+import { getDict, pickText } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  services: ServiceItem[];
+  locale: Locale;
+  compact?: boolean;
+}
+
+const { services, locale, compact = false } = Astro.props;
+const t = getDict(locale);
+const quoteBase = getRoute('quote', locale);
+const servicesBase = getRoute('services', locale);
+---
+
+<div class="grid grid--3">
+  {services.map((service) => {
+    const title = pickText(service.title, locale);
+    const desc = compact
+      ? pickText(service.shortDescription, locale)
+      : pickText(service.fullDescription, locale);
+
+    return (
+      <article class="card service-card" id={compact ? undefined : service.slug}>
+        <div class="service-card__top">
+          <div class="service-card__visual" aria-hidden="true">
+            <span>{String(service.order).padStart(2, '0')}</span>
+          </div>
+          <span class="badge">A4–A0 / Custom</span>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </div>
+
+        {!compact && (
+          <div class="service-card__details">
+            <ul class="service-benefits">
+              {service.benefits[locale].map((benefit) => (
+                <li>{benefit}</li>
+              ))}
+            </ul>
+            <div class="service-options">
+              {service.confirmedOptions[locale].map((opt) => (
+                <span class="option-chip">{opt}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="service-card__actions">
+          <a
+            class="btn btn--primary btn--sm"
+            href={`${quoteBase}?service=${encodeURIComponent(service.quoteCategoryKey)}`}
+          >
+            {t.cta.requestQuote}
+          </a>
+          {compact && (
+            <a class="btn btn--secondary btn--sm" href={`${servicesBase}#${service.slug}`}>
+              {locale === 'sn' ? 'Zvizhinji' : 'Details'}
+            </a>
+          )}
+        </div>
+      </article>
+    );
+  })}
+</div>
+
+<style>
+  .service-card {
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .service-card__visual {
+    position: relative;
+    isolation: isolate;
+    height: clamp(138px, 17vw, 190px);
+    width: calc(100% + 2 * clamp(1.25rem, 2.5vw, 1.85rem));
+    margin: calc(clamp(1.25rem, 2.5vw, 1.85rem) * -1)
+      calc(clamp(1.25rem, 2.5vw, 1.85rem) * -1) 0.75rem;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 68% 32%, rgba(245, 239, 228, 0.9) 0 12%, transparent 12.5%),
+      linear-gradient(138deg, transparent 0 48%, rgba(23, 20, 18, 0.16) 48.5% 49.5%, transparent 50%),
+      linear-gradient(25deg, #70583e 0 28%, #d2c2a8 28.5% 57%, #8d795f 57.5% 100%);
+  }
+
+  .service-card__visual::before {
+    position: absolute;
+    inset: 14% 20%;
+    border: 8px solid #211b15;
+    box-shadow: inset 0 0 0 1px rgba(250, 246, 238, 0.4), 0 9px 22px rgba(23, 20, 18, 0.2);
+    content: '';
+  }
+
+  .service-card__visual::after {
+    position: absolute;
+    inset: 19% 25%;
+    border: 1px solid rgba(250, 246, 238, 0.7);
+    content: '';
+  }
+
+  .service-card__visual span {
+    position: absolute;
+    z-index: 1;
+    top: 0.75rem;
+    left: 0.9rem;
+    color: #fff;
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+  }
+
+  .service-card__top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .service-card h3 {
+    margin: 0;
+    font-size: 1.45rem;
+  }
+
+  .service-card p {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .service-benefits {
+    margin: 0.5rem 0 0.9rem;
+    padding-left: 1.15rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .service-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .option-chip {
+    font-size: var(--text-xs);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-cream);
+    border: var(--border-subtle);
+    color: var(--color-ink-muted);
+  }
+
+  .service-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    padding-top: 0.5rem;
+    border-top: var(--border-subtle);
+  }
+</style>

@@ -1,0 +1,602 @@
+---
+import type { Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isSn = locale === 'sn';
+
+const finishes = [
+  {
+    value: 'arctic-silver',
+    en: 'Arctic silver',
+    sn: 'Sirivha (Arctic silver)',
+    background:
+      'linear-gradient(135deg, #f5f5f2 0%, #b9bdc0 18%, #ececea 36%, #989da0 58%, #e2e3e1 78%, #aeb2b4 100%)',
+  },
+  {
+    value: 'matte-black',
+    en: 'Matte black',
+    sn: 'Nhema yakanatswa (Matte black)',
+    background:
+      'linear-gradient(135deg, #111111 0%, #363431 24%, #1b1a18 48%, #45433f 72%, #171614 100%)',
+  },
+  {
+    value: 'natural-oak',
+    en: 'Natural oak',
+    sn: 'Muoki wechisikigo (Natural oak)',
+    background:
+      'linear-gradient(135deg, #ead7b9 0%, #c69b68 22%, #e6c99c 42%, #b98c5d 66%, #e0c49a 100%)',
+  },
+  {
+    value: 'walnut',
+    en: 'Warm walnut',
+    sn: 'Walnut inodziya (Warm walnut)',
+    background:
+      'linear-gradient(135deg, #573723 0%, #895837 25%, #4b2d1e 50%, #9a6844 74%, #593824 100%)',
+  },
+  {
+    value: 'warm-white',
+    en: 'Warm white',
+    sn: 'Chena inodziya (Warm white)',
+    background:
+      'linear-gradient(135deg, #fffefa 0%, #e7e2d9 22%, #faf8f3 44%, #d8d3ca 68%, #f8f6f0 100%)',
+  },
+];
+
+const mats = [
+  { value: 'warm-white', en: 'Warm white', sn: 'Chena inodziya', color: '#f5f0e5' },
+  { value: 'bright-white', en: 'Bright white', sn: 'Chena yakajeka', color: '#ffffff' },
+  { value: 'charcoal', en: 'Charcoal', sn: 'Dema rakapfava', color: '#292826' },
+  { value: 'none', en: 'No mat', sn: 'Pasina mount', color: 'transparent' },
+];
+---
+
+<div class="frame-customizer" data-frame-customizer data-locale={locale}>
+  <div class="frame-customizer__preview-column">
+    <div class="frame-preview-stage">
+      <div
+        class="frame-preview"
+        data-frame-preview
+        role="img"
+        aria-label={isSn ? 'Chitarisiko chefuremu yakasarudzwa' : 'Live preview of your selected frame design'}
+      >
+        <div class="frame-preview__mat">
+          <div class="frame-preview__art">
+            <img data-artwork-image alt={isSn ? 'Mufananidzo wako wakaiswa kuti uone mufuremu' : 'Your uploaded artwork shown in the frame preview'} hidden />
+            <div class="frame-preview__placeholder" data-artwork-placeholder>
+              <span class="frame-preview__placeholder-mark" aria-hidden="true">+</span>
+              <span>{isSn ? 'Mufananidzo wako uchaonekwa pano' : 'Your artwork will appear here'}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="frame-preview__size" data-preview-size aria-live="polite">
+      {isSn ? 'Chitarisiko cheA4, chakamira' : 'A4 portrait proportions'}
+    </p>
+    <p class="frame-customizer__disclaimer">
+      {isSn
+        ? 'Chitarisiko ichi chekufungidzira chete. Mafuremu, mavara, uye mount aripo zvinosimbiswa pakupa mutengo.'
+        : 'Digital preview only. Actual moulding profiles and available finishes are confirmed in your quotation.'}
+    </p>
+  </div>
+
+  <div class="frame-customizer__controls">
+    <div class="field">
+      <label class="field__label" for="frame-artwork-upload">
+        {isSn ? 'Isa mufananidzo wako kuti uone chitarisiko' : 'Upload artwork to preview'}
+      </label>
+      <input class="input" id="frame-artwork-upload" type="file" accept="image/*" data-artwork-upload />
+      <p class="field__hint">
+        {isSn
+          ? 'Mufananidzo unoramba uri mubrowser yako uye hautumirwi. Unogona kuuwedzera paWhatsApp.'
+          : 'Your image stays in this browser and is not uploaded. Attach it separately in WhatsApp if you want to share it.'}
+      </p>
+      <p class="field__error" data-preview-error role="status"></p>
+      <button class="btn btn--secondary frame-customizer__clear" type="button" data-clear-artwork hidden>
+        {isSn ? 'Bvisa mufananidzo' : 'Remove preview image'}
+      </button>
+    </div>
+
+    <fieldset class="frame-control" data-orientation-group>
+      <legend class="field__label">{isSn ? 'Mafambiro efuremu' : 'Frame orientation'}</legend>
+      <div class="frame-customizer__segmented">
+        <button type="button" data-orientation-option data-orientation="portrait" aria-pressed="true">
+          {isSn ? 'Yakamira' : 'Portrait'}
+        </button>
+        <button type="button" data-orientation-option data-orientation="landscape" aria-pressed="false">
+          {isSn ? 'Yakarara' : 'Landscape'}
+        </button>
+      </div>
+    </fieldset>
+
+    <fieldset class="frame-control">
+      <legend class="field__label">{isSn ? 'Ruvara rwefuremu' : 'Frame finish'}</legend>
+      <div class="frame-customizer__swatches">
+        {finishes.map((finish, index) => (
+          <button
+            class="frame-swatch"
+            type="button"
+            data-finish-option
+            data-finish-value={finish.value}
+            data-finish-name={isSn ? finish.sn : finish.en}
+            data-finish-background={finish.background}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            style={`--swatch-background: ${finish.background};`}
+          >
+            <span class="frame-swatch__sample" aria-hidden="true"></span>
+            <span>{isSn ? finish.sn : finish.en}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="frame-control">
+      <legend class="field__label">{isSn ? 'Ruvara rwemount' : 'Matboard colour'}</legend>
+      <div class="frame-customizer__swatches frame-customizer__swatches--mats">
+        {mats.map((mat, index) => (
+          <button
+            class="mat-swatch"
+            type="button"
+            data-mat-option
+            data-mat-value={mat.value}
+            data-mat-name={isSn ? mat.sn : mat.en}
+            data-mat-color={mat.color}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            <span class="mat-swatch__sample" style={`--mat-swatch-color: ${mat.color};`} aria-hidden="true"></span>
+            <span>{isSn ? mat.sn : mat.en}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="field frame-customizer__range">
+      <label class="field__label" for="frame-profile-width">
+        {isSn ? 'Upamhi hweprofile (chitarisiko)' : 'Frame profile width (preview)'}
+      </label>
+      <div class="frame-customizer__range-row">
+        <input id="frame-profile-width" type="range" min="10" max="34" step="2" value="18" data-frame-width />
+        <output data-frame-width-output for="frame-profile-width">18 px</output>
+      </div>
+    </div>
+
+    <div class="field frame-customizer__range">
+      <label class="field__label" for="frame-mat-width">
+        {isSn ? 'Upamhi hwemount (chitarisiko)' : 'Mat border width (preview)'}
+      </label>
+      <div class="frame-customizer__range-row">
+        <input id="frame-mat-width" type="range" min="0" max="32" step="2" value="18" data-mat-width />
+        <output data-mat-width-output for="frame-mat-width">18 px</output>
+      </div>
+    </div>
+
+    <input type="hidden" name="frameDesign" data-frame-design-value />
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-frame-customizer]');
+
+  if (root) {
+    const preview = root.querySelector<HTMLElement>('[data-frame-preview]');
+    const image = root.querySelector<HTMLImageElement>('[data-artwork-image]');
+    const placeholder = root.querySelector<HTMLElement>('[data-artwork-placeholder]');
+    const uploadInput = root.querySelector<HTMLInputElement>('[data-artwork-upload]');
+    const clearButton = root.querySelector<HTMLButtonElement>('[data-clear-artwork]');
+    const previewError = root.querySelector<HTMLElement>('[data-preview-error]');
+    const frameDesignInput = root.querySelector<HTMLInputElement>('[data-frame-design-value]');
+    const frameWidthInput = root.querySelector<HTMLInputElement>('[data-frame-width]');
+    const frameWidthOutput = root.querySelector<HTMLOutputElement>('[data-frame-width-output]');
+    const matWidthInput = root.querySelector<HTMLInputElement>('[data-mat-width]');
+    const matWidthOutput = root.querySelector<HTMLOutputElement>('[data-mat-width-output]');
+    const previewSize = root.querySelector<HTMLElement>('[data-preview-size]');
+    const orientationGroup = root.querySelector<HTMLElement>('[data-orientation-group]');
+    const orientationButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-orientation-option]'));
+    const quoteForm = root.closest('form');
+    let artworkObjectUrl: string | null = null;
+
+    if (
+      preview &&
+      image &&
+      placeholder &&
+      uploadInput &&
+      clearButton &&
+      previewError &&
+      frameDesignInput &&
+      frameWidthInput &&
+      frameWidthOutput &&
+      matWidthInput &&
+      matWidthOutput &&
+      previewSize
+    ) {
+      const standardRatios: Record<string, number> = {
+        A4: 21 / 29.7,
+        A3: 29.7 / 42,
+        A2: 42 / 59.4,
+        A1: 59.4 / 84.1,
+        A0: 84.1 / 118.9,
+      };
+
+      const updateSizePreview = (): string => {
+        const selectedSize =
+          quoteForm?.querySelector<HTMLInputElement>('input[name="sizeOption"]:checked')?.value ?? 'A4';
+        if (orientationGroup) orientationGroup.hidden = selectedSize === 'Custom';
+        const orientation =
+          root.querySelector<HTMLButtonElement>('[data-orientation-option][aria-pressed="true"]')?.dataset.orientation ??
+          'portrait';
+        let ratio = standardRatios[selectedSize] ?? standardRatios.A4;
+        let label = `${selectedSize} ${orientation}`;
+
+        if (selectedSize === 'Custom') {
+          const width = Number(quoteForm?.querySelector<HTMLInputElement>('#customWidth')?.value);
+          const height = Number(quoteForm?.querySelector<HTMLInputElement>('#customHeight')?.value);
+          const unit = quoteForm?.querySelector<HTMLSelectElement>('#unit')?.value ?? 'cm';
+          if (width > 0 && height > 0) {
+            ratio = width / height;
+            label = `${width} × ${height} ${unit}`;
+          } else {
+            label = root.dataset.locale === 'sn' ? 'Saizi yakasarudzika — isa zviyero' : 'Custom size — enter dimensions';
+          }
+        } else if (selectedSize === 'Need help measuring') {
+          label = root.dataset.locale === 'sn' ? 'Chitarisiko cheA4 kusvika tasarudza saizi' : 'A4 preview until size is confirmed';
+        } else if (orientation === 'landscape') {
+          ratio = 1 / ratio;
+        }
+
+        const safeRatio = Math.max(0.55, Math.min(1.82, ratio));
+        preview.style.setProperty('--frame-ratio', String(safeRatio));
+        previewSize.textContent =
+          root.dataset.locale === 'sn' ? `Chitarisiko: ${label}` : `Preview proportions: ${label}`;
+        return label;
+      };
+
+      const updatePreview = () => {
+        const finish = root.querySelector<HTMLButtonElement>('[data-finish-option][aria-pressed="true"]');
+        const mat = root.querySelector<HTMLButtonElement>('[data-mat-option][aria-pressed="true"]');
+        if (!finish || !mat) return;
+
+        const frameWidth = Number(frameWidthInput.value);
+        const matWidth = Number(matWidthInput.value);
+        const matIsEnabled = mat.dataset.matValue !== 'none';
+        const sizeLabel = updateSizePreview();
+
+        preview.style.setProperty('--frame-finish', finish.dataset.finishBackground ?? '#888');
+        preview.style.setProperty('--frame-width', `${frameWidth}px`);
+        preview.style.setProperty('--mat-color', mat.dataset.matColor ?? 'transparent');
+        preview.style.setProperty('--mat-width', matIsEnabled ? `${matWidth}px` : '0px');
+        matWidthInput.disabled = !matIsEnabled;
+        frameWidthOutput.value = `${frameWidth} px`;
+        matWidthOutput.value = matIsEnabled ? `${matWidth} px` : '0 px';
+
+        const matDescription = matIsEnabled ? `${mat.dataset.matName}, ${matWidth}px preview width` : 'No mat';
+        const artworkDescription = image.hidden ? 'No artwork uploaded yet' : 'Artwork preview uploaded locally';
+        frameDesignInput.value =
+          `${finish.dataset.finishName}; ${frameWidth}px frame profile preview; ${matDescription}; ${sizeLabel}; ${artworkDescription}`;
+      };
+
+      root.querySelectorAll<HTMLButtonElement>('[data-finish-option]').forEach((button) => {
+        button.addEventListener('click', () => {
+          root.querySelectorAll('[data-finish-option]').forEach((option) => option.setAttribute('aria-pressed', 'false'));
+          button.setAttribute('aria-pressed', 'true');
+          updatePreview();
+        });
+      });
+
+      root.querySelectorAll<HTMLButtonElement>('[data-mat-option]').forEach((button) => {
+        button.addEventListener('click', () => {
+          root.querySelectorAll('[data-mat-option]').forEach((option) => option.setAttribute('aria-pressed', 'false'));
+          button.setAttribute('aria-pressed', 'true');
+          updatePreview();
+        });
+      });
+
+      orientationButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          orientationButtons.forEach((option) => option.setAttribute('aria-pressed', 'false'));
+          button.setAttribute('aria-pressed', 'true');
+          updatePreview();
+        });
+      });
+
+      frameWidthInput.addEventListener('input', updatePreview);
+      matWidthInput.addEventListener('input', updatePreview);
+      quoteForm?.addEventListener('change', updatePreview);
+      quoteForm?.querySelector<HTMLInputElement>('#customWidth')?.addEventListener('input', updatePreview);
+      quoteForm?.querySelector<HTMLInputElement>('#customHeight')?.addEventListener('input', updatePreview);
+
+      uploadInput.addEventListener('change', () => {
+        const file = uploadInput.files?.[0];
+        if (!file) return;
+
+        const isImage = file.type.startsWith('image/');
+        const maxFileSize = 10 * 1024 * 1024;
+        if (!isImage || file.size > maxFileSize) {
+          previewError.textContent =
+            root.dataset.locale === 'sn'
+              ? 'Sarudza mufananidzo uri pasi pe10 MB.'
+              : 'Choose an image file smaller than 10 MB.';
+          uploadInput.value = '';
+          return;
+        }
+
+        if (artworkObjectUrl) URL.revokeObjectURL(artworkObjectUrl);
+        artworkObjectUrl = URL.createObjectURL(file);
+        image.src = artworkObjectUrl;
+        image.hidden = false;
+        placeholder.hidden = true;
+        clearButton.hidden = false;
+        previewError.textContent = '';
+        updatePreview();
+      });
+
+      clearButton.addEventListener('click', () => {
+        if (artworkObjectUrl) URL.revokeObjectURL(artworkObjectUrl);
+        artworkObjectUrl = null;
+        image.removeAttribute('src');
+        image.hidden = true;
+        placeholder.hidden = false;
+        clearButton.hidden = true;
+        uploadInput.value = '';
+        updatePreview();
+      });
+
+      window.addEventListener('pagehide', () => {
+        if (artworkObjectUrl) URL.revokeObjectURL(artworkObjectUrl);
+      });
+
+      updatePreview();
+    }
+  }
+</script>
+
+<style>
+  .frame-customizer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    align-items: start;
+  }
+
+  .frame-preview-stage {
+    min-height: 455px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(145deg, #eeece7, #faf9f6);
+  }
+
+  .frame-preview {
+    width: min(100%, 290px);
+    aspect-ratio: var(--frame-ratio, 0.707);
+    box-sizing: border-box;
+    padding: var(--frame-width, 18px);
+    background: var(--frame-finish, #b9bdc0);
+    box-shadow: 0 1.1rem 2rem rgba(23, 20, 18, 0.24), inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+    transition: background 180ms ease, padding 180ms ease, aspect-ratio 180ms ease;
+  }
+
+  .frame-preview__mat {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    place-items: center;
+    padding: var(--mat-width, 18px);
+    background: var(--mat-color, #f5f0e5);
+    transition: background 180ms ease, padding 180ms ease;
+  }
+
+  .frame-preview__art {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    place-items: center;
+    background: #e8e5de;
+    box-shadow: inset 0 0 0 1px rgba(23, 20, 18, 0.12);
+  }
+
+  .frame-preview__art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .frame-preview__placeholder {
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+    padding: 1rem;
+    color: var(--color-ink-muted);
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+
+  .frame-preview__placeholder[hidden] {
+    display: none;
+  }
+
+  .frame-preview__placeholder-mark {
+    display: grid;
+    width: 2.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 1.5rem;
+  }
+
+  .frame-preview__size {
+    margin: 0.75rem 0 0.25rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .frame-customizer__disclaimer,
+  .frame-preview__size {
+    color: var(--color-ink-subtle);
+  }
+
+  .frame-customizer__disclaimer {
+    margin: 0;
+    font-size: var(--text-xs);
+  }
+
+  .frame-customizer__controls {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .frame-control {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .frame-control legend {
+    margin-bottom: 0.55rem;
+  }
+
+  .frame-customizer__swatches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .frame-swatch,
+  .mat-swatch {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid rgba(23, 20, 18, 0.18);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .frame-swatch[aria-pressed='true'],
+  .mat-swatch[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+
+  .frame-swatch:focus-visible,
+  .mat-swatch:focus-visible,
+  .frame-customizer__segmented button:focus-visible {
+    outline: 3px solid var(--color-walnut);
+    outline-offset: 2px;
+  }
+
+  .frame-swatch__sample,
+  .mat-swatch__sample {
+    display: block;
+    flex: 0 0 1.7rem;
+    height: 1.7rem;
+    border: 1px solid rgba(23, 20, 18, 0.22);
+    border-radius: 2px;
+  }
+
+  .frame-swatch__sample {
+    background: var(--swatch-background);
+  }
+
+  .mat-swatch__sample {
+    background: var(--mat-swatch-color);
+  }
+
+  .frame-customizer__swatches--mats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .frame-customizer__segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .frame-customizer__segmented button {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(23, 20, 18, 0.2);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .frame-customizer__segmented button[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    background: var(--color-bg-cream);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    font-weight: 700;
+  }
+
+  .frame-customizer__range-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .frame-customizer__range-row input {
+    width: 100%;
+    accent-color: var(--color-walnut);
+  }
+
+  .frame-customizer__range-row output {
+    min-width: 3.5rem;
+    color: var(--color-ink-muted);
+    font-size: var(--text-xs);
+    text-align: right;
+  }
+
+  .frame-customizer__range-row input:disabled {
+    opacity: 0.45;
+  }
+
+  .frame-customizer__clear {
+    margin-top: 0.65rem;
+  }
+
+  [data-preview-error]:empty {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .frame-customizer {
+      grid-template-columns: 1fr;
+    }
+
+    .frame-preview-stage {
+      min-height: 430px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame-preview,
+    .frame-preview__mat {
+      transition: none;
+    }
+  }
+</style>

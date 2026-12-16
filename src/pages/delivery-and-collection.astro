@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DeliveryView from '@/components/views/DeliveryView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Delivery & Collection"
+  description="Arranged collection at Vassan Building, Harare CBD, and nationwide delivery across Zimbabwe. Delivery fees confirmed per quotation."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <DeliveryView locale={locale} />
+</BaseLayout>

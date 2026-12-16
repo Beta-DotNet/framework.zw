@@ -1,0 +1,81 @@
+---
+import type { FaqItem } from '@/i18n/types';
+import { pickText } from '@/i18n';
+import type { Locale } from '@/i18n/routes';
+
+interface Props {
+  items: FaqItem[];
+  locale: Locale;
+}
+
+const { items, locale } = Astro.props;
+---
+
+<div class="faq-list">
+  {items.map((item) => (
+    <details class="faq-item">
+      <summary class="faq-question">
+        <span>{pickText(item.question, locale)}</span>
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-answer">
+        <p>{pickText(item.answer, locale)}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq-list {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .faq-item {
+    background: #ffffff;
+    border: 1px solid rgba(23, 20, 18, 0.1);
+    border-radius: 10px;
+    padding: 0.2rem 1.25rem;
+    box-shadow: 0 5px 18px rgba(23, 20, 18, 0.035);
+  }
+
+  .faq-question {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 54px;
+    padding-block: 0.85rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    padding-bottom: 1.15rem;
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+    border-top: var(--border-subtle);
+    padding-top: 0.85rem;
+  }
+</style>

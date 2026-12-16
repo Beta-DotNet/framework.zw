@@ -1,0 +1,26 @@
+{
+  "name": "frameworkz-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frameworkz — Zimbabwean premium custom wooden-framing digital showroom and guided quotation platform",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource/cormorant-garamond": "^5.1.1",
+    "@fontsource/plus-jakarta-sans": "^5.1.1",
+    "astro": "^5.1.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

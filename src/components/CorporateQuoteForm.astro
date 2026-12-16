@@ -1,0 +1,320 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+const privacyUrl = getRoute('privacy', locale);
+
+const corpServices = [
+  'Custom wooden framing',
+  'Certificate / award framing',
+  'Mounting',
+  'Glass replacement',
+  'Frame restoration',
+  'Delivery',
+  'Installation enquiry',
+];
+---
+
+<div class="card" data-corp-form-wrapper data-locale={locale}>
+  <h2>{t.corporate.formTitle}</h2>
+  <p class="lead" style="font-size: var(--text-base);">{t.corporate.formSubtitle}</p>
+
+  <div class="callout callout--warning">
+    <strong>{t.quoteStudio.canvasWarning}</strong>
+  </div>
+
+  <form id="corporate-quote-form" class="corp-form" novalidate>
+    <div class="grid grid--2">
+      <div class="field">
+        <label class="field__label" for="orgName">
+          {isSn ? 'Zita reKambani / Sangano *' : 'Organisation name *'}
+        </label>
+        <input class="input" id="orgName" name="organisationName" type="text" required placeholder="e.g. Harare High School / Studio / Company" />
+        <p class="field__error" data-corp-error="organisationName"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="contactPerson">
+          {isSn ? 'Munhu wekubata *' : 'Contact person *'}
+        </label>
+        <input class="input" id="contactPerson" name="contactPerson" type="text" required />
+        <p class="field__error" data-corp-error="contactPerson"></p>
+      </div>
+    </div>
+
+    <div class="grid grid--3">
+      <div class="field">
+        <label class="field__label" for="preferredContactMethod">
+          {isSn ? 'Nzira yekutaurirana' : 'Preferred contact method'}
+        </label>
+        <select class="select" id="preferredContactMethod" name="preferredContactMethod">
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Phone call">Phone call</option>
+          <option value="Email">Email (shared in WhatsApp)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="corpCategory">
+          {isSn ? 'Rudzi rwezvinhu *' : 'Item category *'}
+        </label>
+        <input class="input" id="corpCategory" name="itemCategory" type="text" required placeholder="e.g. Staff certificates, wall prints, awards" />
+        <p class="field__error" data-corp-error="itemCategory"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="corpQuantity">
+          {isSn ? 'Huwandu hwemafuremu *' : 'Number of items *'}
+        </label>
+        <input class="input" id="corpQuantity" name="quantity" type="number" min="1" step="1" value="10" required />
+        <p class="field__error" data-corp-error="quantity"></p>
+      </div>
+    </div>
+
+    <div class="grid grid--2">
+      <div class="field">
+        <label class="field__label" for="sizeSchedule">
+          {isSn ? 'Saizi dzakafanana kana dzakasiyana' : 'Individual sizes or repeated dimensions'}
+        </label>
+        <select class="select" id="sizeSchedule" name="sizeSchedule">
+          <option value="Repeated standard size (A4–A0)">Repeated standard size (A4–A0)</option>
+          <option value="Mixed / individual custom sizes">Mixed / individual custom sizes</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="sizeDetails">
+          {isSn ? 'Tsanangura saizi *' : 'Size specification *'}
+        </label>
+        <input class="input" id="sizeDetails" name="sizeDetails" type="text" required placeholder="e.g. 20 × A4 and 5 × A2" />
+        <p class="field__error" data-corp-error="sizeDetails"></p>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field__label">{isSn ? 'Mabasa anodiwa *' : 'Required services *'}</span>
+      <div class="checkbox-grid">
+        {corpServices.map((srv, idx) => (
+          <label class="check-item">
+            <input type="checkbox" name="requiredServices" value={srv} checked={idx === 0} />
+            <span>{srv}</span>
+          </label>
+        ))}
+      </div>
+      <p class="field__error" data-corp-error="requiredServices"></p>
+    </div>
+
+    <div class="grid grid--3">
+      <div class="field">
+        <label class="field__label" for="preferredCompletionDate">
+          {isSn ? 'Zuva raunoda kuti zvipere' : 'Preferred completion date'}
+        </label>
+        <input class="input" id="preferredCompletionDate" name="preferredCompletionDate" type="text" placeholder="e.g. 15 Dec 2026" />
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="corpTown">
+          {isSn ? 'Guta / Nzvimbo *' : 'Town / location *'}
+        </label>
+        <input class="input" id="corpTown" name="town" type="text" required placeholder="e.g. Harare, Bulawayo, Mutare" />
+        <p class="field__error" data-corp-error="town"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="corpFulfilment">
+          {isSn ? 'Kutora kana kutumirwa' : 'Collection or delivery preference'}
+        </label>
+        <select class="select" id="corpFulfilment" name="fulfilment">
+          <option value="Collect from Vassan Building, Harare CBD">Collect by arrangement at Vassan Building, Harare CBD</option>
+          <option value="Nationwide delivery">Nationwide delivery</option>
+          <option value="Delivery and installation enquiry">Delivery and installation enquiry</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid--2">
+      <div class="field">
+        <label class="field__label" for="installationRequirements">
+          {isSn ? 'Zvekuisa pamadziro (optional)' : 'Installation requirements (optional)'}
+        </label>
+        <input class="input" id="installationRequirements" name="installationRequirements" type="text" placeholder="e.g. Boardroom wall hanging (quoted separately)" />
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="corpNotes">
+          {isSn ? 'Mamwe mashoko (optional)' : 'Additional notes (optional)'}
+        </label>
+        <input class="input" id="corpNotes" name="notes" type="text" placeholder="Any finish or schedule notes" />
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
+      <button type="submit" class="btn btn--primary">
+        {isSn ? 'Gadzira Shoko reWhatsApp' : 'Prepare Corporate WhatsApp Brief'}
+      </button>
+    </div>
+  </form>
+
+  <div id="corp-review-panel" class="corp-review" hidden>
+    <div class="field">
+      <label class="field__label" for="corp-editable-msg">
+        {isSn ? 'Tarisa kana kugadzirisa shoko usati wavhura WhatsApp' : 'Review or edit your business brief before opening WhatsApp'}
+      </label>
+      <textarea class="textarea corp-msg-box" id="corp-editable-msg" rows="11"></textarea>
+    </div>
+
+    <div class="callout" style="margin-top: 0.9rem;">
+      <strong>{t.quoteStudio.privacyGateTitle}:</strong> {t.quoteStudio.privacyGateBody}{' '}
+      <a href={privacyUrl}>{isSn ? 'Verenga Privacy Notice' : 'Read Privacy Notice'}</a>.
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem;">
+      <a
+        id="corp-wa-link"
+        class="btn btn--whatsapp"
+        href={SITE_CONFIG.whatsapp.baseUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {isSn
+          ? `Vhura WhatsApp (${SITE_CONFIG.whatsapp.displayNumber})`
+          : `Open WhatsApp (${SITE_CONFIG.whatsapp.displayNumber})`}
+      </a>
+      <button type="button" class="btn btn--secondary" id="corp-copy-btn">
+        {isSn ? 'Kopa Shoko' : 'Copy Brief'}
+      </button>
+    </div>
+    <p class="field__hint" id="corp-status-note" aria-live="polite" style="margin-top: 0.65rem;">
+      {t.quoteStudio.noAutoClaim} {t.quoteStudio.whatsappFallback}
+    </p>
+  </div>
+</div>
+
+<script>
+  import {
+    composeWhatsAppHandoffUrl,
+    formatCorporateQuoteMessage,
+    validateCorporateQuote,
+    type CorporateQuoteInput,
+  } from '@/scripts/quoteLogic';
+
+  const wrapper = document.querySelector<HTMLElement>('[data-corp-form-wrapper]');
+  const form = document.getElementById('corporate-quote-form') as HTMLFormElement | null;
+  const reviewPanel = document.getElementById('corp-review-panel');
+  const msgArea = document.getElementById('corp-editable-msg') as HTMLTextAreaElement | null;
+  const waLink = document.getElementById('corp-wa-link') as HTMLAnchorElement | null;
+  const copyBtn = document.getElementById('corp-copy-btn') as HTMLButtonElement | null;
+
+  if (wrapper && form && reviewPanel && msgArea && waLink) {
+    const locale = (wrapper.getAttribute('data-locale') === 'sn' ? 'sn' : 'en') as 'en' | 'sn';
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.querySelectorAll<HTMLElement>('[data-corp-error]').forEach((el) => (el.textContent = ''));
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+
+      const data = new FormData(form);
+      const services = data.getAll('requiredServices').map((s) => String(s));
+
+      const payload: CorporateQuoteInput = {
+        organisationName: String(data.get('organisationName') || ''),
+        contactPerson: String(data.get('contactPerson') || ''),
+        preferredContactMethod: String(data.get('preferredContactMethod') || 'WhatsApp'),
+        itemCategory: String(data.get('itemCategory') || ''),
+        quantity: String(data.get('quantity') || ''),
+        sizeSchedule: String(data.get('sizeSchedule') || ''),
+        sizeDetails: String(data.get('sizeDetails') || ''),
+        requiredServices: services,
+        preferredCompletionDate: String(data.get('preferredCompletionDate') || ''),
+        town: String(data.get('town') || ''),
+        fulfilment: String(data.get('fulfilment') || ''),
+        installationRequirements: String(data.get('installationRequirements') || ''),
+        notes: String(data.get('notes') || ''),
+      };
+
+      const validation = validateCorporateQuote(payload, locale);
+      if (!validation.valid) {
+        Object.entries(validation.errors).forEach(([field, msg]) => {
+          const errEl = form.querySelector<HTMLElement>(`[data-corp-error="${field}"]`);
+          if (errEl) errEl.textContent = msg;
+          const inputEl = form.querySelector<HTMLElement>(`[name="${field}"]`);
+          inputEl?.setAttribute('aria-invalid', 'true');
+        });
+        return;
+      }
+
+      const brief = formatCorporateQuoteMessage(payload, locale);
+      msgArea.value = brief;
+      waLink.href = composeWhatsAppHandoffUrl(brief);
+      reviewPanel.hidden = false;
+      reviewPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    msgArea.addEventListener('input', () => {
+      waLink.href = composeWhatsAppHandoffUrl(msgArea.value);
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(msgArea.value);
+        copyBtn.textContent = locale === 'sn' ? 'Yakopiwa!' : 'Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = locale === 'sn' ? 'Kopa Shoko' : 'Copy Brief';
+        }, 2000);
+      } catch {
+        msgArea.select();
+      }
+    });
+  }
+</script>
+
+<style>
+  .corp-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .checkbox-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    min-height: 40px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(23, 20, 18, 0.22);
+    background: var(--color-bg-cream);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .check-item input {
+    accent-color: var(--color-ink);
+  }
+
+  .corp-review {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: var(--border-strong);
+  }
+
+  .corp-msg-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    min-height: 240px;
+  }
+</style>

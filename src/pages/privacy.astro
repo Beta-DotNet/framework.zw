@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PrivacyView from '@/components/views/PrivacyView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Privacy Notice"
+  description="How Frameworkz handles your personal information when you request a quotation or use our website."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+  noindex={true}
+>
+  <PrivacyView locale={locale} />
+</BaseLayout>

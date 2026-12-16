@@ -1,0 +1,118 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp.astro';
+import { SITE_CONFIG } from '@/config/site';
+import { getDict } from '@/i18n';
+import { getAlternateRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  currentPath?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  locale = 'en',
+  currentPath = Astro.url.pathname,
+  noindex = false,
+} = Astro.props;
+
+const t = getDict(locale);
+const fullTitle = title.includes('Frameworkz') ? title : `${title} | Frameworkz`;
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://frameworkz.co.zw';
+const canonicalUrl = `${siteUrl}${currentPath}`;
+const enUrl = `${siteUrl}${getAlternateRoute(currentPath, 'en')}`;
+const snUrl = `${siteUrl}${getAlternateRoute(currentPath, 'sn')}`;
+const ogImageUrl = `${siteUrl}/images/frameworkz-og.png`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: SITE_CONFIG.brandName,
+  description:
+    'Zimbabwean online-first custom wooden-framing studio serving customers nationwide with collection by arrangement at Vassan Building, Harare CBD.',
+  url: siteUrl,
+  telephone: '+263719245537',
+  sameAs: [SITE_CONFIG.instagram.url],
+  areaServed: {
+    '@type': 'Country',
+    name: 'Zimbabwe',
+  },
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="sn" href={snUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Frameworkz" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={locale === 'sn' ? 'sn_ZW' : 'en_ZW'} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/images/frameworkz-logo.svg" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{t.nav.skipToContent}</a>
+    <Navbar locale={locale} currentPath={currentPath} />
+
+    {locale === 'sn' && (
+      <div class="sn-banner" role="note">
+        <div class="container">
+          <span>{t.brand.proposedNote}</span>
+        </div>
+      </div>
+    )}
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer locale={locale} currentPath={currentPath} />
+    <FloatingWhatsApp locale={locale} />
+  </body>
+</html>
+
+<style>
+  .sn-banner {
+    background: var(--color-warning-bg);
+    border-bottom: 1px solid rgba(184, 135, 58, 0.35);
+    padding-block: 0.45rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-walnut-deep);
+    text-align: center;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

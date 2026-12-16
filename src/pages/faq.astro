@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FaqView from '@/components/views/FaqView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Frequently Asked Questions"
+  description="Answers to common questions about Frameworkz custom wooden framing — sizes, pricing, deposits, production time, delivery, canvas stretching policy and more."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <FaqView locale={locale} />
+</BaseLayout>

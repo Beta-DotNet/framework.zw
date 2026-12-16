@@ -1,0 +1,128 @@
+---
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+
+const detailedSteps = isSn
+  ? [
+      { n: '01', title: 'Tumira zvaunoda', body: 'Shandisa Quote Studio kana fomu reFor Businesses kusarudza rudzi rwechinhu, saizi (A4–A0 kana hukuru hwako), huwandu, nenzira yekutora kana kutumirwa.' },
+      { n: '02', title: 'Wana mutengo wakagadzirirwa iwe', body: 'Tumira chikumbiro chako paWhatsApp (071 924 5537) pamwe nemufananidzo wechinhu chako. Basa rega rega rinopiwa mutengo zvichienderana nehukuru nezvido.' },
+      { n: '03', title: 'Bvuma mutengo', body: 'Tarisa zvose zviri mumutengo kusanganisira saizi, nguva yekupedza, nemutengo wekutumira kana uchitumirwa.' },
+      { n: '04', title: 'Bhadhara 50% deposit', body: 'Bhadhara 50% deposit uchishandisa Cash, EcoCash, kana InnBucks. Muridzi anoongorora mari asati atanga kugadzira.' },
+      { n: '05', title: 'Kugadzira kunotanga mushure medeposit', body: 'Kugadzira kunotanga chete kana deposit yaongororwa uye zvose zvatsinhirwa.' },
+      { n: '06', title: 'Nguva yekugadzira: mazuva 3 ebasa kana zvishoma', body: 'Kazhinji basa rinotora mazuva matatu ebasa kana zvishoma. Mabasa akakura kana akaoma anogona kuva nezuva rakabvumiranwa mumutengo.' },
+      { n: '07', title: 'Ronga kutora kana kutumirwa', body: 'Tinokuzivisa kana furemu yapera. Tora nekuronga paVassan Building, Harare CBD, kana kutumirwa munyika yose.' },
+      { n: '08', title: 'Bhadhara 50% yasara pakutora', body: 'Imwe 50% inobhadharwa kana wotora kana watambira furemu yako.' },
+    ]
+  : [
+      { n: '01', title: 'Submit your requirements', body: 'Use our Quote Studio (or the For Businesses form for multi-item projects) to choose your item type, A4–A0 or custom dimensions, quantity, and location.' },
+      { n: '02', title: 'Receive an individual quotation', body: 'Open WhatsApp (071 924 5537) with your prepared brief and attach a photo of your piece. We assess dimensions, materials, and delivery/collection before quoting.' },
+      { n: '03', title: 'Approve the quotation', body: 'Review your itemised or clearly described quote, including the confirmed delivery fee (if applicable) and estimated completion date.' },
+      { n: '04', title: 'Pay a 50% deposit', body: 'Pay the 50% deposit via Cash, EcoCash, or InnBucks. Frameworkz manually verifies every payment—there is no automated online card gateway.' },
+      { n: '05', title: 'Production begins after verification', body: 'No custom job moves into production until your 50% deposit is verified and final specifications are approved.' },
+      { n: '06', title: 'Usually up to 3 business days or less', body: 'Standard orders usually take up to three business days or less. Complex framing, restoration, or bulk runs may require a separately agreed completion date confirmed in your quotation.' },
+      { n: '07', title: 'Arrange collection or delivery', body: 'We notify you when your piece passes final inspection. Collect strictly by arrangement at Vassan Building, Harare CBD, or receive arranged nationwide delivery.' },
+      { n: '08', title: 'Pay the remaining 50% at handover', body: 'The remaining 50% balance is payable when your finished piece is collected or delivered.' },
+    ];
+---
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">{t.home.howEyebrow}</p>
+    <h1>{isSn ? 'Mashandiro eFrameworkz' : 'How Custom Framing Works at Frameworkz'}</h1>
+    <p class="lead" style="max-width: 62ch;">
+      {isSn
+        ? 'Kubva pakukumbira mutengo paWhatsApp kusvika pakutambira furemu yako yakagadzirwa nemuti wakanaka.'
+        : 'A clear, personal workflow designed for customers anywhere in Zimbabwe—combining guided online preparation with direct human care on WhatsApp.'}
+    </p>
+
+    <ol class="journey-list">
+      {detailedSteps.map((s) => (
+        <li class="card journey-item">
+          <span class="journey-num">{s.n}</span>
+          <div>
+            <h2>{s.title}</h2>
+            <p>{s.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="grid grid--2" style="margin-top: 2.5rem;">
+      <div class="card card--cream">
+        <h3>{isSn ? 'Nzira dzekubhadhara dzinogamuchirwa' : 'Accepted Payment Methods'}</h3>
+        <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+          {isSn
+            ? 'Tinogamuchira Cash, EcoCash, neInnBucks. Muridzi anotumira ruzivo rwekubhadhara rwemazuva iwayo mushure mekunge wabvuma mutengo.'
+            : 'We accept Cash, EcoCash, and InnBucks. Current payment instructions are shared directly by the owner once you accept a quotation; both the 50% deposit and 50% balance are verified manually.'}
+        </p>
+      </div>
+
+      <div class="card card--cream">
+        <h3>{isSn ? 'Mabasa akakura kana akaoma' : 'Complex & Bulk Completion Dates'}</h3>
+        <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+          {isSn
+            ? 'Kana basa rine zvinhu zvakawanda, kugadziridza furemu yekare, kana saizi dzakasiyana, zuva chairo rekupedza rinobvumiranwa mumutengo.'
+            : 'While production usually takes up to 3 business days or less, complex restorations, memorabilia layouts, or bulk orders may require a separately agreed completion date confirmed before deposit.'}
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a class="btn btn--primary" href={getRoute('quote', locale)}>{t.cta.requestQuote}</a>
+      <a class="btn btn--secondary" href={getRoute('delivery', locale)}>{t.nav.delivery}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey-list {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    counter-reset: journey;
+  }
+
+  .journey-item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    border-radius: 12px;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .journey-num {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--color-bg-ink);
+    color: var(--color-ink-on-dark);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .journey-item h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .journey-item p {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+</style>

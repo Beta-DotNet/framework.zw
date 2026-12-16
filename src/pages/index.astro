@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HomePage from '@/components/HomePage.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Premium Custom Wooden Framing"
+  description="Frameworkz — Zimbabwean premium custom wooden frames for photographs, artwork, certificates, jerseys and memorabilia. Serving Zimbabwe nationwide. Request a quote today."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <HomePage locale={locale} />
+</BaseLayout>

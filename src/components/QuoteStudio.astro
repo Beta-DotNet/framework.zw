@@ -1,0 +1,690 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import FrameCustomizer from '@/components/FrameCustomizer.astro';
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+const privacyUrl = getRoute('privacy', locale);
+
+const itemTypes = [
+  { value: 'Photograph', en: 'Photograph', sn: 'Mufananidzo (Photograph)' },
+  { value: 'Painting', en: 'Painting', sn: 'Pendi (Painting)' },
+  { value: 'Artwork', en: 'Artwork', sn: 'Basa reUnyanzvi (Artwork)' },
+  { value: 'Certificate', en: 'Certificate', sn: 'Chitupa (Certificate)' },
+  { value: 'Jersey', en: 'Sports Jersey', sn: 'Jesi reMutambo (Jersey)' },
+  { value: 'Memorabilia', en: 'Memorabilia', sn: 'Chinhu cheKuyeuka (Memorabilia)' },
+  { value: 'Other', en: 'Other', sn: 'Zvimwe (Other)' },
+];
+
+const sizeOptions = [
+  { value: 'A4', en: 'A4 (21.0 × 29.7 cm)', sn: 'A4 (21.0 × 29.7 cm)' },
+  { value: 'A3', en: 'A3 (29.7 × 42.0 cm)', sn: 'A3 (29.7 × 42.0 cm)' },
+  { value: 'A2', en: 'A2 (42.0 × 59.4 cm)', sn: 'A2 (42.0 × 59.4 cm)' },
+  { value: 'A1', en: 'A1 (59.4 × 84.1 cm)', sn: 'A1 (59.4 × 84.1 cm)' },
+  { value: 'A0', en: 'A0 (84.1 × 118.9 cm)', sn: 'A0 (84.1 × 118.9 cm)' },
+  { value: 'Custom', en: 'Custom dimensions', sn: 'Hukuru hwakasarudzika (Custom)' },
+  { value: 'Need help measuring', en: 'I need help measuring', sn: 'Ndinoda rubatsiro pakuyera' },
+];
+
+const serviceOptions = [
+  { value: 'Custom framing', en: 'Custom framing', sn: 'Kufurema kutsva (Custom framing)' },
+  { value: 'Mounting', en: 'Mounting', sn: 'Kuisa mount (Mounting)' },
+  { value: 'Glass replacement', en: 'Glass replacement', sn: 'Kutsiva girazi (Glass replacement)' },
+  { value: 'Frame restoration', en: 'Frame restoration', sn: 'Kugadziridza furemu (Restoration)' },
+  { value: 'Other requirements', en: 'Other requirements', sn: 'Zvimwewo (Other)' },
+];
+
+const fulfilmentOptions = [
+  {
+    value: 'Collect from Vassan Building, Harare CBD',
+    en: 'Collect by arrangement at Vassan Building, Harare CBD',
+    sn: 'Kutora nekuronga kuVassan Building, Harare CBD',
+  },
+  {
+    value: 'Nationwide delivery',
+    en: 'Nationwide delivery (fee confirmed in quote)',
+    sn: 'Kutumira munyika yose (mutengo unotsinhirwa)',
+  },
+  {
+    value: 'Delivery and installation enquiry',
+    en: 'Delivery and installation enquiry (installation quoted separately)',
+    sn: 'Kutumira nekuisa pamadziro (kunopiwa mutengo wega)',
+  },
+];
+---
+
+<section class="section">
+  <div class="container container--narrow">
+    <p class="eyebrow">{t.quoteStudio.eyebrow}</p>
+    <h1>{t.quoteStudio.title}</h1>
+    <p class="lead">{t.quoteStudio.subtitle}</p>
+
+    <div class="callout callout--warning" style="margin-block: 1.5rem;">
+      <strong>{t.quoteStudio.canvasWarning}</strong>
+    </div>
+
+    <div class="quote-studio card" data-quote-studio data-locale={locale} data-wa-base={SITE_CONFIG.whatsapp.baseUrl}>
+      <div class="progress-bar" aria-label="Quote Studio steps">
+        <span class="progress-text" data-step-indicator>
+          {isSn ? 'Nhanho 1 pa 9' : 'Step 1 of 9'}
+        </span>
+        <div class="progress-track">
+          <div class="progress-fill" data-progress-fill style="width: 11.1%"></div>
+        </div>
+      </div>
+
+      <form id="quote-studio-form" novalidate>
+        {/* Step 1: Item Type */}
+        <fieldset class="studio-step" data-step="1">
+          <legend class="step-legend">
+            {isSn ? '1. Chii chaunoda kufurema?' : '1. What would you like framed?'}
+          </legend>
+          <div class="choice-grid">
+            {itemTypes.map((item, idx) => (
+              <label class="choice-card">
+                <input
+                  type="radio"
+                  name="itemType"
+                  value={item.value}
+                  checked={idx === 0}
+                />
+                <span>{isSn ? item.sn : item.en}</span>
+              </label>
+            ))}
+          </div>
+          <div class="field" id="other-item-wrap" hidden style="margin-top: 1rem;">
+            <label class="field__label" for="otherItemDetail">
+              {isSn ? 'Tsanangura chinhu chacho' : 'Please describe the item'}
+            </label>
+            <input class="input" type="text" id="otherItemDetail" name="otherItemDetail" placeholder={isSn ? 'Sokuti: Medal kana mirror' : 'e.g. Framed vinyl, tapestry, or medal'} />
+          </div>
+          <p class="field__error" data-error-for="itemType"></p>
+        </fieldset>
+
+        {/* Step 2: Frame Size */}
+        <fieldset class="studio-step" data-step="2" hidden>
+          <legend class="step-legend">
+            {isSn ? '2. Sarudza saizi yefuremu' : '2. Select the frame size'}
+          </legend>
+          <div class="choice-grid">
+            {sizeOptions.map((sz, idx) => (
+              <label class="choice-card">
+                <input
+                  type="radio"
+                  name="sizeOption"
+                  value={sz.value}
+                  checked={idx === 0}
+                />
+                <span>{isSn ? sz.sn : sz.en}</span>
+              </label>
+            ))}
+          </div>
+
+          <div class="custom-dims" id="custom-dims-wrap" hidden>
+            <div class="grid grid--3" style="margin-top: 1rem;">
+              <div class="field">
+                <label class="field__label" for="customWidth">
+                  {isSn ? 'Hupamhi (Width)' : 'Width'}
+                </label>
+                <input class="input" type="number" id="customWidth" name="customWidth" min="0.1" step="0.1" placeholder="e.g. 45" />
+                <p class="field__error" data-error-for="customWidth"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="customHeight">
+                  {isSn ? 'Hurefu (Height)' : 'Height'}
+                </label>
+                <input class="input" type="number" id="customHeight" name="customHeight" min="0.1" step="0.1" placeholder="e.g. 60" />
+                <p class="field__error" data-error-for="customHeight"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="unit">
+                  {isSn ? 'Chiyero (Unit)' : 'Measurement unit'}
+                </label>
+                <select class="select" id="unit" name="unit">
+                  <option value="cm">Centimetres (cm)</option>
+                  <option value="inches">Inches (in)</option>
+                </select>
+                <p class="field__error" data-error-for="unit"></p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        {/* Step 3: Quantity */}
+        <fieldset class="studio-step" data-step="3" hidden>
+          <legend class="step-legend">
+            {isSn ? '3. Unoda mafuremu mangani?' : '3. How many frames do you require?'}
+          </legend>
+          <div class="field" style="max-width: 240px;">
+            <label class="field__label" for="quantity">
+              {isSn ? 'Huwandu (Quantity)' : 'Quantity'}
+            </label>
+            <input class="input" type="number" id="quantity" name="quantity" min="1" step="1" value="1" required />
+            <span class="field__hint">
+              {isSn
+                ? 'Kana uri kukumbira zvakawanda zvekambani, unogonawo kushandisa peji reFor Businesses.'
+                : 'For multi-item institutional schedules, you can also use For Businesses.'}
+            </span>
+            <p class="field__error" data-error-for="quantity"></p>
+          </div>
+        </fieldset>
+
+        {/* Step 4: Service Requirements */}
+        <fieldset class="studio-step" data-step="4" hidden>
+          <legend class="step-legend">
+            {isSn ? '4. Ndeipi sevhisi yaunoda?' : '4. Select the service required'}
+          </legend>
+          <div class="choice-grid">
+            {serviceOptions.map((srv, idx) => (
+              <label class="choice-card">
+                <input
+                  type="radio"
+                  name="service"
+                  value={srv.value}
+                  checked={idx === 0}
+                />
+                <span>{isSn ? srv.sn : srv.en}</span>
+              </label>
+            ))}
+          </div>
+          <p class="field__error" data-error-for="service"></p>
+        </fieldset>
+
+        {/* Step 5: Frame Preferences */}
+        <fieldset class="studio-step" data-step="5" hidden>
+          <legend class="step-legend">
+            {isSn ? '5. Gadzirisa chitarisiko chefuremu yako' : '5. Customize your frame preview'}
+          </legend>
+          <FrameCustomizer locale={locale} />
+          <div class="field">
+            <label class="field__label" for="preferences">
+              {isSn
+                ? 'Mamwe mashoko efuremu aunoda'
+                : 'Additional frame notes (optional)'}
+            </label>
+            <textarea
+              class="textarea"
+              id="preferences"
+              name="preferences"
+              placeholder={isSn
+                ? 'Sokuti: Ruvara rwechigarire, kana kuti ndinoda rubatsiro kusarudza...'
+                : 'e.g. A particular wood tone, a gift deadline, or help choosing a suitable finish'}
+            ></textarea>
+            <span class="field__hint">
+              {isSn
+                ? 'Chitarisiko chepamusoro chinongova chekufungidzira. Zvinowanikwa zvinosimbiswa pakupa mutengo.'
+                : 'Preview choices are visual guidance only. The available moulding profiles and finishes will be confirmed in your quotation.'}
+            </span>
+          </div>
+        </fieldset>
+
+        {/* Step 6: Location */}
+        <fieldset class="studio-step" data-step="6" hidden>
+          <legend class="step-legend">
+            {isSn ? '6. Unogara muguta ripi?' : '6. Your town or city'}
+          </legend>
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="field__label" for="town">
+                {isSn ? 'Guta kana Nzvimbo *' : 'Town or City *'}
+              </label>
+              <input class="input" type="text" id="town" name="town" required placeholder="e.g. Harare, Bulawayo, Mutare, Gweru" />
+              <p class="field__error" data-error-for="town"></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="province">
+                {isSn ? 'Dunhu / Province (optional)' : 'Province (optional)'}
+              </label>
+              <input class="input" type="text" id="province" name="province" placeholder="e.g. Harare, Bulawayo, Manicaland" />
+            </div>
+          </div>
+        </fieldset>
+
+        {/* Step 7: Fulfilment */}
+        <fieldset class="studio-step" data-step="7" hidden>
+          <legend class="step-legend">
+            {isSn ? '7. Nzira yekutora kana kutumirwa' : '7. Fulfilment preference'}
+          </legend>
+          <div class="choice-grid choice-grid--single">
+            {fulfilmentOptions.map((opt, idx) => (
+              <label class="choice-card">
+                <input
+                  type="radio"
+                  name="fulfilment"
+                  value={opt.value}
+                  checked={idx === 0}
+                />
+                <span>{isSn ? opt.sn : opt.en}</span>
+              </label>
+            ))}
+          </div>
+          <p class="field__hint" style="margin-top: 0.75rem;">
+            {isSn
+              ? 'Vassan Building, Harare CBD inzvimbo yekutora nekuronga chete (kwete chitoro). Mutengo wekutumira unotsinhirwa mumutengo wako.'
+              : 'Vassan Building, Harare CBD is an arranged collection point, not a walk-in shop. Delivery and installation charges are confirmed in your quotation.'}
+          </p>
+        </fieldset>
+
+        {/* Step 8: Additional Notes */}
+        <fieldset class="studio-step" data-step="8" hidden>
+          <legend class="step-legend">
+            {isSn ? '8. Mamwe mashoko (optional)' : '8. Additional information (optional)'}
+          </legend>
+          <div class="field">
+            <label class="field__label" for="notes">
+              {isSn ? 'Tsanangura chero zvimwe zvatinofanira kuziva' : 'Special requirements, target dates, or framing notes'}
+            </label>
+            <textarea
+              class="textarea"
+              id="notes"
+              name="notes"
+              placeholder={isSn
+                ? 'Sokuti: Chipo chebhavhadhe musi wa..., kana kuti furemu iri pakugadziriswa...'
+                : 'e.g. Gift deadline, wall hanging needs, or restoration condition notes'}
+            ></textarea>
+          </div>
+        </fieldset>
+
+        {/* Step 9: Review & WhatsApp Handoff */}
+        <fieldset class="studio-step" data-step="9" hidden>
+          <legend class="step-legend">
+            {isSn ? '9. Tarisa chikumbiro chako & WhatsApp' : '9. Review & open WhatsApp'}
+          </legend>
+
+          <div class="summary-box" id="quote-summary-preview"></div>
+
+          <div class="field" style="margin-top: 1.15rem;">
+            <label class="field__label" for="editable-wa-message">
+              {isSn
+                ? 'Shoko reWhatsApp (unogona kurigadzirisa usati watumira)'
+                : 'Editable WhatsApp message'}
+            </label>
+            <textarea class="textarea textarea--message" id="editable-wa-message" rows="10"></textarea>
+          </div>
+
+          <div class="callout" style="margin-top: 1rem;">
+            <strong>{t.quoteStudio.privacyGateTitle}:</strong> {t.quoteStudio.privacyGateBody}{' '}
+            <a href={privacyUrl}>{isSn ? 'Verenga Privacy Notice' : 'Read Privacy Notice'}</a>.
+          </div>
+
+          <div class="handoff-actions">
+            <a
+              id="quote-wa-launch"
+              class="btn btn--whatsapp"
+              href={SITE_CONFIG.whatsapp.baseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {isSn
+                ? `Vhura WhatsApp (${SITE_CONFIG.whatsapp.displayNumber})`
+                : `Open WhatsApp (${SITE_CONFIG.whatsapp.displayNumber})`}
+            </a>
+            <button type="button" class="btn btn--secondary" id="copy-quote-msg">
+              {isSn ? 'Kopa Shoko' : 'Copy Message'}
+            </button>
+          </div>
+
+          <p class="field__hint" id="quote-handoff-status" aria-live="polite" style="margin-top: 0.75rem;">
+            {t.quoteStudio.noAutoClaim} {t.quoteStudio.whatsappFallback}
+          </p>
+        </fieldset>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn--secondary" id="wizard-prev" hidden>
+            ← {isSn ? 'Dzokera' : 'Back'}
+          </button>
+          <button type="button" class="btn btn--primary" id="wizard-next">
+            {isSn ? 'Enderera Mberi' : 'Continue'} →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    composeWhatsAppHandoffUrl,
+    formatIndividualQuoteMessage,
+    validateIndividualQuote,
+    type IndividualQuoteInput,
+    type QuoteSizeOption,
+  } from '@/scripts/quoteLogic';
+
+  const root = document.querySelector<HTMLElement>('[data-quote-studio]');
+  const form = document.getElementById('quote-studio-form') as HTMLFormElement | null;
+
+  if (root && form) {
+    const locale = (root.getAttribute('data-locale') === 'sn' ? 'sn' : 'en') as 'en' | 'sn';
+    const steps = Array.from(form.querySelectorAll<HTMLElement>('.studio-step'));
+    const prevBtn = document.getElementById('wizard-prev') as HTMLButtonElement;
+    const nextBtn = document.getElementById('wizard-next') as HTMLButtonElement;
+    const stepIndicator = form.parentElement?.querySelector<HTMLElement>('[data-step-indicator]');
+    const progressFill = form.parentElement?.querySelector<HTMLElement>('[data-progress-fill]');
+    const otherWrap = document.getElementById('other-item-wrap');
+    const customDimsWrap = document.getElementById('custom-dims-wrap');
+    const summaryBox = document.getElementById('quote-summary-preview');
+    const editableMsg = document.getElementById('editable-wa-message') as HTMLTextAreaElement;
+    const waLaunch = document.getElementById('quote-wa-launch') as HTMLAnchorElement;
+    const copyBtn = document.getElementById('copy-quote-msg') as HTMLButtonElement;
+    const statusEl = document.getElementById('quote-handoff-status');
+
+    let currentStep = 1;
+    const totalSteps = steps.length;
+
+    // Pre-fill from URL query parameters (?service=... or ?size=...)
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get('service');
+    if (serviceParam) {
+      const matchedItem = form.querySelector<HTMLInputElement>(`input[name="itemType"][value="${CSS.escape(serviceParam)}"]`);
+      if (matchedItem) matchedItem.checked = true;
+      const matchedService = form.querySelector<HTMLInputElement>(`input[name="service"][value="${CSS.escape(serviceParam)}"]`);
+      if (matchedService) matchedService.checked = true;
+      if (serviceParam === 'Delivery & Installation') {
+        const matchedFulfilment = form.querySelector<HTMLInputElement>('input[name="fulfilment"][value="Delivery and installation enquiry"]');
+        if (matchedFulfilment) matchedFulfilment.checked = true;
+      }
+    }
+
+    const readPayload = (): IndividualQuoteInput => {
+      const data = new FormData(form);
+      return {
+        itemType: String(data.get('itemType') || ''),
+        otherItemDetail: String(data.get('otherItemDetail') || ''),
+        sizeOption: (String(data.get('sizeOption') || 'A4') as QuoteSizeOption),
+        customWidth: String(data.get('customWidth') || ''),
+        customHeight: String(data.get('customHeight') || ''),
+        unit: (String(data.get('unit') || 'cm') as 'cm' | 'inches'),
+        quantity: String(data.get('quantity') || '1'),
+        service: String(data.get('service') || 'Custom framing'),
+        frameDesign: String(data.get('frameDesign') || ''),
+        preferences: String(data.get('preferences') || ''),
+        town: String(data.get('town') || ''),
+        province: String(data.get('province') || ''),
+        fulfilment: String(data.get('fulfilment') || ''),
+        notes: String(data.get('notes') || ''),
+      };
+    };
+
+    const syncConditionalFields = () => {
+      const itemVal = (form.querySelector('input[name="itemType"]:checked') as HTMLInputElement | null)?.value;
+      if (otherWrap) otherWrap.hidden = itemVal !== 'Other';
+
+      const sizeVal = (form.querySelector('input[name="sizeOption"]:checked') as HTMLInputElement | null)?.value;
+      if (customDimsWrap) customDimsWrap.hidden = sizeVal !== 'Custom';
+    };
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {
+        el.textContent = '';
+      });
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    };
+
+    const validateCurrentStep = (): boolean => {
+      clearErrors();
+      const payload = readPayload();
+      const result = validateIndividualQuote(payload, locale);
+
+      const stepFieldMap: Record<number, string[]> = {
+        1: ['itemType'],
+        2: ['customWidth', 'customHeight', 'unit'],
+        3: ['quantity'],
+        4: ['service'],
+        6: ['town'],
+        7: ['fulfilment'],
+      };
+
+      const relevant = stepFieldMap[currentStep] || [];
+      let hasError = false;
+      relevant.forEach((field) => {
+        if (result.errors[field]) {
+          hasError = true;
+          const errEl = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+          if (errEl) errEl.textContent = result.errors[field];
+          const inputEl = form.querySelector<HTMLElement>(`[name="${field}"]`);
+          inputEl?.setAttribute('aria-invalid', 'true');
+        }
+      });
+      return !hasError;
+    };
+
+    const renderReview = () => {
+      const payload = readPayload();
+      const msg = formatIndividualQuoteMessage(payload, locale);
+      if (editableMsg) {
+        editableMsg.value = msg;
+        waLaunch.href = composeWhatsAppHandoffUrl(msg);
+      }
+
+      if (summaryBox) {
+        const sizeLabel =
+          payload.sizeOption === 'Custom'
+            ? `${payload.customWidth} × ${payload.customHeight} ${payload.unit}`
+            : payload.sizeOption;
+
+        summaryBox.innerHTML = '';
+        const rows = [
+          [locale === 'sn' ? 'Chinhu' : 'Item', payload.itemType === 'Other' && payload.otherItemDetail ? `Other (${payload.otherItemDetail})` : payload.itemType],
+          [locale === 'sn' ? 'Saizi' : 'Size', sizeLabel],
+          [locale === 'sn' ? 'Huwandu' : 'Quantity', String(payload.quantity)],
+          [locale === 'sn' ? 'Basa' : 'Service', payload.service],
+          ...(payload.frameDesign ? [[locale === 'sn' ? 'Chitarisiko chefuremu' : 'Frame preview', payload.frameDesign]] : []),
+          [locale === 'sn' ? 'Nzvimbo' : 'Location', payload.province ? `${payload.town}, ${payload.province}` : payload.town],
+          [locale === 'sn' ? 'Kutora/Kutumira' : 'Fulfilment', payload.fulfilment],
+        ];
+        rows.forEach(([k, v]) => {
+          const row = document.createElement('div');
+          row.className = 'summary-row';
+          const dt = document.createElement('strong');
+          dt.textContent = k;
+          const dd = document.createElement('span');
+          dd.textContent = v;
+          row.append(dt, dd);
+          summaryBox.append(row);
+        });
+      }
+    };
+
+    const showStep = (stepNum: number) => {
+      currentStep = Math.max(1, Math.min(totalSteps, stepNum));
+      steps.forEach((el, idx) => {
+        el.hidden = idx + 1 !== currentStep;
+      });
+      prevBtn.hidden = currentStep === 1;
+      nextBtn.hidden = currentStep === totalSteps;
+      if (stepIndicator) {
+        stepIndicator.textContent =
+          locale === 'sn'
+            ? `Nhanho ${currentStep} pa ${totalSteps}`
+            : `Step ${currentStep} of ${totalSteps}`;
+      }
+      if (progressFill) {
+        progressFill.style.width = `${(currentStep / totalSteps) * 100}%`;
+      }
+      if (currentStep === totalSteps) {
+        renderReview();
+      }
+    };
+
+    form.addEventListener('change', syncConditionalFields);
+
+    nextBtn.addEventListener('click', () => {
+      if (validateCurrentStep()) {
+        showStep(currentStep + 1);
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      showStep(currentStep - 1);
+    });
+
+    editableMsg?.addEventListener('input', () => {
+      waLaunch.href = composeWhatsAppHandoffUrl(editableMsg.value);
+    });
+
+    waLaunch?.addEventListener('click', () => {
+      if (statusEl) {
+        statusEl.textContent =
+          locale === 'sn'
+            ? 'WhatsApp iri kuvhurwa nedraft rako. Chikumbiro chinotumirwa kana wadzvanya Send muWhatsApp. Yeuka kuwedzera mufananidzo!'
+            : 'WhatsApp has been opened with your draft message. Please review, attach your item photo, and tap Send inside WhatsApp.';
+      }
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(editableMsg.value);
+        copyBtn.textContent = locale === 'sn' ? 'Yakopiwa!' : 'Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = locale === 'sn' ? 'Kopa Shoko' : 'Copy Message';
+        }, 2000);
+      } catch {
+        editableMsg.select();
+      }
+    });
+
+    syncConditionalFields();
+    showStep(1);
+  }
+</script>
+
+<style>
+  .quote-studio {
+    gap: 1.5rem;
+  }
+
+  .progress-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .progress-text {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-walnut);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-linen);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--color-bg-ink);
+    transition: width 260ms var(--ease-out);
+  }
+
+  .studio-step {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .step-legend {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-ink);
+  }
+
+  .choice-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  }
+
+  .choice-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-card {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(23, 20, 18, 0.2);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-cream);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .choice-card:has(input:checked) {
+    border-color: var(--color-ink);
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    font-weight: 600;
+  }
+
+  .choice-card input {
+    accent-color: var(--color-ink);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .summary-box {
+    display: grid;
+    gap: 0.5rem;
+    background: var(--color-bg-cream);
+    border: var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+
+  :global(.summary-row) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    padding-bottom: 0.45rem;
+    border-bottom: var(--border-subtle);
+  }
+
+  :global(.summary-row:last-child) {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .textarea--message {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    min-height: 220px;
+  }
+
+  .handoff-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .wizard-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: var(--border-subtle);
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+---
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">{t.about.eyebrow}</p>
+    <h1 style="max-width: 18ch;">{t.about.title}</h1>
+
+    <div class="grid grid--2" style="margin-top: 2rem;">
+      <article class="card">
+        <span class="badge">{t.about.originTitle}</span>
+        <h2>{isSn ? 'Chikonzero chekuvambwa' : 'Why Frameworkz Was Created'}</h2>
+        <p style="color: var(--color-ink-muted);">{t.about.originBody}</p>
+        <p style="color: var(--color-ink-muted);">
+          {isSn
+            ? 'Tinopa rubatsiro munyika yose yeZimbabwe, uye mafuremu apedzwa anotorwa nekuronga kuVassan Building, Harare CBD kana kutumirwa kumusha kana kuhofisi.'
+            : 'Serving customers nationwide across Zimbabwe, Frameworkz pairs hands-on wooden framing craftsmanship with clear WhatsApp communication and arranged collection at Vassan Building, Harare CBD.'}
+        </p>
+      </article>
+
+      <div class="grid" style="gap: 1rem;">
+        <article class="card card--cream">
+          <span class="badge">{t.about.missionLabel}</span>
+          <p style="font-family: var(--font-display); font-size: 1.45rem; line-height: 1.35;">
+            “{t.about.mission}”
+          </p>
+        </article>
+        <article class="card card--cream">
+          <span class="badge">{t.about.visionLabel}</span>
+          <p style="font-family: var(--font-display); font-size: 1.45rem; line-height: 1.35;">
+            “{t.about.vision}”
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <h2>{t.about.valuesTitle}</h2>
+      <div class="grid grid--3" style="margin-top: 1.25rem;">
+        {t.about.values.map((val, idx) => (
+          <article class="card">
+            <span class="eyebrow" style="margin-bottom: 0;">0{idx + 1}</span>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.25rem;">{val.title}</h3>
+            <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">{val.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+      <div>
+        <strong>{t.brand.proposedNote}</strong>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+        <a class="btn btn--primary" href={getRoute('quote', locale)}>{t.cta.requestQuote}</a>
+        <a class="btn btn--secondary" href={getRoute('services', locale)}>{t.cta.viewServices}</a>
+      </div>
+    </div>
+  </div>
+</section>

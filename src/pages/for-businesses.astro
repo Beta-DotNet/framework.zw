@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ForBusinessesView from '@/components/views/ForBusinessesView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="For Businesses"
+  description="Corporate, school, church and bulk custom wooden framing for organisations across Zimbabwe. Request a structured corporate quotation via WhatsApp."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <ForBusinessesView locale={locale} />
+</BaseLayout>

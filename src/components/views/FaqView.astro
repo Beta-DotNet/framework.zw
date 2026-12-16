@@ -1,0 +1,50 @@
+---
+import { FAQS } from '@/data/content';
+import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/site';
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+import FaqAccordion from '@/components/FaqAccordion.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+const activeFaqs = FAQS.filter((f) => f.active).sort((a, b) => a.order - b.order);
+---
+
+<section class="section">
+  <div class="container container--narrow">
+    <p class="eyebrow">{t.home.faqEyebrow}</p>
+    <h1>{isSn ? 'Mibvunzo Inowanzo Bvunzwa' : 'Frequently Asked Questions'}</h1>
+    <p class="lead" style="margin-bottom: 2rem;">
+      {isSn
+        ? 'Mhinduro dzakajeka pamusoro pesaizi, kugadzira, deposit ye50%, kutumira, nekutora.'
+        : 'Confirmed answers on sizes, custom measurements, quotations, the 50% deposit schedule, production timing, collection, and delivery.'}
+    </p>
+
+    <FaqAccordion items={activeFaqs} locale={locale} />
+
+    <div class="card card--cream" style="margin-top: 2.25rem;">
+      <h2 style="font-size: 1.5rem;">{isSn ? 'Une mumwe mubvunzo here?' : 'Still have a question?'}</h2>
+      <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+        {isSn
+          ? `Taura nesu paWhatsApp (${SITE_CONFIG.whatsapp.displayNumber}) kana tanga neQuote Studio.`
+          : `Message Frameworkz directly on WhatsApp (${SITE_CONFIG.whatsapp.displayNumber}) or start a guided request in Quote Studio.`}
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a
+          class="btn btn--whatsapp"
+          href={buildWhatsAppUrl(isSn ? 'Mhoro Frameworkz, ndine mubvunzo nezvekufurema.' : 'Hello Frameworkz, I have a question about framing.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.cta.whatsappLabel}
+        </a>
+        <a class="btn btn--primary" href={getRoute('quote', locale)}>{t.cta.requestQuote}</a>
+      </div>
+    </div>
+  </div>
+</section>

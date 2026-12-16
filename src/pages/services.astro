@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServicesView from '@/components/views/ServicesView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Custom Framing Services"
+  description="Custom wooden frames in A4–A0 and bespoke sizes. Mounting, glass replacement, frame restoration, corporate framing, delivery and installation across Zimbabwe."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <ServicesView locale={locale} />
+</BaseLayout>

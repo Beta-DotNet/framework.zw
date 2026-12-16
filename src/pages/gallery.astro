@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GalleryView from '@/components/views/GalleryView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Browse genuine Frameworkz custom wooden framing projects — photographs, artwork, certificates, jerseys, corporate work and restorations."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <GalleryView locale={locale} />
+</BaseLayout>

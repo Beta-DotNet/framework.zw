@@ -1,0 +1,1061 @@
+---
+import { FAQS, GALLERY_PROJECTS, SERVICES } from '@/data/content';
+import { getDict, pickText } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+import FeaturedCarousel from '@/components/FeaturedCarousel.astro';
+import FaqAccordion from '@/components/FaqAccordion.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+
+const activeServices = SERVICES.filter((s) => s.active).slice(0, 6);
+const framingImages = [
+  '/images/framing-inspiration-held-print.webp',
+  '/images/framing-inspiration-prints.webp',
+  '/images/framing-inspiration-gallery.webp',
+  '/images/framing-inspiration-certificates.webp',
+  '/images/framing-inspiration-collectibles.webp',
+  '/images/framing-inspiration-monochrome-room.png',
+];
+const featuredFaqs = FAQS.filter((f) => f.active && f.featuredOnHome).slice(0, 6);
+const dummyTestimonials = [
+  {
+    quote: 'Joining the community has been a life-changing experience for me. The warmth and support from the community have helped me grow in my faith and find true belonging.',
+    name: 'Sarah M.',
+  },
+  {
+    quote: 'The conversations here always inspire and motivate me to live faithfully. I leave feeling uplifted and ready to make a difference in the world around me.',
+    name: 'John T.',
+  },
+  {
+    quote: 'This community has given me a renewed sense of purpose and a welcoming place to grow.',
+    name: 'Michael S.',
+  },
+];
+const approvedGallery = GALLERY_PROJECTS.filter((x) => x.published && x.permissionConfirmed).slice(0, 3);
+---
+
+<section class="hero">
+  <img
+    class="hero-image"
+    src="/images/frameworkz-hero-living-room.png"
+    alt="Warm living room with a large framed landscape painting above a sofa"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>{t.hero.headline}</h1>
+      <p class="lead hero-sub">{t.hero.subheadline}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn--light" href={getRoute('quote', locale)}>
+          {t.cta.requestQuote}
+        </a>
+      </div>
+    </div>
+
+    <a
+      class="hero-location"
+      href="https://maps.google.com/?q=Vassan+Building%2C+Harare+CBD"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t.brand.collectionPointShort}
+    >
+      <span class="hero-location__pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M19 10.1c0 5.2-7 11.4-7 11.4S5 15.3 5 10.1a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2.3" />
+        </svg>
+      </span>
+      <span class="hero-location__copy">
+        <span>{locale === 'sn' ? 'Kutora nekuronga' : 'Collection by arrangement'}</span>
+        <strong>Vassan Building</strong>
+        <span>Harare CBD</span>
+      </span>
+      <span class="hero-location__arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<FeaturedCarousel locale={locale} />
+
+<section class="section destinations-section">
+  <div class="container">
+    <div class="destination-heading">
+      <p class="eyebrow">{t.home.servicesEyebrow}</p>
+      <h2>{t.home.servicesTitle}</h2>
+      <p>{t.home.servicesIntro}</p>
+    </div>
+
+    <div class="destination-grid">
+      {activeServices.slice(0, 4).map((service, index) => (
+        <article class="destination-card">
+          <a
+            class="destination-card__visual"
+            href={`${getRoute('quote', locale)}?service=${encodeURIComponent(service.quoteCategoryKey)}`}
+            aria-label={pickText(service.title, locale)}
+          >
+            <img
+              class="destination-card__image"
+              src={framingImages[index]}
+              alt={pickText(service.title, locale)}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="destination-card__shade" aria-hidden="true"></span>
+            <span class="destination-card__badge">
+              {locale === 'sn' ? 'Mafuremu akagadzirwa' : 'Custom framing'}
+            </span>
+            <span class="destination-card__indicators" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            <span class="destination-card__content">
+              <span class="destination-card__title-row">
+                <strong>{pickText(service.title, locale)}</strong>
+                <span>{locale === 'sn' ? 'Mutengo pakukumbira' : 'Quote on request'}</span>
+              </span>
+              <span class="destination-card__description">
+                {pickText(service.shortDescription, locale)}
+              </span>
+              <span class="destination-card__details">
+                <span class="destination-card__detail">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <rect x="2" y="3" width="12" height="10" rx="1" />
+                    <rect x="4" y="5" width="8" height="6" rx=".5" />
+                  </svg>
+                  <span>{locale === 'sn' ? 'Furemu yemuti' : 'Wooden frame'}</span>
+                </span>
+                {service.confirmedOptions[locale].slice(0, 2).map((option) => (
+                  <span class="destination-card__detail">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 13 13 3M5 3h8v8" />
+                    </svg>
+                    <span>{option}</span>
+                  </span>
+                ))}
+              </span>
+            </span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section stories-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{t.home.featuredEyebrow}</p>
+        <h2>{t.home.featuredTitle}</h2>
+      </div>
+      <a class="btn btn--secondary" href={getRoute('gallery', locale)}>
+        {t.cta.exploreWork}
+      </a>
+    </div>
+
+    {approvedGallery.length > 0 ? (
+      <div class="story-layout">
+        {approvedGallery.map((project, index) => (
+          index === 0 ? (
+            <article class="story-feature">
+              <img
+                src={project.coverImage}
+                alt={pickText(project.coverAlt, locale)}
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="story-feature__copy">
+                <span class="badge">{project.category}</span>
+                <h3>{pickText(project.title, locale)}</h3>
+                <p>{pickText(project.caption, locale)}</p>
+              </div>
+            </article>
+          ) : (
+            <article class="story-small">
+              <img
+                src={project.coverImage}
+                alt={pickText(project.coverAlt, locale)}
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <span class="badge">{project.category}</span>
+                <h3>{pickText(project.title, locale)}</h3>
+                <p>{pickText(project.caption, locale)}</p>
+              </div>
+            </article>
+          )
+        ))}
+      </div>
+    ) : (
+      <div class="callout callout--warning" style="margin-bottom: 2rem;">
+        <strong>{t.gallery.emptyTitle}:</strong> {t.gallery.emptyBody}
+      </div>
+    )}
+
+  </div>
+</section>
+
+<section class="section highlights-section">
+  <div class="container">
+    <div class="testimonial-heading">
+      <p class="testimonial-eyebrow">Testimonial</p>
+      <h2>How lives are transformed<br />through love, and faith.</h2>
+    </div>
+
+    <div class="testimonial-layout">
+      {dummyTestimonials.slice(0, 2).map((item) => (
+        <article class="testimonial-card">
+          <span class="testimonial-avatar" aria-hidden="true">
+            {item.name.charAt(0)}
+          </span>
+          <blockquote>“{item.quote}”</blockquote>
+          <footer>{item.name}</footer>
+        </article>
+      ))}
+
+      <article class="testimonial-card testimonial-card--image">
+        <img
+          src="/images/framing-inspiration-monochrome-room.png"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="testimonial-card__overlay"></div>
+        <span class="testimonial-avatar testimonial-avatar--photo" aria-hidden="true">M</span>
+        <blockquote>“{dummyTestimonials[2].quote}”</blockquote>
+        <footer>{dummyTestimonials[2].name}</footer>
+      </article>
+
+      <div class="testimonial-progress" aria-hidden="true">
+        <span class="testimonial-progress__active"></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inspiration-banner">
+  <div class="container inspiration-banner__inner">
+    <h2>{t.hero.headline}</h2>
+    <p>{t.hero.subheadline}</p>
+    <div class="hero-actions">
+      <a class="btn btn--light" href={getRoute('quote', locale)}>
+        {t.cta.requestQuote}
+      </a>
+      <a class="btn btn--outline-light" href={getRoute('gallery', locale)}>
+        {t.cta.exploreWork}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{t.home.faqEyebrow}</p>
+        <h2>{t.home.faqTitle}</h2>
+      </div>
+      <a class="btn btn--secondary" href={getRoute('faq', locale)}>
+        {t.home.faqCta}
+      </a>
+    </div>
+
+    <FaqAccordion items={featuredFaqs} locale={locale} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    isolation: isolate;
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-height: clamp(590px, 78vh, 780px);
+    min-height: clamp(590px, 78svh, 780px);
+    overflow: hidden;
+    padding-block: clamp(7.5rem, 10vw, 9.5rem) clamp(2.5rem, 5vw, 4rem);
+    background: #211f1c;
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    background:
+      linear-gradient(90deg, rgba(12, 11, 10, 0.78) 0%, rgba(12, 11, 10, 0.55) 42%, rgba(12, 11, 10, 0.16) 100%),
+      linear-gradient(0deg, rgba(12, 11, 10, 0.46) 0%, rgba(12, 11, 10, 0) 58%);
+  }
+
+  .hero-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .hero-grid {
+    display: grid;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: end;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 920px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 240px;
+    }
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-copy h1 {
+    max-width: 18ch;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: clamp(2.8rem, 5vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .hero-sub {
+    max-width: 58ch;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.55;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+  }
+
+  .hero-actions .btn {
+    min-height: 48px;
+    padding-inline: 1.5rem;
+  }
+
+  .hero-location {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-self: end;
+    width: min(100%, 240px);
+    box-sizing: border-box;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.54);
+    border-radius: 12px;
+    background: rgba(250, 246, 238, 0.96);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .hero-location:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+  }
+
+  .hero-location__pin {
+    display: grid;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: #edf2ec;
+    color: var(--color-walnut-deep);
+  }
+
+  .hero-location__pin svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
+
+  .hero-location__copy {
+    display: grid;
+    min-width: 0;
+    gap: 0.12rem;
+    font-size: var(--text-xs);
+    line-height: 1.3;
+  }
+
+  .hero-location__copy strong {
+    font-size: var(--text-sm);
+  }
+
+  .hero-location__copy > span:first-child,
+  .hero-location__copy > span:last-child {
+    color: var(--color-ink-subtle);
+  }
+
+  .hero-location__arrow {
+    align-self: flex-start;
+    margin-left: auto;
+    font-size: 1rem;
+    color: var(--color-ink-subtle);
+  }
+
+  @media (max-width: 919px) {
+    .hero-location {
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      min-height: clamp(600px, 88vh, 780px);
+      min-height: clamp(600px, 88svh, 780px);
+      padding-block: 7.25rem 2rem;
+    }
+
+    .hero::before {
+      background:
+        linear-gradient(0deg, rgba(12, 11, 10, 0.82) 0%, rgba(12, 11, 10, 0.54) 52%, rgba(12, 11, 10, 0.26) 100%);
+    }
+
+    .hero-image {
+      object-position: center 45%;
+    }
+
+    .hero-grid {
+      gap: 1.5rem;
+    }
+
+    .hero-copy h1 {
+      max-width: 12ch;
+      font-size: clamp(2.75rem, 11vw, 4.1rem);
+    }
+
+    .hero-location {
+      width: min(100%, 280px);
+    }
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-intro {
+    max-width: 60ch;
+    font-size: var(--text-base);
+  }
+
+  .image-disclaimer {
+    max-width: 82ch;
+    margin: 0.75rem 0 0;
+    color: var(--color-ink-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .image-disclaimer a {
+    color: inherit;
+  }
+
+  .gallery-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .testimonial-card {
+    margin: 0;
+  }
+
+  .testimonial-card footer {
+    margin-top: auto;
+    font-size: var(--text-xs);
+    color: var(--color-ink-subtle);
+  }
+
+  .destinations-section {
+    background: #f1f2f4;
+  }
+
+  .destination-heading {
+    max-width: 760px;
+    margin: 0 auto clamp(1.5rem, 3vw, 2.25rem);
+    text-align: center;
+  }
+
+  .destination-heading .eyebrow {
+    display: none;
+  }
+
+  .destination-heading h2 {
+    margin: 0 0 0.55rem;
+    color: #17191d;
+    font-size: clamp(2rem, 3.4vw, 3.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+
+  .destination-heading > p:last-child {
+    margin: 0;
+    color: #4f5358;
+    font-size: var(--text-sm);
+  }
+
+  .destination-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  }
+
+  .destination-card {
+    min-width: 0;
+  }
+
+  .destination-card__visual {
+    position: relative;
+    display: block;
+    aspect-ratio: 0.76;
+    min-height: 340px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 18px;
+    background: #25322c;
+    box-shadow: 0 10px 24px rgba(23, 20, 18, 0.12);
+    text-decoration: none;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .destination-card__visual:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(23, 20, 18, 0.16);
+  }
+
+  .destination-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-med);
+  }
+
+  .destination-card__visual:hover .destination-card__image {
+    transform: scale(1.04);
+  }
+
+  .destination-card__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 14, 14, 0.12) 0%,
+      rgba(8, 14, 14, 0.02) 40%,
+      rgba(8, 14, 14, 0.48) 66%,
+      rgba(8, 14, 14, 0.7) 100%
+    );
+  }
+
+  .destination-card__badge {
+    position: absolute;
+    top: 1.1rem;
+    left: 1rem;
+    padding: 0.42rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1.1;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .destination-card__indicators {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    display: flex;
+    gap: 0.2rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .destination-card__indicators i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .destination-card__indicators i:first-child {
+    background: #ffffff;
+  }
+
+  .destination-card__content {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    padding: 0.9rem;
+    border: 0;
+    border-radius: 14px 14px 18px 18px;
+    background: rgba(19, 27, 26, 0.42);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+  }
+
+  .destination-card__title-row {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .destination-card__title-row strong {
+    display: -webkit-box;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: clamp(0.9rem, 1.25vw, 1.08rem);
+    font-weight: 600;
+    line-height: 1.25;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .destination-card__title-row > span {
+    flex: 0 0 auto;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .destination-card__description {
+    display: -webkit-box;
+    min-height: 2.6em;
+    margin-top: 0.35rem;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.73rem;
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .destination-card__details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0.85rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .destination-card__detail {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.28rem;
+    padding-inline: 0.35rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.61rem;
+    line-height: 1.2;
+  }
+
+  .destination-card__detail:first-child {
+    padding-left: 0;
+  }
+
+  .destination-card__detail + .destination-card__detail {
+    border-left: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .destination-card__detail svg {
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.2;
+  }
+
+  .destination-card__detail > span {
+    display: -webkit-box;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  @media (max-width: 599px) {
+    .destination-grid {
+      gap: 1rem;
+    }
+
+    .destination-card__visual {
+      min-height: 280px;
+    }
+
+    .destination-card__details {
+      display: none;
+    }
+
+    .destination-card__content {
+      padding: 0.75rem;
+    }
+
+    .destination-card__title-row > span,
+    .destination-card__description {
+      display: none;
+    }
+
+    .destination-card__title-row strong {
+      font-size: 0.88rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .destination-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1160px) {
+    .destination-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 420px) {
+    .destination-card__visual {
+      aspect-ratio: 0.72;
+      min-height: 190px;
+    }
+
+    .destination-card__content {
+      padding: 0.6rem;
+    }
+
+    .destination-card__title-row strong {
+      font-size: 0.78rem;
+      line-height: 1.2;
+    }
+
+    .destination-card__badge,
+    .destination-card__indicators {
+      display: none;
+    }
+
+    .destination-card__content {
+      border-radius: 0 0 18px 18px;
+    }
+  }
+
+  .stories-section {
+    background: #ffffff;
+  }
+
+  .story-layout {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .story-feature {
+    position: relative;
+    min-height: 360px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #dfe1e5;
+  }
+
+  .story-feature img,
+  .story-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .story-feature__copy {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    padding: 1rem;
+    background: rgba(250,246,238,.94);
+  }
+
+  .story-feature__copy h3,
+  .story-small h3 {
+    margin: 0.4rem 0 0.25rem;
+  }
+
+  .story-feature__copy p,
+  .story-small p {
+    font-size: var(--text-xs);
+  }
+
+  .story-small {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0.85rem;
+    min-height: 132px;
+  }
+
+  .story-small img {
+    height: 132px;
+    border-radius: 3px;
+  }
+
+  .highlights-section {
+    background: #f1f2f4;
+  }
+
+  .testimonial-heading {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .testimonial-eyebrow {
+    margin: 0 0 0.55rem;
+    color: #6e6f72;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .testimonial-heading h2 {
+    max-width: 690px;
+    margin: 0;
+    color: #17191d;
+    font-size: clamp(2rem, 3.4vw, 3.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+
+  .testimonial-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .testimonial-card {
+    position: relative;
+    display: grid;
+    min-height: 300px;
+    margin: 0;
+    align-content: start;
+    grid-template-rows: auto 1fr auto;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border: 1px solid rgba(23, 20, 18, 0.06);
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  .testimonial-avatar {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 1.1rem;
+    place-items: center;
+    border-radius: 50%;
+    background: #dfe4ea;
+    color: #29313a;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .testimonial-avatar--0 {
+    background: #d8e1ed;
+  }
+
+  .testimonial-avatar--1 {
+    background: #d7d4cb;
+  }
+
+  .testimonial-card blockquote {
+    align-self: start;
+    margin: 0;
+    color: #26282b;
+    font-family: var(--font-sans);
+    font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+    font-style: normal;
+    line-height: 1.45;
+  }
+
+  .testimonial-card footer {
+    margin-top: 1.25rem;
+    color: #25272a;
+    font-size: var(--text-sm);
+  }
+
+  .testimonial-card--image {
+    min-height: 300px;
+    overflow: hidden;
+    border: 0;
+    color: #ffffff;
+  }
+
+  .testimonial-card--image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .testimonial-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(19, 25, 29, 0.08) 20%, rgba(12, 16, 18, 0.82) 100%);
+  }
+
+  .testimonial-card--image .testimonial-avatar,
+  .testimonial-card--image blockquote,
+  .testimonial-card--image footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  .testimonial-avatar--photo {
+    display: none;
+  }
+
+  .testimonial-card--image blockquote {
+    align-self: end;
+    color: #ffffff;
+  }
+
+  .testimonial-card--image footer {
+    margin-top: 1rem;
+    color: #ffffff;
+  }
+
+  .testimonial-progress {
+    display: none;
+  }
+
+  .inspiration-banner {
+    background: #7e7e80;
+    color: #ffffff;
+  }
+
+  .inspiration-banner__inner {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .inspiration-banner h2 {
+    max-width: 18ch;
+    color: #ffffff;
+  }
+
+  .inspiration-banner p {
+    max-width: 65ch;
+    color: rgba(255,255,255,.88);
+  }
+
+  .inspiration-banner .hero-actions {
+    justify-content: center;
+    margin: 0.5rem 0 0;
+  }
+
+  @media (min-width: 760px) {
+    .story-layout {
+      grid-template-columns: 1.55fr 0.45fr;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+
+    .story-feature {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    .story-small {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      min-height: 0;
+    }
+
+    .story-small:nth-of-type(2) {
+      grid-row: 1;
+    }
+
+    .story-small:nth-of-type(3) {
+      grid-row: 2;
+    }
+
+    .story-small img {
+      height: 132px;
+    }
+
+    .testimonial-layout {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .testimonial-card {
+      min-height: clamp(300px, 29vw, 330px);
+    }
+
+    .testimonial-progress {
+      position: absolute;
+      right: -1.25rem;
+      top: 50%;
+      display: grid;
+      gap: 0.25rem;
+      transform: translateY(-50%);
+    }
+
+    .testimonial-progress span {
+      width: 3px;
+      height: 9px;
+      border-radius: 999px;
+      background: #bfc1c4;
+    }
+
+    .testimonial-progress__active {
+      height: 18px !important;
+      background: #7a7d80 !important;
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import { SERVICES } from '@/data/content';
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+import ServiceCards from '@/components/ServiceCards.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+const activeServices = SERVICES.filter((s) => s.active).sort((a, b) => a.order - b.order);
+---
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">{isSn ? 'Mabasa Edu eKufurema' : 'Service Catalogue'}</p>
+    <h1>{isSn ? 'Mabasa eFrameworkz eMafuremu eMuti' : 'Custom Wooden Framing Services'}</h1>
+    <p class="lead" style="max-width: 64ch;">
+      {isSn
+        ? 'Tinogadzira mafuremu emuti musaizi dzeA4 kusvika kuA0 pamwe nehukuru hwakasarudzika, tichibatsira vanhu mumwe nemumwe nemakambani muZimbabwe yose.'
+        : 'Frameworkz manufactures custom wooden frames in standard A4 to A0 sizes and custom dimensions, alongside mounting, glass replacement, restoration, corporate framing, delivery, and installation.'}
+    </p>
+
+    <div class="callout callout--warning" style="margin-block: 1.75rem;">
+      <strong>{isSn ? 'Chiziviso Chakakosha:' : 'Service Boundary:'}</strong>{' '}
+      {isSn
+        ? 'Frameworkz HAIKWEVI machira ecanvas (Canvas stretching is NOT offered).'
+        : 'Frameworkz does NOT offer canvas stretching. If your painting or print is ready for framing without stretching, we are glad to quote a custom wooden frame.'}
+    </div>
+
+    <ServiceCards services={activeServices} locale={locale} compact={false} />
+
+    <div class="callout" style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+      <div>
+        <strong>{isSn ? 'Hauna chokwadi chesaizi kana basa?' : 'Not sure which framing option fits your piece?'}</strong>
+        <p style="margin: 0.25rem 0 0; color: var(--color-ink-muted);">
+          {isSn
+            ? 'Tanga muQuote Studio uye usarudze "Ndinoda rubatsiro pakuyera".'
+            : 'Start in Quote Studio and select "I need help measuring" for guidance on WhatsApp.'}
+        </p>
+      </div>
+      <a class="btn btn--primary" href={getRoute('quote', locale)}>{t.cta.requestQuote}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TermsView from '@/components/views/TermsView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Terms & Conditions"
+  description="Frameworkz terms and conditions governing custom framing quotations, deposits, production, collection and delivery across Zimbabwe."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+  noindex={true}
+>
+  <TermsView locale={locale} />
+</BaseLayout>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://frameworkz.co.zw/sitemap-index.xml

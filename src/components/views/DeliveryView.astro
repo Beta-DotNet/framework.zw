@@ -1,0 +1,60 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import { getDict } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const isSn = locale === 'sn';
+---
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">{t.delivery.eyebrow}</p>
+    <h1>{t.delivery.title}</h1>
+
+    <div class="grid grid--2" style="margin-top: 2rem;">
+      <article class="card">
+        <span class="badge">{isSn ? 'Harare CBD • Nekuronga Chete' : 'Harare CBD • By Arrangement Only'}</span>
+        <h2>{t.delivery.collectionTitle}</h2>
+        <p style="color: var(--color-ink-muted);">{t.delivery.collectionBody}</p>
+        <div class="callout callout--warning" style="margin-top: auto;">
+          <strong>{isSn ? 'Cherechedza:' : 'Important:'}</strong>{' '}
+          {isSn
+            ? 'Vassan Building inzvimbo yekutora chete kana maronga, kwete chitoro chekupinda chero nguva.'
+            : 'Vassan Building is an arranged collection point, not a public walk-in shop or registered office.'}
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge">{isSn ? 'Zimbabwe Yose' : 'Nationwide Zimbabwe'}</span>
+        <h2>{t.delivery.nationwideTitle}</h2>
+        <p style="color: var(--color-ink-muted);">{t.delivery.nationwideBody}</p>
+        {SITE_CONFIG.deliveryRangeCurrencyConfirmed ? (
+          <p><strong>Delivery fee range confirmed.</strong></p>
+        ) : (
+          <div class="callout" style="margin-top: auto;">
+            {t.delivery.feePendingNotice}
+          </div>
+        )}
+      </article>
+    </div>
+
+    <div class="card card--cream" style="margin-top: 1.75rem;">
+      <h2>{t.delivery.installationTitle}</h2>
+      <p style="color: var(--color-ink-muted); max-width: 68ch;">{t.delivery.installationBody}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
+        <a class="btn btn--primary" href={getRoute('quote', locale)}>
+          {isSn ? 'Sarudza Kutora kana Kutumirwa muQuote Studio' : 'Choose Collection or Delivery in Quote Studio'}
+        </a>
+        <a class="btn btn--secondary" href={getRoute('forBusinesses', locale)}>
+          {t.cta.corporateQuote}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

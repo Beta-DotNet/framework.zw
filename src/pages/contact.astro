@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactView from '@/components/views/ContactView.astro';
+import { detectLocaleFromPath } from '@/i18n/routes';
+
+const locale = detectLocaleFromPath(Astro.url.pathname);
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Frameworkz via WhatsApp (071 924 5537) or Instagram (@frame_workz.zw). Custom framing enquiries, quotations and support."
+  locale={locale}
+  currentPath={Astro.url.pathname}
+>
+  <ContactView locale={locale} />
+</BaseLayout>

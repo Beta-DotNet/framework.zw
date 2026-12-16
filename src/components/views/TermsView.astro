@@ -1,0 +1,108 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isSn = locale === 'sn';
+---
+
+<section class="section">
+  <div class="container container--narrow legal-doc">
+    <p class="eyebrow">Commercial Terms</p>
+    <h1>{isSn ? 'Terms & Conditions (Draft — Pending Owner & Shona Review)' : 'Terms & Conditions (Pre-Launch Draft)'}</h1>
+
+    {isSn && (
+      <div class="callout callout--warning" style="margin-bottom: 1.5rem;">
+        <strong>Chiziviso Chemutemo (Rule 19 / FR-06):</strong> Mitemo nemirau yemutemo weChishona haisati yaongororwa nenyanzvi. Pazasi pane chinyorwa cheChirungu chakamirira kutenderwa nemuridzi.
+      </div>
+    )}
+
+    <div class="callout callout--warning" style="margin-bottom: 2rem;">
+      <strong>LAUNCH BLOCKER — LEGAL &amp; REFUND POLICY SIGN-OFF REQUIRED (OD-01, OD-08, OD-10):</strong>
+      <p style="margin-top: 0.45rem;">
+        Cancellation, deposit refund, order amendment, and abandoned-order terms have not yet been formally approved by the owner and must be reviewed before commercial publication.
+      </p>
+    </div>
+
+    <article class="card legal-card">
+      <h2>1. Scope of Services</h2>
+      <p>
+        Frameworkz manufactures custom wooden frames in standard A4–A0 sizes and custom dimensions, and provides mounting, glass replacement, frame restoration, corporate/bulk framing, delivery, and quoted installation. <strong>Frameworkz does not offer canvas stretching.</strong>
+      </p>
+
+      <h2>2. Individual Quotations</h2>
+      <p>
+        Every custom job is quoted individually based on dimensions, materials, services, and quantity. Opening WhatsApp from our Quote Studio prepares a request draft and does not constitute a binding order or guarantee pricing until a written quotation is issued by Frameworkz and accepted by the customer.
+      </p>
+
+      <h2>3. 50% Deposit &amp; Final 50% Balance</h2>
+      <ul>
+        <li><strong>50% Deposit:</strong> Required upon quotation acceptance. Production begins only after Frameworkz manually verifies the deposit and confirms final job specifications.</li>
+        <li><strong>Remaining 50% Balance:</strong> Payable upon collection or delivery at handover.</li>
+        <li><strong>Accepted Payment Methods:</strong> Cash, EcoCash, and InnBucks (verified manually; no online payment gateway is active).</li>
+      </ul>
+
+      <h2>4. Production Lead Time</h2>
+      <p>
+        Standard production usually takes up to three business days or less after deposit verification and final specification approval. Complex, memorabilia, restoration, or bulk projects may require a separately agreed completion date confirmed in your quotation.
+      </p>
+
+      <h2>5. Collection, Delivery &amp; Installation</h2>
+      <ul>
+        <li><strong>Collection:</strong> Strictly by arrangement at {SITE_CONFIG.collection.locationName}. Frameworkz does not operate a public walk-in retail shop.</li>
+        <li><strong>Delivery:</strong> Available nationwide in Zimbabwe by arrangement; the exact destination fee is confirmed in the quotation before acceptance.</li>
+        <li><strong>Installation:</strong> Not included unless explicitly stated and quoted in your approved quotation.</li>
+      </ul>
+
+      <h2>6. Cancellations, Amendments &amp; Refunds (Pending Approval — OD-10)</h2>
+      <p>
+        <em>[LAUNCH BLOCKER — OD-10: Owner must approve and insert the exact cancellation, deposit refund, specification amendment, and uncollected/abandoned-order policy here prior to public commercial launch.]</em>
+      </p>
+
+      <h2>7. Customer Photographs &amp; Testimonials</h2>
+      <p>
+        Customer photographs submitted via WhatsApp are used to assess and fulfil the requested job. Frameworkz publishes finished work photos or testimonials only where separate customer permission has been recorded.
+      </p>
+
+      <div style="margin-top: 1rem;">
+        <a class="btn btn--secondary btn--sm" href={getRoute('privacy', locale)}>
+          View Privacy Notice
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .legal-card {
+    gap: 0.9rem;
+  }
+
+  .legal-card h2 {
+    font-size: 1.45rem;
+    margin-top: 0.85rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .legal-card h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-card ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .legal-card p {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+</style>
