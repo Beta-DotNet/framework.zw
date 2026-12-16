@@ -40,13 +40,18 @@ const approvedGallery = GALLERY_PROJECTS.filter((x) => x.published && x.permissi
 ---
 
 <section class="hero">
-  <img
+  <video
     class="hero-image"
-    src="/images/frameworkz-hero-living-room.png"
-    alt="Warm living room with a large framed landscape painting above a sofa"
-    fetchpriority="high"
-    decoding="async"
-  />
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+    poster="/images/frameworkz-hero-living-room.png"
+    aria-hidden="true"
+  >
+    <source src="/videos/frameworkz-hero.mp4" type="video/mp4" />
+  </video>
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1>{t.hero.headline}</h1>
