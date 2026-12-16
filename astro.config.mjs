@@ -4,6 +4,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://frameworkz.co.zw',
   output: 'static',
+  redirects: {
+    '/services': '/#services',
+  },
   integrations: [
     sitemap({
       i18n: {

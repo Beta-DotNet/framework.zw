@@ -10,9 +10,10 @@ interface Props {
 
 const { locale, currentPath } = Astro.props;
 const t = getDict(locale);
+const servicesSectionHref = `${getRoute('home', locale)}#services`;
 
 const navLinks = [
-  { key: 'services' as const, label: t.nav.services, href: getRoute('services', locale) },
+  { key: 'services' as const, label: t.nav.services, href: servicesSectionHref },
   { key: 'gallery' as const, label: t.nav.gallery, href: getRoute('gallery', locale) },
   { key: 'about' as const, label: t.nav.about, href: getRoute('about', locale) },
 ];

@@ -59,10 +59,6 @@ export const en = {
   },
 
   home: {
-    servicesEyebrow: 'What We Frame & Restore',
-    servicesTitle: 'Crafted wooden framing for every meaningful piece',
-    servicesIntro:
-      'From a single family photograph to a multi-piece corporate award rollout. Note: Frameworkz does not offer canvas stretching.',
     howEyebrow: 'Transparent Ordering Process',
     howTitle: 'From quotation request to finished frame',
     testimonialsEyebrow: 'Client Voices',

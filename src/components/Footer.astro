@@ -17,6 +17,7 @@ const waHref = buildWhatsAppUrl(
     ? 'Mhoro Frameworkz, ndinoda kubvunza nezvekufurema.'
     : 'Hello Frameworkz, I would like to enquire about custom framing.',
 );
+const servicesSectionHref = `${getRoute('home', locale)}#services`;
 ---
 
 <footer class="site-footer section--dark">
@@ -52,7 +53,7 @@ const waHref = buildWhatsAppUrl(
     <div>
       <h2 class="footer-heading">{t.footer.serviceLinks}</h2>
       <ul class="footer-links">
-        <li><a href={getRoute('services', locale)}>{t.nav.services}</a></li>
+        <li><a href={servicesSectionHref}>{t.nav.services}</a></li>
         <li><a href={getRoute('quote', locale)}>{t.nav.requestQuote}</a></li>
         <li><a href={getRoute('forBusinesses', locale)}>{t.nav.forBusinesses}</a></li>
         <li><a href={getRoute('contact', locale)}>{t.nav.contact}</a></li>

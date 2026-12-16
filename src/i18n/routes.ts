@@ -2,7 +2,6 @@ export type Locale = 'en' | 'sn';
 
 export const ROUTES = {
   home: { en: '/', sn: '/sn/' },
-  services: { en: '/services', sn: '/sn/services' },
   gallery: { en: '/gallery', sn: '/sn/gallery' },
   howItWorks: { en: '/how-it-works', sn: '/sn/how-it-works' },
   about: { en: '/about', sn: '/sn/about' },

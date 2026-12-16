@@ -59,10 +59,6 @@ export const sn = {
   },
 
   home: {
-    servicesEyebrow: 'Zvatinoita',
-    servicesTitle: 'Mafuremu emuti akagadzirirwa chinhu chega chega chinokosha',
-    servicesIntro:
-      'Kubva pamufananidzo mumwe wemhuri kusvika kumafuremu mazhinji emakambani. Cherechedza: Frameworkz haikwevi machira ecanvas (no canvas stretching).',
     howEyebrow: 'Nzira Yakajeka yeKuodha',
     howTitle: 'Kubva pakukumbira mutengo kusvika pakutora furemu',
     testimonialsEyebrow: 'Mashoko eVatengi',

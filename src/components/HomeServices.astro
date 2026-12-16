@@ -1,0 +1,266 @@
+---
+import { SERVICES } from '@/data/content';
+import { pickText } from '@/i18n';
+import { getRoute, type Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isSn = locale === 'sn';
+const services = SERVICES.filter((service) => service.active).sort((a, b) => a.order - b.order);
+const serviceImages = [
+  '/images/framing-inspiration-held-print.webp',
+  '/images/framing-inspiration-prints.webp',
+  '/images/framing-inspiration-gallery.webp',
+  '/images/framing-inspiration-certificates.webp',
+  '/images/framing-inspiration-collectibles.webp',
+  '/images/framing-inspiration-prints.webp',
+];
+---
+
+<section class="home-services" id="services" aria-labelledby="home-services-title">
+  <div class="container">
+    <header class="home-services__heading">
+      <h2 id="home-services-title">{isSn ? 'Mabasa Edu' : 'Our Services'}</h2>
+      <p>
+        {isSn
+          ? 'Mafuremu emuti akagadzirirwa mifananidzo, zvitupa, mabasa eunyanzvi nezvimwe zvinokosha, pamwe nekugadziridza mafuremu nekutumira muZimbabwe yose.'
+          : 'Custom wooden framing for photographs, certificates, artwork and keepsakes, alongside restoration and delivery arranged across Zimbabwe.'}
+      </p>
+      <p class="home-services__notice">
+        {isSn
+          ? 'Cherechedza: Hatigadziri kana kukweva machira ecanvas. Mifananidzo iri pamakadhi ndeyekufemerwa chete.'
+          : 'Canvas stretching is not offered. Card images are illustrative inspiration, not client projects.'}
+      </p>
+    </header>
+
+    <div class="home-services__grid">
+      {services.map((service, index) => {
+        const quoteHref = `${getRoute('quote', locale)}?service=${encodeURIComponent(service.quoteCategoryKey)}`;
+        return (
+          <article class="home-service-card" id={service.slug}>
+            <div class="home-service-card__visual">
+              <img src={serviceImages[index % serviceImages.length]} alt="" loading="lazy" decoding="async" />
+              <span class="home-service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect x="5" y="5" width="22" height="22" rx="1.5" />
+                  <rect x="9" y="9" width="14" height="14" rx="0.5" />
+                  <path d="m11 20 4-4 3 3 2-2 2 3" />
+                </svg>
+              </span>
+            </div>
+            <div class="home-service-card__body">
+              <h3>{pickText(service.title, locale)}</h3>
+              <p>{pickText(service.shortDescription, locale)}</p>
+              <details class="home-service-card__details">
+                <summary>{isSn ? 'Tsanangudzo yebasa' : 'Service details'}</summary>
+                <p>{pickText(service.fullDescription, locale)}</p>
+                <ul>
+                  {service.benefits[locale].map((benefit) => <li>{benefit}</li>)}
+                </ul>
+                <div class="home-service-card__options">
+                  {service.confirmedOptions[locale].map((option) => <span>{option}</span>)}
+                </div>
+              </details>
+              <a class="home-service-card__link" href={quoteHref}>
+                {isSn ? 'Kumbira Mutengo' : 'Request a Quote'}
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-services {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    background: #f7f7f5;
+    scroll-margin-top: 100px;
+  }
+
+  .home-services__heading {
+    max-width: 720px;
+    margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem);
+    text-align: center;
+  }
+
+  .home-services__heading h2 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+  }
+
+  .home-services__heading > p {
+    margin: 0 auto 0.6rem;
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  .home-services__heading .home-services__notice {
+    color: var(--color-ink-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .home-services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.8rem, 1.6vw, 1.25rem);
+    align-items: stretch;
+  }
+
+  .home-service-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(23, 20, 18, 0.1);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(23, 20, 18, 0.06);
+    text-align: center;
+  }
+
+  .home-service-card__visual {
+    position: relative;
+    height: clamp(150px, 17vw, 205px);
+    flex: none;
+    background: var(--color-bg-linen);
+  }
+
+  .home-service-card__visual > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-service-card__icon {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: #f7faf7;
+    color: var(--color-whatsapp);
+    transform: translateX(-50%);
+  }
+
+  .home-service-card__icon svg {
+    width: 27px;
+    height: 27px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+
+  .home-service-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1.1rem 1.15rem;
+  }
+
+  .home-service-card__body h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .home-service-card__body > p {
+    max-width: 38ch;
+    margin: 0 0 0.6rem;
+    color: var(--color-ink-subtle);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .home-service-card__details {
+    width: 100%;
+    margin-top: 0.35rem;
+    color: var(--color-ink-muted);
+    text-align: left;
+  }
+
+  .home-service-card__details summary {
+    width: fit-content;
+    margin: 0 auto;
+    color: var(--color-walnut-deep);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .home-service-card__details > p {
+    margin: 0.65rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .home-service-card__details ul {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.6rem 0;
+    padding-left: 1.1rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .home-service-card__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .home-service-card__options span {
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    background: #f3f5f2;
+    color: var(--color-ink-muted);
+    font-size: 0.65rem;
+    line-height: 1.35;
+  }
+
+  .home-service-card__link {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    color: var(--color-whatsapp);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .home-service-card__link:hover {
+    color: var(--color-whatsapp-hover);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 850px) {
+    .home-services__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-service-card__visual {
+      height: clamp(160px, 28vw, 210px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .home-services__grid {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+      margin-inline: auto;
+    }
+
+    .home-service-card__visual {
+      height: 205px;
+    }
+  }
+</style>
