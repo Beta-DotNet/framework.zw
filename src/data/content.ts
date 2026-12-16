@@ -622,7 +622,7 @@ export const CONTENT_SERIES = [
     name: 'Frame It Friday',
     en: 'One photograph, artwork, memory, or achievement worth framing — celebrating the finished frame and its story.',
     sn: 'Mufananidzo mumwe, basa reunyanzvi, kana ndangariro yakafurema nemutori wayo.',
-    ctaEn: 'Have something similar? Request a quote',
+    ctaEn: 'Have something similar? Craft your frame',
     ctaSn: 'Une chakadai here? Kumbira mutengo',
   },
   {

@@ -45,35 +45,6 @@ export const sn = {
       'Mafuremu emuti epamusoro, akagadzirirwa kuchengetedza ndangariro dzako, mabasa eunyanzvi, zvitupa, nezvimwe zvinokosha. Tinoshandira Zimbabwe yose nekutora nekuronga muHarare CBD.',
   },
 
-  carousel: {
-    eyebrow: 'Hunyanzvi neKuyera',
-    title: 'Saizi dzeA4 kusvika kuA0 nehukuru hwakasarudzika',
-    subtitle:
-      'Mifananidzo chaiyo yemabasa eFrameworkz ichaiswa pano kana yatenderwa nemuridzi. Pazasi pane gwara redu resaizi nemafuremu.',
-    prev: 'Dzokera kumashure',
-    next: 'Enda mberi',
-    slides: [
-      {
-        badge: 'Saizi dzeFuremu',
-        title: 'Saizi dzeA4 kusvika kuA0 neDzakasarudzika',
-        caption: 'Mafuremu emuti akagadzirwa zvakanaka musaizi dzeA4, A3, A2, A1, A0, kana zvichienderana nekuyera kwako.',
-        diagram: 'sizes',
-      },
-      {
-        badge: 'Hunyanzvi',
-        title: 'Muti Wakanaka neKuisa Mount Zvakachena',
-        caption: 'Makona emuti akabatanidzwa zvakasimba, girazi rekuchengetedza, uye mount inoenderana nechinhu chako.',
-        diagram: 'joinery',
-      },
-      {
-        badge: 'Mifananidzo yeMabasa',
-        title: 'Mifananidzo Chaiyo Yakamirira Mvumo',
-        caption: 'Mifananidzo yemabasa eFrameworkz ine mvumo yevatengi chete ndiyo inoratidzwa pano.',
-        diagram: 'portfolio-notice',
-      },
-    ],
-  },
-
   trust: {
     eyebrow: 'Zvibvumirano Zvedu Zvebasa',
     items: [
@@ -94,8 +65,6 @@ export const sn = {
       'Kubva pamufananidzo mumwe wemhuri kusvika kumafuremu mazhinji emakambani. Cherechedza: Frameworkz haikwevi machira ecanvas (no canvas stretching).',
     howEyebrow: 'Nzira Yakajeka yeKuodha',
     howTitle: 'Kubva pakukumbira mutengo kusvika pakutora furemu',
-    featuredEyebrow: 'Mabasa Akasarudzwa neInstagram',
-    featuredTitle: 'Mifananidzo chaiyo nenyaya dzeFrameworkz',
     testimonialsEyebrow: 'Mashoko eVatengi',
     testimonialsTitle: 'Zvakataurwa nevatengi vakatendera',
     testimonialsEmptyTitle: 'Mashoko evatengi akamirira mvumo yakanyorwa',
@@ -176,10 +145,6 @@ export const sn = {
       corporate: 'Makambani',
       restoration: 'Kugadziridza',
     },
-    emptyTitle: 'Mifananidzo Yakabvumidzwa neMuridzi Haisati Yaiswa',
-    emptyBody:
-      'Kutevedza mutemo wedu wechokwadi nekuchengetedza vatengi, Frameworkz haiisi mifananidzo yekunyepedzera. Kana muridzi aisa mifananidzo chaiyo ine mvumo, ichaonekwa pano.',
-    emptyCta: 'Tevera @frame_workz.zw paInstagram',
   },
 
   delivery: {

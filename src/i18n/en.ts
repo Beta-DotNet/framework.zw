@@ -22,14 +22,14 @@ export const en = {
     howItWorks: 'How It Works',
     faq: 'FAQ',
     contact: 'Contact',
-    requestQuote: 'Request a Quote',
+    requestQuote: 'Craft Your Frame',
     menuOpen: 'Open navigation menu',
     menuClose: 'Close navigation menu',
     skipToContent: 'Skip to main content',
   },
 
   cta: {
-    requestQuote: 'Request a Quote',
+    requestQuote: 'Craft Your Frame',
     exploreWork: 'Explore Our Work',
     viewServices: 'View Our Services',
     chatWithUs: 'Chat With Us',
@@ -40,38 +40,9 @@ export const en = {
 
   hero: {
     eyebrow: 'Zimbabwean Custom Wooden Framing Studio • Est. 2026',
-    headline: 'Frame the moments that matter.',
+    headline: 'Frame the moments that matter',
     subheadline:
-      'Premium custom wooden frames, crafted to give your memories, artwork, certificates, and keepsakes a lasting place. Serving Zimbabwe nationwide with collection by arrangement in Harare CBD.',
-  },
-
-  carousel: {
-    eyebrow: 'Studio Craft & Framing Guide',
-    title: 'Precision proportions across A4 to A0 and custom sizes',
-    subtitle:
-      'True Frameworkz project photography will be published here once approved by the owner. Below are our authentic studio sizing, wooden profile, and service guides.',
-    prev: 'Previous slide',
-    next: 'Next slide',
-    slides: [
-      {
-        badge: 'Standard & Custom Sizes',
-        title: 'Standard A4 to A0 & Custom Dimensions',
-        caption: 'Precision-cut wooden frames in A4, A3, A2, A1, A0, or tailored centimetre/inch measurements.',
-        diagram: 'sizes',
-      },
-      {
-        badge: 'Craftsmanship',
-        title: 'Solid Wooden Joinery & Clean Mounting',
-        caption: 'Carefully mitred wooden corners, protective glazing, and balanced mounting tailored to your piece.',
-        diagram: 'joinery',
-      },
-      {
-        badge: 'Portfolio Readiness',
-        title: 'Genuine Frameworkz Portfolio Pending Approval',
-        caption: 'Only owner-supplied, consent-confirmed Frameworkz projects are published in this showcase.',
-        diagram: 'portfolio-notice',
-      },
-    ],
+      'Premium custom wooden frames, crafted to give your memories, artwork, certificates, and keepsakes a lasting place.',
   },
 
   trust: {
@@ -94,8 +65,6 @@ export const en = {
       'From a single family photograph to a multi-piece corporate award rollout. Note: Frameworkz does not offer canvas stretching.',
     howEyebrow: 'Transparent Ordering Process',
     howTitle: 'From quotation request to finished frame',
-    featuredEyebrow: 'Selected Work & Instagram Series',
-    featuredTitle: 'Genuine portfolio & editorial framing stories',
     testimonialsEyebrow: 'Client Voices',
     testimonialsTitle: 'Approved client feedback',
     testimonialsEmptyTitle: 'Client testimonials awaiting recorded publication consent',
@@ -176,10 +145,6 @@ export const en = {
       corporate: 'Corporate Projects',
       restoration: 'Restoration',
     },
-    emptyTitle: 'Owner-Approved Portfolio Photos Pending Upload',
-    emptyBody:
-      'In strict accordance with our authenticity and privacy policy, Frameworkz never displays fabricated customer projects or unverified reference imagery. As soon as the owner uploads approved Frameworkz photographs with client permission, filterable project cards will appear here.',
-    emptyCta: 'Follow @frame_workz.zw on Instagram',
   },
 
   delivery: {

@@ -1,0 +1,80 @@
+---
+import DriftWall from '@/components/DriftWall.astro';
+import type { Locale } from '@/i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isSn = locale === 'sn';
+const inspirationItems = [
+  { image: '/images/framing-inspiration-held-print.webp', title: 'Framed portrait inspiration' },
+  { image: '/images/framing-inspiration-prints.webp', title: 'Fine art print inspiration' },
+  { image: '/images/framing-inspiration-gallery.webp', title: 'Gallery wall inspiration' },
+  { image: '/images/framing-inspiration-certificates.webp', title: 'Certificate framing inspiration' },
+  { image: '/images/framing-inspiration-collectibles.webp', title: 'Keepsake framing inspiration' },
+  { image: '/images/framing-inspiration-monochrome-room.png', title: 'Interior framing inspiration' },
+];
+---
+
+<section class="framing-inspiration" aria-labelledby="framing-inspiration-title">
+  <div class="framing-inspiration__heading">
+    <h2 id="framing-inspiration-title">
+      {isSn ? 'Kufemerwa neMafuremu' : 'Framing Inspiration'}
+    </h2>
+    <p>
+      {isSn
+        ? 'Mifananidzo yekufemerwa chete; iyi haisi mifananidzo yemabasa eFrameworkz.'
+        : 'Illustrative inspiration only — these dummy images are not Frameworkz client projects.'}
+    </p>
+  </div>
+  <div class="framing-inspiration__stage">
+    <DriftWall
+      items={inspirationItems}
+      columns={6}
+      tileWidth={200}
+      tileHeight={132}
+      gap={18}
+      tilt={16}
+      turn={-14}
+      perspective={1200}
+      depth={120}
+      speed={42}
+      direction="up"
+      variance={0.45}
+      parallax={0.6}
+      lift={64}
+      fade={0.6}
+      dim={0.55}
+      overlayColor="#08080e"
+    />
+  </div>
+</section>
+
+<style>
+  .framing-inspiration {
+    margin-block: 2rem 2.5rem;
+  }
+
+  .framing-inspiration__heading {
+    margin-bottom: 1rem;
+  }
+
+  .framing-inspiration__heading h2 {
+    margin-bottom: 0.35rem;
+  }
+
+  .framing-inspiration__heading p {
+    max-width: 70ch;
+    color: var(--color-ink-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .framing-inspiration__stage {
+    height: clamp(420px, 68vh, 600px);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: #08080e;
+  }
+</style>

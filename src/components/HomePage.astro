@@ -1,8 +1,8 @@
 ---
-import { FAQS, GALLERY_PROJECTS, SERVICES } from '@/data/content';
+import { FAQS, SERVICES } from '@/data/content';
 import { getDict, pickText } from '@/i18n';
 import { getRoute, type Locale } from '@/i18n/routes';
-import FeaturedCarousel from '@/components/FeaturedCarousel.astro';
+import FramingInspiration from '@/components/FramingInspiration.astro';
 import FaqAccordion from '@/components/FaqAccordion.astro';
 
 interface Props {
@@ -36,7 +36,6 @@ const dummyTestimonials = [
     name: 'Michael S.',
   },
 ];
-const approvedGallery = GALLERY_PROJECTS.filter((x) => x.published && x.permissionConfirmed).slice(0, 3);
 ---
 
 <section class="hero">
@@ -47,7 +46,7 @@ const approvedGallery = GALLERY_PROJECTS.filter((x) => x.published && x.permissi
     loop
     playsinline
     preload="auto"
-    poster="/images/frameworkz-hero-living-room.png"
+    poster="/images/frameworkz-hero-living-aroom.png"
     aria-hidden="true"
   >
     <source src="/videos/frameworkz-hero.mp4" type="video/mp4" />
@@ -86,8 +85,6 @@ const approvedGallery = GALLERY_PROJECTS.filter((x) => x.published && x.permissi
     </a>
   </div>
 </section>
-
-<FeaturedCarousel locale={locale} />
 
 <section class="section destinations-section">
   <div class="container">
@@ -152,58 +149,9 @@ const approvedGallery = GALLERY_PROJECTS.filter((x) => x.published && x.permissi
   </div>
 </section>
 
-<section class="section stories-section">
+<section class="section">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">{t.home.featuredEyebrow}</p>
-        <h2>{t.home.featuredTitle}</h2>
-      </div>
-      <a class="btn btn--secondary" href={getRoute('gallery', locale)}>
-        {t.cta.exploreWork}
-      </a>
-    </div>
-
-    {approvedGallery.length > 0 ? (
-      <div class="story-layout">
-        {approvedGallery.map((project, index) => (
-          index === 0 ? (
-            <article class="story-feature">
-              <img
-                src={project.coverImage}
-                alt={pickText(project.coverAlt, locale)}
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="story-feature__copy">
-                <span class="badge">{project.category}</span>
-                <h3>{pickText(project.title, locale)}</h3>
-                <p>{pickText(project.caption, locale)}</p>
-              </div>
-            </article>
-          ) : (
-            <article class="story-small">
-              <img
-                src={project.coverImage}
-                alt={pickText(project.coverAlt, locale)}
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <span class="badge">{project.category}</span>
-                <h3>{pickText(project.title, locale)}</h3>
-                <p>{pickText(project.caption, locale)}</p>
-              </div>
-            </article>
-          )
-        ))}
-      </div>
-    ) : (
-      <div class="callout callout--warning" style="margin-bottom: 2rem;">
-        <strong>{t.gallery.emptyTitle}:</strong> {t.gallery.emptyBody}
-      </div>
-    )}
-
+    <FramingInspiration locale={locale} />
   </div>
 </section>
 
@@ -790,61 +738,6 @@ const approvedGallery = GALLERY_PROJECTS.filter((x) => x.published && x.permissi
     }
   }
 
-  .stories-section {
-    background: #ffffff;
-  }
-
-  .story-layout {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .story-feature {
-    position: relative;
-    min-height: 360px;
-    overflow: hidden;
-    border-radius: 3px;
-    background: #dfe1e5;
-  }
-
-  .story-feature img,
-  .story-small img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .story-feature__copy {
-    position: absolute;
-    left: 1.25rem;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    padding: 1rem;
-    background: rgba(250,246,238,.94);
-  }
-
-  .story-feature__copy h3,
-  .story-small h3 {
-    margin: 0.4rem 0 0.25rem;
-  }
-
-  .story-feature__copy p,
-  .story-small p {
-    font-size: var(--text-xs);
-  }
-
-  .story-small {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 0.85rem;
-    min-height: 132px;
-  }
-
-  .story-small img {
-    height: 132px;
-    border-radius: 3px;
-  }
-
   .highlights-section {
     background: #f1f2f4;
   }
@@ -1004,35 +897,6 @@ const approvedGallery = GALLERY_PROJECTS.filter((x) => x.published && x.permissi
   }
 
   @media (min-width: 760px) {
-    .story-layout {
-      grid-template-columns: 1.55fr 0.45fr;
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-    }
-
-    .story-feature {
-      grid-column: 1;
-      grid-row: 1 / 3;
-    }
-
-    .story-small {
-      grid-column: 2;
-      display: grid;
-      grid-template-columns: 92px 1fr;
-      min-height: 0;
-    }
-
-    .story-small:nth-of-type(2) {
-      grid-row: 1;
-    }
-
-    .story-small:nth-of-type(3) {
-      grid-row: 2;
-    }
-
-    .story-small img {
-      height: 132px;
-    }
-
     .testimonial-layout {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
