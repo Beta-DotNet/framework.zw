@@ -1,6 +1,5 @@
 ---
 import { FAQS } from '@/data/content';
-import { SITE_CONFIG } from '@/config/site';
 import { getDict } from '@/i18n';
 import { getRoute, type Locale } from '@/i18n/routes';
 import FramingInspiration from '@/components/FramingInspiration.astro';
@@ -149,14 +148,6 @@ const dummyTestimonials = [
       <div class="service-cta__actions">
         <a class="btn btn--light" href={getRoute('quote', locale)}>
           {t.cta.requestQuote}
-        </a>
-        <a
-          class="service-cta__whatsapp"
-          href={SITE_CONFIG.whatsapp.baseUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp: {SITE_CONFIG.whatsapp.displayNumber}
         </a>
       </div>
     </div>
@@ -592,14 +583,6 @@ const dummyTestimonials = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0.8rem 1.25rem;
-  }
-
-  .service-cta__whatsapp {
-    color: #ffffff;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 760px) {
