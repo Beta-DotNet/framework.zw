@@ -7,7 +7,7 @@
 
 export const SITE_CONFIG = {
   brandName: 'Frameworkz',
-  wordmarkAlt: 'Frame Workz — Frameworkz custom wooden framing studio logo',
+  wordmarkAlt: 'Frame Workz official wordmark',
   establishedYear: 2026,
   country: 'Zimbabwe',
 

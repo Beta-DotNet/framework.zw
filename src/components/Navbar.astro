@@ -17,6 +17,11 @@ const navLinks = [
   { key: 'about' as const, label: t.nav.about, href: getRoute('about', locale) },
 ];
 
+const mobileSocialLinks = [
+  { label: 'Instagram', href: SITE_CONFIG.instagram.url },
+  { label: 'WhatsApp', href: SITE_CONFIG.whatsapp.baseUrl },
+];
+
 const normalizedCurrent =
   currentPath.length > 1 && currentPath.endsWith('/') ? currentPath.slice(0, -1) : currentPath;
 const homePath = getRoute('home', locale);
@@ -75,43 +80,64 @@ const isHome = normalizedCurrent === normalizedHome;
         class="menu-toggle"
         id="mobile-menu-toggle"
         aria-expanded="false"
-        aria-controls="mobile-drawer"
+        aria-controls="mobile-menu"
         aria-label={t.nav.menuOpen}
+        data-open-label={t.nav.menuOpen}
+        data-close-label={t.nav.menuClose}
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="3" y1="7" x2="21" y2="7" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="17" x2="21" y2="17" />
-        </svg>
+        <span class="menu-toggle__label" aria-hidden="true">
+          <span class="menu-toggle__label-track">
+            <span>{locale === 'sn' ? 'Menyu' : 'Menu'}</span>
+            <span>{locale === 'sn' ? 'Vhara' : 'Close'}</span>
+          </span>
+        </span>
+        <span class="menu-toggle__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
       </button>
     </div>
   </div>
 
-  <div class="mobile-drawer" id="mobile-drawer" hidden>
-    <div class="container mobile-drawer__inner">
-      <nav aria-label="Mobile navigation">
-        <ul class="mobile-nav-list">
-          {navLinks.map((item) => {
-            const normalizedHref =
-              item.href.length > 1 && item.href.endsWith('/') ? item.href.slice(0, -1) : item.href;
-            const active = normalizedCurrent === normalizedHref;
-            return (
-              <li>
-                <a href={item.href} aria-current={active ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+  <div class="mobile-menu" id="mobile-menu" data-open="false" aria-hidden="true" inert>
+    <div class="mobile-menu__layers" aria-hidden="true">
+      <span></span>
+      <span></span>
     </div>
+    <nav class="mobile-menu__panel" aria-label="Mobile navigation">
+      <p class="mobile-menu__tagline">{t.brand.tagline}</p>
+      <ul class="mobile-nav-list">
+        {navLinks.map((item) => {
+          const normalizedHref =
+            item.href.length > 1 && item.href.endsWith('/') ? item.href.slice(0, -1) : item.href;
+          const active = normalizedCurrent === normalizedHref;
+          return (
+            <li>
+              <a href={item.href} aria-current={active ? 'page' : undefined}>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="mobile-menu__socials">
+        <h2>{locale === 'sn' ? 'Titevere' : 'Connect with us'}</h2>
+        <ul>
+          {mobileSocialLinks.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   </div>
 </header>
 
 <script>
+  const header = document.querySelector<HTMLElement>('.site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const drawer = document.getElementById('mobile-drawer');
+  const menu = document.getElementById('mobile-menu');
   const headerVideo = document.querySelector<HTMLVideoElement>('.site-header__video');
 
   if (headerVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -119,37 +145,47 @@ const isHome = normalizedCurrent === normalizedHome;
     headerVideo.removeAttribute('autoplay');
   }
 
-  if (toggleBtn && drawer) {
-    toggleBtn.addEventListener('click', () => {
-      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      toggleBtn.setAttribute('aria-expanded', String(!expanded));
-      drawer.hidden = expanded;
-    });
+  if (header && toggleBtn instanceof HTMLButtonElement && menu instanceof HTMLElement) {
+    const menuItems = menu.querySelectorAll<HTMLAnchorElement>('.mobile-nav-list a');
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        drawer.hidden = true;
+    const setMenuOpen = (open: boolean, restoreFocus = false) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.setAttribute(
+        'aria-label',
+        open ? toggleBtn.dataset.closeLabel ?? 'Close menu' : toggleBtn.dataset.openLabel ?? 'Open menu',
+      );
+      menu.dataset.open = String(open);
+      menu.setAttribute('aria-hidden', String(!open));
+      menu.toggleAttribute('inert', !open);
+      header.classList.toggle('menu-open', open);
+      document.body.classList.toggle('mobile-menu-open', open);
+
+      if (open) {
+        window.setTimeout(() => menuItems[0]?.focus({ preventScroll: true }), 120);
+      } else if (restoreFocus) {
         toggleBtn.focus();
       }
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      setMenuOpen(toggleBtn.getAttribute('aria-expanded') !== 'true');
     });
 
-    document.addEventListener('click', (e) => {
-      if (
-        toggleBtn.getAttribute('aria-expanded') === 'true' &&
-        e.target instanceof Node &&
-        !drawer.contains(e.target) &&
-        !toggleBtn.contains(e.target)
-      ) {
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        drawer.hidden = true;
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false, true);
       }
     });
 
-    drawer.querySelectorAll('a').forEach((link) => {
+    menu.addEventListener('click', (event) => {
+      if (event.target === menu) {
+        setMenuOpen(false, true);
+      }
+    });
+
+    menuItems.forEach((link) => {
       link.addEventListener('click', () => {
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        drawer.hidden = true;
+        setMenuOpen(false);
       });
     });
   }
@@ -201,6 +237,8 @@ const isHome = normalizedCurrent === normalizedHome;
   }
 
   .header-inner {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -272,78 +310,250 @@ const isHome = normalizedCurrent === normalizedHome;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    gap: 0.7rem;
+    min-height: 44px;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid rgba(250, 246, 238, 0.58);
     border-radius: var(--radius-pill);
-    border: var(--border-strong);
-    background: var(--color-bg-ivory);
+    background: rgba(23, 20, 18, 0.18);
+    color: #fff;
     cursor: pointer;
   }
 
-  .site-header:not(.site-header--hero) .menu-toggle {
-    border-color: rgba(250, 246, 238, 0.58);
-    background: rgba(23, 20, 18, 0.18);
-    color: #ffffff;
+  .menu-toggle__label {
+    height: 1em;
+    overflow: hidden;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
   }
 
-  .mobile-drawer {
+  .menu-toggle__label-track {
+    display: flex;
+    flex-direction: column;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-toggle__label-track > span {
+    height: 1em;
+    line-height: 1;
+  }
+
+  .menu-toggle__icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-toggle__icon > span {
     position: absolute;
-    top: calc(100% - 0.2rem);
-    right: var(--gutter);
-    z-index: 2;
-    width: min(22rem, calc(100vw - 2 * var(--gutter)));
-    max-height: min(70svh, 34rem);
-    overflow-y: auto;
-    padding: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.38);
-    border-radius: 16px;
-    background: rgba(250, 246, 238, 0.94);
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+
+  .menu-toggle__icon > span:last-child {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__label-track {
+    transform: translateY(-50%);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon {
+    transform: rotate(225deg);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
     color: var(--color-ink);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    transform-origin: top right;
-    animation: mobile-menu-open 160ms ease-out;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 760ms;
   }
 
-  .mobile-drawer[hidden] {
-    display: none;
+  .mobile-menu[data-open='true'] {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
-  @keyframes mobile-menu-open {
-    from {
-      opacity: 0;
-      transform: translateY(-0.4rem) scale(0.98);
-    }
+  .mobile-menu__layers,
+  .mobile-menu__layers > span {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
 
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+  .mobile-menu__layers > span {
+    background: var(--color-walnut-deep);
+    transform: translateX(100%);
+    transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-menu__layers > span:last-child {
+    background: var(--color-whatsapp);
+    transition-delay: 70ms;
+  }
+
+  .mobile-menu[data-open='true'] .mobile-menu__layers > span {
+    transform: translateX(0);
+  }
+
+  .mobile-menu__panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: max(6.5rem, calc(env(safe-area-inset-top) + 5.5rem)) max(1.5rem, var(--gutter)) max(1.5rem, env(safe-area-inset-bottom));
+    background: var(--color-bg-ivory);
+    transform: translateX(100%);
+    transition: transform 660ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 130ms;
+  }
+
+  .mobile-menu[data-open='true'] .mobile-menu__panel {
+    transform: translateX(0);
+  }
+
+  .mobile-menu__tagline {
+    margin: 0 0 clamp(2.5rem, 9vh, 5rem);
+    color: var(--color-ink-subtle);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
   }
 
   .mobile-nav-list {
+    counter-reset: mobile-menu-item;
     list-style: none;
-    margin: 0 0 0.9rem;
+    margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.1rem;
+    gap: 0.55rem;
+  }
+
+  .mobile-nav-list li {
+    overflow: hidden;
   }
 
   .mobile-nav-list a {
     display: flex;
-    align-items: center;
-    min-height: 42px;
-    padding: 0.45rem 0.2rem;
-    font-size: var(--text-sm);
-    font-weight: 500;
+    align-items: baseline;
+    gap: 1rem;
+    width: fit-content;
+    color: var(--color-ink);
+    font-size: clamp(2.4rem, 9vw, 4.1rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.065em;
     text-decoration: none;
-    border-bottom: var(--border-subtle);
+    text-transform: uppercase;
+    transform: translateY(120%) rotate(8deg);
+    transition:
+      color 220ms ease,
+      transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .mobile-menu[data-open='true'] .mobile-nav-list a {
+    transform: translateY(0) rotate(0);
+  }
+
+  .mobile-nav-list li:nth-child(1) a {
+    transition-delay: 290ms;
+  }
+
+  .mobile-nav-list li:nth-child(2) a {
+    transition-delay: 370ms;
+  }
+
+  .mobile-nav-list li:nth-child(3) a {
+    transition-delay: 450ms;
+  }
+
+  .mobile-nav-list a::after {
+    counter-increment: mobile-menu-item;
+    content: '0' counter(mobile-menu-item);
+    align-self: flex-start;
+    margin-top: 0.35em;
+    color: var(--color-walnut);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    transition: color 180ms ease;
+  }
+
+  .mobile-nav-list a:hover,
   .mobile-nav-list a[aria-current='page'] {
-    font-weight: 700;
-    color: var(--color-walnut-deep);
+    color: var(--color-whatsapp);
+  }
+
+  .mobile-nav-list a:hover::after,
+  .mobile-nav-list a[aria-current='page']::after {
+    color: var(--color-whatsapp);
+  }
+
+  .mobile-menu__socials {
+    margin-top: auto;
+    padding-top: 3rem;
+  }
+
+  .mobile-menu__socials h2 {
+    margin: 0 0 0.85rem;
+    color: var(--color-walnut);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .mobile-menu__socials ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-menu__socials a {
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .mobile-menu__socials a:hover {
+    color: var(--color-whatsapp);
+  }
+
+  .site-header.menu-open {
+    background: transparent;
+    background-image: none;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+  }
+
+  .site-header.menu-open::before,
+  .site-header.menu-open .site-header__video {
+    opacity: 0;
+  }
+
+  .site-header.menu-open .brand-logo img {
+    filter: brightness(0);
+  }
+
+  .site-header.menu-open .menu-toggle {
+    border-color: rgba(23, 20, 18, 0.3);
+    background: transparent;
+    color: var(--color-ink);
   }
 
   @media (min-width: 1120px) {
@@ -368,7 +578,7 @@ const isHome = normalizedCurrent === normalizedHome;
       justify-content: flex-end;
     }
     .menu-toggle,
-    .mobile-drawer {
+    .mobile-menu {
       display: none !important;
     }
   }
@@ -392,24 +602,6 @@ const isHome = normalizedCurrent === normalizedHome;
     border-bottom-color: #ffffff;
   }
 
-  .site-header--hero .menu-toggle {
-    border-color: rgba(250, 246, 238, 0.58);
-    background: rgba(23, 20, 18, 0.18);
-    color: #ffffff;
-  }
-
-  .site-header--hero .mobile-drawer {
-    border-color: rgba(255, 255, 255, 0.38);
-    background: rgba(250, 246, 238, 0.94);
-    color: var(--color-ink);
-  }
-
-  .site-header:not(.site-header--hero) .mobile-drawer {
-    border-color: rgba(255, 255, 255, 0.38);
-    background: rgba(250, 246, 238, 0.94);
-    color: var(--color-ink);
-  }
-
   @media (max-width: 767px) {
     .site-header:not(.site-header--hero) {
       background-position: center, center 45%;
@@ -418,6 +610,22 @@ const isHome = normalizedCurrent === normalizedHome;
     .site-header__video {
       object-position: center 45%;
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-toggle__label-track,
+    .menu-toggle__icon,
+    .mobile-menu,
+    .mobile-menu__layers > span,
+    .mobile-menu__panel,
+    .mobile-nav-list a {
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+
+  :global(body.mobile-menu-open) {
+    overflow: hidden;
   }
 
 </style>
