@@ -1,7 +1,7 @@
 ---
 import { SITE_CONFIG } from '@/config/site';
 import { getDict } from '@/i18n';
-import { getAlternateRoute, getRoute, type Locale } from '@/i18n/routes';
+import { getRoute, type Locale } from '@/i18n/routes';
 
 interface Props {
   locale: Locale;
@@ -10,17 +10,11 @@ interface Props {
 
 const { locale, currentPath } = Astro.props;
 const t = getDict(locale);
-const targetLocale: Locale = locale === 'en' ? 'sn' : 'en';
-const alternateUrl = getAlternateRoute(currentPath, targetLocale);
 
 const navLinks = [
-  { key: 'home' as const, label: t.nav.home, href: getRoute('home', locale) },
   { key: 'services' as const, label: t.nav.services, href: getRoute('services', locale) },
   { key: 'gallery' as const, label: t.nav.gallery, href: getRoute('gallery', locale) },
-  { key: 'forBusinesses' as const, label: t.nav.forBusinesses, href: getRoute('forBusinesses', locale) },
   { key: 'about' as const, label: t.nav.about, href: getRoute('about', locale) },
-  { key: 'delivery' as const, label: t.nav.delivery, href: getRoute('delivery', locale) },
-  { key: 'contact' as const, label: t.nav.contact, href: getRoute('contact', locale) },
 ];
 
 const normalizedCurrent =
@@ -31,6 +25,20 @@ const isHome = normalizedCurrent === normalizedHome;
 ---
 
 <header class={`site-header${isHome ? ' site-header--hero' : ''}`}>
+  {!isHome && (
+    <video
+      class="site-header__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="/images/frameworkz-hero-living-room.png"
+      aria-hidden="true"
+    >
+      <source src="/videos/frameworkz-hero.mp4" type="video/mp4" />
+    </video>
+  )}
   <div class="container header-inner">
     <a class="brand-logo" href={getRoute('home', locale)} aria-label="Frameworkz — Home">
       <picture>
@@ -62,24 +70,6 @@ const isHome = normalizedCurrent === normalizedHome;
     </nav>
 
     <div class="header-actions">
-      <a
-        href={alternateUrl}
-        class="lang-switch"
-        data-lang-switch={targetLocale}
-        aria-label={`Switch language to ${t.switchToLabel}`}
-      >
-        <span class="lang-switch__current">{locale.toUpperCase()}</span>
-        <span aria-hidden="true">/</span>
-        <span>{t.switchToCode}</span>
-      </a>
-
-      <a
-        class="btn btn--outline-light btn--sm header-quote-btn"
-        href={isHome ? getRoute('contact', locale) : getRoute('quote', locale)}
-      >
-        {isHome ? t.nav.contact : t.nav.requestQuote}
-      </a>
-
       <button
         type="button"
         class="menu-toggle"
@@ -113,20 +103,8 @@ const isHome = normalizedCurrent === normalizedHome;
               </li>
             );
           })}
-          <li>
-            <a href={getRoute('howItWorks', locale)}>{t.nav.howItWorks}</a>
-          </li>
-          <li>
-            <a href={getRoute('faq', locale)}>{t.nav.faq}</a>
-          </li>
         </ul>
       </nav>
-      <div class="mobile-drawer__actions">
-        <a class="btn btn--primary" href={getRoute('quote', locale)}>{t.nav.requestQuote}</a>
-        <a class="btn btn--secondary" href={alternateUrl} data-lang-switch={targetLocale}>
-          {locale === 'en' ? 'Shona (SN)' : 'English (EN)'}
-        </a>
-      </div>
     </div>
   </div>
 </header>
@@ -134,6 +112,12 @@ const isHome = normalizedCurrent === normalizedHome;
 <script>
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
+  const headerVideo = document.querySelector<HTMLVideoElement>('.site-header__video');
+
+  if (headerVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    headerVideo.pause();
+    headerVideo.removeAttribute('autoplay');
+  }
 
   if (toggleBtn && drawer) {
     toggleBtn.addEventListener('click', () => {
@@ -169,19 +153,6 @@ const isHome = normalizedCurrent === normalizedHome;
       });
     });
   }
-
-  document.querySelectorAll('[data-lang-switch]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const target = link.getAttribute('data-lang-switch');
-      if (target === 'en' || target === 'sn') {
-        try {
-          localStorage.setItem('frameworkz_locale', target);
-        } catch {
-          // Ignore storage restrictions
-        }
-      }
-    });
-  });
 </script>
 
 <style>
@@ -206,6 +177,27 @@ const isHome = normalizedCurrent === normalizedHome;
     border-bottom-color: rgba(250, 246, 238, 0.22);
     backdrop-filter: none;
     color: var(--color-ink-on-dark);
+  }
+
+  .site-header__video {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    pointer-events: none;
+  }
+
+  .site-header:not(.site-header--hero)::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    background:
+      linear-gradient(90deg, rgba(12, 11, 10, 0.78) 0%, rgba(12, 11, 10, 0.55) 42%, rgba(12, 11, 10, 0.16) 100%),
+      linear-gradient(0deg, rgba(12, 11, 10, 0.46) 0%, rgba(12, 11, 10, 0) 58%);
   }
 
   .header-inner {
@@ -259,10 +251,6 @@ const isHome = normalizedCurrent === normalizedHome;
     border-bottom-color: var(--color-ink);
   }
 
-  .site-header:not(.site-header--hero) .desktop-nav {
-    border-top-color: rgba(250, 246, 238, 0.24);
-  }
-
   .site-header:not(.site-header--hero) .desktop-nav a {
     color: rgba(250, 246, 238, 0.86);
   }
@@ -278,39 +266,6 @@ const isHome = normalizedCurrent === normalizedHome;
     align-items: center;
     gap: 0.6rem;
     flex-shrink: 0;
-  }
-
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-height: 38px;
-    padding: 0.3rem 0.7rem;
-    border: var(--border-strong);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--color-ink-muted);
-    background: var(--color-bg-ivory);
-  }
-
-  .lang-switch__current {
-    color: var(--color-ink);
-  }
-
-  .site-header:not(.site-header--hero) .lang-switch {
-    border-color: rgba(250, 246, 238, 0.58);
-    background: rgba(23, 20, 18, 0.18);
-    color: #ffffff;
-  }
-
-  .site-header:not(.site-header--hero) .lang-switch__current {
-    color: #ffffff;
-  }
-
-  .header-quote-btn {
-    display: none;
   }
 
   .menu-toggle {
@@ -391,44 +346,26 @@ const isHome = normalizedCurrent === normalizedHome;
     color: var(--color-walnut-deep);
   }
 
-  .mobile-drawer__actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .mobile-drawer__actions .btn {
-    width: 100%;
-  }
-
-  @media (min-width: 768px) {
-    .header-quote-btn {
-      display: inline-flex;
-    }
-  }
-
   @media (min-width: 1120px) {
     .header-inner {
       position: relative;
-      min-height: 118px;
-      align-items: flex-start;
-      padding-top: 16px;
+      min-height: 84px;
+      align-items: center;
+      padding-top: 0;
     }
     .brand-logo {
       height: 46px;
     }
     .desktop-nav {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
       display: flex;
-      justify-content: center;
-      border-top: var(--border-subtle);
+      flex: 1;
+      justify-content: flex-end;
+      border-top: 0;
     }
     .desktop-nav ul {
-      min-height: 54px;
+      min-height: 0;
       gap: clamp(1.25rem, 2.5vw, 2.75rem);
+      justify-content: flex-end;
     }
     .menu-toggle,
     .mobile-drawer {
@@ -455,16 +392,6 @@ const isHome = normalizedCurrent === normalizedHome;
     border-bottom-color: #ffffff;
   }
 
-  .site-header--hero .lang-switch {
-    border-color: rgba(250, 246, 238, 0.58);
-    background: rgba(23, 20, 18, 0.18);
-    color: #ffffff;
-  }
-
-  .site-header--hero .lang-switch__current {
-    color: #ffffff;
-  }
-
   .site-header--hero .menu-toggle {
     border-color: rgba(250, 246, 238, 0.58);
     background: rgba(23, 20, 18, 0.18);
@@ -487,25 +414,10 @@ const isHome = normalizedCurrent === normalizedHome;
     .site-header:not(.site-header--hero) {
       background-position: center, center 45%;
     }
-  }
 
-  @media (min-width: 1120px) {
-    .site-header--hero .header-inner {
-      min-height: 84px;
-      align-items: center;
-      padding-top: 0;
-    }
-
-    .site-header--hero .desktop-nav {
-      position: static;
-      flex: 1;
-      justify-content: center;
-      border-top: 0;
-    }
-
-    .site-header--hero .desktop-nav ul {
-      min-height: 0;
-      gap: clamp(0.65rem, 1.2vw, 1.2rem);
+    .site-header__video {
+      object-position: center 45%;
     }
   }
+
 </style>

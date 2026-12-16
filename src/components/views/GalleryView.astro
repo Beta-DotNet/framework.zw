@@ -1,9 +1,8 @@
 ---
-import { CONTENT_SERIES, GALLERY_PROJECTS } from '@/data/content';
-import { SITE_CONFIG } from '@/config/site';
+import { GALLERY_PROJECTS } from '@/data/content';
 import { getDict, pickText } from '@/i18n';
 import { getRoute, type Locale } from '@/i18n/routes';
-import StudioDiagrams from '@/components/StudioDiagrams.astro';
+import DriftWall from '@/components/DriftWall.astro';
 
 interface Props {
   locale: Locale;
@@ -15,6 +14,21 @@ const isSn = locale === 'sn';
 
 const publishedProjects = GALLERY_PROJECTS.filter((p) => p.published && p.permissionConfirmed);
 const availableCategories = new Set(publishedProjects.map((p) => p.category));
+const inspirationItems = [
+  { image: '/images/framing-inspiration-held-print.webp', title: 'Framed portrait inspiration' },
+  { image: '/images/framing-inspiration-prints.webp', title: 'Fine art print inspiration' },
+  { image: '/images/framing-inspiration-gallery.webp', title: 'Gallery wall inspiration' },
+  { image: '/images/framing-inspiration-certificates.webp', title: 'Certificate framing inspiration' },
+  { image: '/images/framing-inspiration-collectibles.webp', title: 'Keepsake framing inspiration' },
+  { image: '/images/framing-inspiration-monochrome-room.png', title: 'Interior framing inspiration' },
+];
+const frameSizes = [
+  { size: 'A4', dimensions: '21 × 29.7 cm', sampleHeight: 65, image: '/images/framing-inspiration-certificates.webp' },
+  { size: 'A3', dimensions: '29.7 × 42 cm', sampleHeight: 92, image: '/images/framing-inspiration-prints.webp' },
+  { size: 'A2', dimensions: '42 × 59.4 cm', sampleHeight: 130, image: '/images/framing-inspiration-held-print.webp' },
+  { size: 'A1', dimensions: '59.4 × 84.1 cm', sampleHeight: 184, image: '/images/framing-inspiration-gallery.webp' },
+  { size: 'A0', dimensions: '84.1 × 118.9 cm', sampleHeight: 260, image: '/images/framing-inspiration-collectibles.webp' },
+];
 
 const filterEntries = Object.entries(t.gallery.filters).filter(([key]) => {
   if (key === 'all') return true;
@@ -29,7 +43,76 @@ const filterEntries = Object.entries(t.gallery.filters).filter(([key]) => {
     <h1>{t.gallery.title}</h1>
     <p class="lead" style="max-width: 62ch;">{t.gallery.subtitle}</p>
 
-    {publishedProjects.length > 0 ? (
+    <section class="gallery-inspiration" aria-labelledby="gallery-inspiration-title">
+      <div class="gallery-inspiration__heading">
+        <h2 id="gallery-inspiration-title">
+          {isSn ? 'Kufemerwa neMafuremu' : 'Framing Inspiration'}
+        </h2>
+        <p>
+          {isSn
+            ? 'Mifananidzo yekufemerwa chete; iyi haisi mifananidzo yemabasa eFrameworkz.'
+            : 'Illustrative inspiration only — these dummy images are not Frameworkz client projects.'}
+        </p>
+      </div>
+      <div class="gallery-wall-stage">
+        <DriftWall
+          items={inspirationItems}
+          columns={6}
+          tileWidth={200}
+          tileHeight={132}
+          gap={18}
+          tilt={16}
+          turn={-14}
+          perspective={1200}
+          depth={120}
+          speed={42}
+          direction="up"
+          variance={0.45}
+          parallax={0.6}
+          lift={64}
+          fade={0.6}
+          dim={0.55}
+          overlayColor="#08080e"
+        />
+      </div>
+    </section>
+
+    <section class="frame-sizes" aria-labelledby="frame-sizes-title">
+      <div class="frame-sizes__heading">
+        <h2 id="frame-sizes-title">
+          {isSn ? 'Saizi dzeMafuremu A4 kusvika A0' : 'Standard Frame Sizes: A4 to A0'}
+        </h2>
+        <p>
+          {isSn
+            ? 'Mifananidzo iri pamakadhi iyi ndeyekufemerwa chete uye haina kumiririra basa remutengi.'
+            : 'Illustrative dummy framed images shown in proportion; these are not client projects.'}
+        </p>
+      </div>
+
+      <div class="frame-size-grid">
+        {frameSizes.map((frame) => (
+          <article class="frame-size-card">
+            <div class="frame-size-card__preview" aria-hidden="true">
+              <div
+                class="frame-size-card__sample"
+                style={`--sample-height:${frame.sampleHeight}px;`}
+              >
+                <div class="frame-size-card__mat">
+                  <img src={frame.image} alt="" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+            <div class="frame-size-card__copy">
+              <h3>{frame.size}</h3>
+              <strong>{frame.dimensions}</strong>
+              <p>{isSn ? 'Saizi yakajairwa yeISO.' : 'Standard ISO A-series proportion.'}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {publishedProjects.length > 0 && (
       <div data-gallery-filter-root>
         <div class="filter-bar" role="tablist" aria-label="Gallery category filters">
           {filterEntries.map(([key, label], idx) => (
@@ -68,54 +151,7 @@ const filterEntries = Object.entries(t.gallery.filters).filter(([key]) => {
           ))}
         </div>
       </div>
-    ) : (
-      <div class="empty-gallery">
-        <div class="callout callout--warning">
-          <h2 style="font-size: 1.5rem; margin-bottom: 0.4rem;">{t.gallery.emptyTitle}</h2>
-          <p>{t.gallery.emptyBody}</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem;">
-            <a class="btn btn--primary" href={getRoute('quote', locale)}>{t.cta.requestQuote}</a>
-            <a
-              class="btn btn--secondary"
-              href={SITE_CONFIG.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.gallery.emptyCta}
-            </a>
-          </div>
-        </div>
-
-        <div class="grid grid--2" style="margin-top: 2rem;">
-          <div>
-            <h2 style="margin-bottom: 0.75rem;">
-              {isSn ? 'Gwara reSaizi (A4–A0)' : 'Standard Frame Proportions (A4–A0)'}
-            </h2>
-            <StudioDiagrams variant="sizes" locale={locale} />
-          </div>
-          <div>
-            <h2 style="margin-bottom: 0.75rem;">
-              {isSn ? 'Magadzirirwo eMuti neGirazi' : 'Wooden Frame Construction Layers'}
-            </h2>
-            <StudioDiagrams variant="joinery" locale={locale} />
-          </div>
-        </div>
-      </div>
     )}
-
-    <div style="margin-top: 3rem;">
-      <h2>{isSn ? 'Zvirongwa Zvedu Zvemifananidzo' : 'Frameworkz Visual Series'}</h2>
-      <div class="grid grid--3" style="margin-top: 1.25rem;">
-        {CONTENT_SERIES.map((series) => (
-          <article class="card">
-            <span class="badge">{series.name}</span>
-            <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
-              {isSn ? series.sn : series.en}
-            </p>
-          </article>
-        ))}
-      </div>
-    </div>
   </div>
 </section>
 
@@ -178,8 +214,121 @@ const filterEntries = Object.entries(t.gallery.filters).filter(([key]) => {
     gap: 0.7rem;
   }
 
-  .empty-gallery {
-    margin-top: 1.75rem;
+  .gallery-inspiration {
+    margin-block: 2rem 2.5rem;
+  }
+
+  .gallery-inspiration__heading {
+    margin-bottom: 1rem;
+  }
+
+  .gallery-inspiration__heading h2 {
+    margin-bottom: 0.35rem;
+  }
+
+  .gallery-inspiration__heading p {
+    max-width: 70ch;
+    color: var(--color-ink-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .gallery-wall-stage {
+    height: clamp(420px, 68vh, 600px);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: #08080e;
+  }
+
+  .frame-sizes {
+    margin-block: 2.5rem;
+  }
+
+  .frame-sizes__heading {
+    margin-bottom: 1rem;
+  }
+
+  .frame-sizes__heading p {
+    max-width: 70ch;
+    color: var(--color-ink-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .frame-size-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    align-items: stretch;
+  }
+
+  .frame-size-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(23, 20, 18, 0.1);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 8px 26px rgba(23, 20, 18, 0.045);
+  }
+
+  .frame-size-card__preview {
+    display: flex;
+    height: 280px;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1rem 0.5rem;
+    background: #f1f2f4;
+  }
+
+  .frame-size-card__sample {
+    height: var(--sample-height);
+    aspect-ratio: 210 / 297;
+    flex: 0 0 auto;
+    padding: 7px;
+    background: linear-gradient(135deg, #87613b, #392718 52%, #68482c);
+    box-shadow: 0 10px 24px rgba(23, 20, 18, 0.22);
+  }
+
+  .frame-size-card__mat {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    background: #faf6ee;
+  }
+
+  .frame-size-card__mat img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .frame-size-card__copy {
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .frame-size-card__copy h3 {
+    margin-bottom: 0.2rem;
+    font-size: 1.25rem;
+  }
+
+  .frame-size-card__copy strong {
+    font-size: var(--text-xs);
+  }
+
+  .frame-size-card__copy p {
+    margin: 0.4rem 0 0;
+    color: var(--color-ink-subtle);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 600px) {
+    .frame-size-card__preview {
+      height: 230px;
+    }
+
+    .frame-size-card__sample {
+      transform: scale(0.86);
+      transform-origin: center bottom;
+    }
   }
 
   .gallery-img {

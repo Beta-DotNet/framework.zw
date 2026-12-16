@@ -1,0 +1,292 @@
+---
+interface DriftWallItem {
+  image: string;
+  title: string;
+}
+
+interface Props {
+  items: DriftWallItem[];
+  columns?: number;
+  tileWidth?: number;
+  tileHeight?: number;
+  gap?: number;
+  tilt?: number;
+  turn?: number;
+  perspective?: number;
+  depth?: number;
+  speed?: number;
+  direction?: 'up' | 'down';
+  variance?: number;
+  parallax?: number;
+  lift?: number;
+  fade?: number;
+  dim?: number;
+  overlayColor?: string;
+}
+
+const {
+  items,
+  columns = 6,
+  tileWidth = 200,
+  tileHeight = 132,
+  gap = 18,
+  tilt = 16,
+  turn = -14,
+  perspective = 1200,
+  depth = 120,
+  speed = 42,
+  direction = 'up',
+  variance = 0.45,
+  parallax = 0.6,
+  lift = 64,
+  fade = 0.6,
+  dim = 0.55,
+  overlayColor = '#08080e',
+} = Astro.props;
+
+const columnCount = Math.max(1, Math.min(Math.floor(columns), items.length || 1));
+const columnHeight = tileHeight + gap;
+const wallColumns = Array.from({ length: columnCount }, (_, columnIndex) => {
+  const columnItems = items.filter((_, itemIndex) => itemIndex % columnCount === columnIndex);
+  const contents = columnItems.length > 0 ? columnItems : items.slice(0, 1);
+  const cycleHeight = Math.max(columnHeight, contents.length * columnHeight);
+  const copies = Math.max(3, Math.ceil((600 * 1.6) / cycleHeight) + 1);
+  const pseudoRandom = ((columnIndex * 0.6180339887 + 0.35) % 1) * 2 - 1;
+  const velocityFactor = Math.max(0.1, 1 + variance * pseudoRandom);
+  const duration = cycleHeight / Math.max(1, speed * velocityFactor);
+  const reverse = direction === 'up' ? columnIndex % 2 === 1 : columnIndex % 2 === 0;
+  const delay = ((columnIndex * 0.37) % 1) * duration;
+
+  return {
+    contents,
+    copies,
+    cycleHeight,
+    duration,
+    delay,
+    direction: reverse ? 'reverse' : 'normal',
+  };
+});
+
+const wallStyle = [
+  `--dw-tile-w:${tileWidth}px`,
+  `--dw-tile-h:${tileHeight}px`,
+  `--dw-gap:${gap}px`,
+  `--dw-perspective:${perspective}px`,
+  `--dw-depth:${depth}px`,
+  `--dw-tilt:${tilt}deg`,
+  `--dw-turn:${turn}deg`,
+  `--dw-speed:${speed}`,
+  `--dw-parallax:${parallax}`,
+  `--dw-lift:${lift}px`,
+  `--dw-dim:${dim}`,
+  `--dw-overlay:${overlayColor}`,
+  `--dw-edge-start:${Math.max(35, 100 - fade * 55)}%`,
+].join(';');
+---
+
+<div
+  class="drift-wall"
+  data-drift-wall
+  style={wallStyle}
+  role="img"
+  aria-label="Illustrative framing inspiration image wall"
+>
+  <div class="drift-wall__plane">
+    {wallColumns.map((column) => (
+      <div class="drift-wall__column">
+        <div
+          class="drift-wall__track"
+          style={`--dw-cycle-height:${column.cycleHeight}px;--dw-duration:${column.duration}s;--dw-delay:-${column.delay}s;--dw-direction:${column.direction};`}
+        >
+          {Array.from({ length: column.copies }, () =>
+            column.contents.map((item) => (
+              <div class="drift-wall__tile">
+                <span class="drift-wall__inner">
+                  <img src={item.image} alt="" loading="lazy" decoding="async" draggable="false" />
+                  <span class="drift-wall__overlay" aria-hidden="true"></span>
+                </span>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-drift-wall]').forEach((wall) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const parallaxStrength = Number.parseFloat(
+      getComputedStyle(wall).getPropertyValue('--dw-parallax'),
+    );
+
+    wall.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch' || parallaxStrength <= 0) return;
+
+      const bounds = wall.getBoundingClientRect();
+      const pointerX = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const pointerY = (event.clientY - bounds.top) / bounds.height - 0.5;
+      wall.style.setProperty('--dw-parallax-x', `${pointerX * parallaxStrength * 8}deg`);
+      wall.style.setProperty('--dw-parallax-y', `${-pointerY * parallaxStrength * 8}deg`);
+    });
+
+    wall.addEventListener('pointerleave', () => {
+      wall.style.setProperty('--dw-parallax-x', '0deg');
+      wall.style.setProperty('--dw-parallax-y', '0deg');
+    });
+  });
+</script>
+
+<style>
+  .drift-wall {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    perspective: var(--dw-perspective);
+    perspective-origin: 50% 50%;
+    background: #08080e;
+    -webkit-mask-image: radial-gradient(
+      ellipse 86% 88% at 50% 50%,
+      #000 var(--dw-edge-start),
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 86% 88% at 50% 50%,
+      #000 var(--dw-edge-start),
+      transparent 100%
+    );
+  }
+
+  .drift-wall__plane {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    transform:
+      translate(-50%, -50%)
+      scale(1.12)
+      rotateX(calc(var(--dw-tilt) + var(--dw-parallax-y, 0deg)))
+      rotateY(calc(var(--dw-turn) + var(--dw-parallax-x, 0deg)))
+      translateZ(calc(0px - var(--dw-depth)));
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .drift-wall__column {
+    position: relative;
+    width: calc(var(--dw-tile-w) + var(--dw-gap));
+    transform-style: preserve-3d;
+  }
+
+  .drift-wall__track {
+    display: flex;
+    flex-direction: column;
+    transform-style: preserve-3d;
+    animation: drift-wall-scroll var(--dw-duration) linear var(--dw-delay) infinite;
+    animation-direction: var(--dw-direction);
+    will-change: transform;
+  }
+
+  .drift-wall__column:hover .drift-wall__track {
+    animation-play-state: paused;
+  }
+
+  .drift-wall__tile {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    height: calc(var(--dw-tile-h) + var(--dw-gap));
+    transform-style: preserve-3d;
+  }
+
+  .drift-wall__inner {
+    position: absolute;
+    inset: calc(var(--dw-gap) / 2);
+    display: block;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #0b0b12;
+    opacity: var(--dw-dim);
+    transform: translateZ(0);
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .drift-wall__tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92);
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .drift-wall__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--dw-overlay);
+    opacity: 0.42;
+    pointer-events: none;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .drift-wall__tile:hover {
+    z-index: 1;
+  }
+
+  .drift-wall__tile:hover .drift-wall__inner {
+    opacity: 1;
+    transform: translateZ(var(--dw-lift));
+    box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.7);
+  }
+
+  .drift-wall__tile:hover img {
+    filter: saturate(1.05);
+  }
+
+  .drift-wall__tile:hover .drift-wall__overlay {
+    opacity: 0;
+  }
+
+  @keyframes drift-wall-scroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+
+    to {
+      transform: translate3d(0, calc(0px - var(--dw-cycle-height)), 0);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .drift-wall__plane {
+      transform:
+        translate(-50%, -50%)
+        scale(0.82)
+        rotateX(calc(var(--dw-tilt) + var(--dw-parallax-y, 0deg)))
+        rotateY(calc(var(--dw-turn) + var(--dw-parallax-x, 0deg)))
+        translateZ(calc(0px - var(--dw-depth)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drift-wall__plane,
+    .drift-wall__track,
+    .drift-wall__inner,
+    .drift-wall__tile img,
+    .drift-wall__overlay {
+      animation: none;
+      transition: none;
+      will-change: auto;
+    }
+  }
+</style>

@@ -9,62 +9,673 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDict(locale);
 const isSn = locale === 'sn';
+
+const facts = isSn
+  ? [
+      { value: '2026', label: 'Yakatangwa muZimbabwe' },
+      { value: 'A4–A0', label: 'Saizi dzakajairika nedzakasarudzika' },
+      { value: '50%', label: 'Deposit yekutanga basa' },
+      { value: '≤3', label: 'Mazuva ebasa anowanzotora*' },
+    ]
+  : [
+      { value: '2026', label: 'Established in Zimbabwe' },
+      { value: 'A4–A0', label: 'Standard sizes + custom' },
+      { value: '50%', label: 'Deposit to begin' },
+      { value: '≤3', label: 'Business days typical*' },
+    ];
+
+const storyText = isSn
+  ? 'Tinofurema mifananidzo, mabasa eunyanzvi, zvitupa nezvimwe zvinokosha nemafuremu emuti akagadzirirwa chinhu chako, nerubatsiro rwakajeka muZimbabwe yose.'
+  : 'We frame photographs, artwork, certificates and keepsakes with custom wooden frames, clear guidance and service across Zimbabwe.';
+const imageNote = isSn
+  ? 'Mifananidzo iyi ndeyekuratidza mienzaniso chete, haisi mifananidzo yemabasa evatengi veFrameworkz.'
+  : 'Images are illustrative inspiration only, not photographs of Frameworkz client projects.';
 ---
 
-<section class="section">
-  <div class="container">
-    <p class="eyebrow">{t.about.eyebrow}</p>
-    <h1 style="max-width: 18ch;">{t.about.title}</h1>
+<section class="about-section">
+  <div class="about-shell">
+    <header class="about-intro-heading">
+      <span class="about-tag">{isSn ? 'NezveFrameworkz' : 'About Frameworkz'}</span>
+      <h1>{t.about.title}</h1>
+    </header>
 
-    <div class="grid grid--2" style="margin-top: 2rem;">
-      <article class="card">
-        <span class="badge">{t.about.originTitle}</span>
-        <h2>{isSn ? 'Chikonzero chekuvambwa' : 'Why Frameworkz Was Created'}</h2>
-        <p style="color: var(--color-ink-muted);">{t.about.originBody}</p>
-        <p style="color: var(--color-ink-muted);">
-          {isSn
-            ? 'Tinopa rubatsiro munyika yose yeZimbabwe, uye mafuremu apedzwa anotorwa nekuronga kuVassan Building, Harare CBD kana kutumirwa kumusha kana kuhofisi.'
-            : 'Serving customers nationwide across Zimbabwe, Frameworkz pairs hands-on wooden framing craftsmanship with clear WhatsApp communication and arranged collection at Vassan Building, Harare CBD.'}
-        </p>
+    <div class="about-intro-grid">
+      <article class="about-card about-story-card">
+        <svg class="about-story-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <rect x="7.5" y="7.5" width="9" height="9" rx="1" />
+          <path d="M9 15l2.2-2.2 1.5 1.5 1.8-2.1 2 2.8" />
+        </svg>
+        <p>{storyText}</p>
+        <div class="about-story-meta">
+          <span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 14s5-4.1 5-8a5 5 0 1 0-10 0c0 3.9 5 8 5 8Z" />
+              <circle cx="8" cy="6" r="1.6" />
+            </svg>
+            {isSn ? 'Zimbabwe yose' : 'Nationwide Zimbabwe'}
+          </span>
+          <span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 3h10v10H3zM6 3v10M10 3v10M3 6h10M3 10h10" />
+            </svg>
+            {isSn ? 'Mafuremu emuti' : 'Custom wooden frames'}
+          </span>
+        </div>
+        <a class="about-contact-link" href={getRoute('quote', locale)}>
+          <span>{t.cta.requestQuote}</span>
+          <span class="about-contact-arrow" aria-hidden="true">↗</span>
+        </a>
       </article>
 
-      <div class="grid" style="gap: 1rem;">
-        <article class="card card--cream">
-          <span class="badge">{t.about.missionLabel}</span>
-          <p style="font-family: var(--font-display); font-size: 1.45rem; line-height: 1.35;">
-            “{t.about.mission}”
-          </p>
-        </article>
-        <article class="card card--cream">
-          <span class="badge">{t.about.visionLabel}</span>
-          <p style="font-family: var(--font-display); font-size: 1.45rem; line-height: 1.35;">
-            “{t.about.vision}”
-          </p>
-        </article>
-      </div>
+      <article class="about-card about-feature-photo">
+        <img
+          src="/images/framing-inspiration-held-print.webp"
+          alt={isSn ? 'Muenzaniso wemufananidzo wakaiswa mufuremu' : 'Illustrative example of a framed print'}
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="about-photo-shade"></div>
+        <h2>{isSn ? 'Furemu inoenderana nenyaya yako' : 'A frame made for your story'}</h2>
+      </article>
+
+      <article class="about-card about-inspiration-card">
+        <div class="about-photo-stack" aria-hidden="true">
+          <img src="/images/framing-inspiration-prints.webp" alt="" loading="lazy" decoding="async" />
+          <img src="/images/framing-inspiration-gallery.webp" alt="" loading="lazy" decoding="async" />
+          <img src="/images/framing-inspiration-certificates.webp" alt="" loading="lazy" decoding="async" />
+        </div>
+        <p>
+          {isSn
+            ? 'Kubva pamifananidzo kusvika kuzvitupa, tinobatsira kupa zvinhu zvinokosha nzvimbo yakafanira.'
+            : 'From photographs to certificates, we help give meaningful pieces a place of their own.'}
+        </p>
+      </article>
     </div>
 
-    <div style="margin-top: 3rem;">
-      <h2>{t.about.valuesTitle}</h2>
-      <div class="grid grid--3" style="margin-top: 1.25rem;">
-        {t.about.values.map((val, idx) => (
-          <article class="card">
-            <span class="eyebrow" style="margin-bottom: 0;">0{idx + 1}</span>
-            <h3 style="font-size: 1.35rem; margin-bottom: 0.25rem;">{val.title}</h3>
-            <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">{val.body}</p>
+    <div class="about-facts" aria-label={isSn ? 'Mashoko akakosha nezveFrameworkz' : 'Frameworkz at a glance'}>
+      {facts.map((fact) => (
+        <div class="about-fact">
+          <strong>{fact.value}</strong>
+          <span>{fact.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <section class="about-why">
+      <div class="about-why-heading">
+        <div>
+          <span class="about-tag">{isSn ? 'Zvatinoita zvakasiyana' : 'Why Choose Us'}</span>
+          <h2>{isSn ? 'Nei uchisarudza Frameworkz' : 'Why people choose Frameworkz'}</h2>
+        </div>
+        <p>
+          {isSn
+            ? 'Basa rakavimbika, hunyanzvi hwekugadzira, uye rubatsiro rwemunhu mumwe nemumwe.'
+            : 'Thoughtful craftsmanship and straightforward support, from your first question to the finished frame.'}
+        </p>
+      </div>
+
+      <div class="about-reasons-grid">
+        <article class="about-card about-local-card">
+          <div class="about-map-pattern" aria-hidden="true">
+            <span class="about-map-pin"></span>
+          </div>
+          <div>
+            <h3>{isSn ? 'Hunyanzvi hwemuZimbabwe' : 'Zimbabwe-rooted service'}</h3>
+            <p>
+              {isSn
+                ? 'Studio inoshanda paonline, ichishandira Zimbabwe yose. Kutora kunorongwa kuVassan Building, Harare CBD.'
+                : 'An online-first studio serving Zimbabwe nationwide, with collection arranged at Vassan Building, Harare CBD.'}
+            </p>
+          </div>
+        </article>
+
+        <div class="about-reason-stack">
+          <article class="about-card about-reason-card">
+            <h3>{t.about.values[0].title}</h3>
+            <p>{t.about.values[0].body}</p>
           </article>
-        ))}
-      </div>
-    </div>
+          <article class="about-card about-reason-card">
+            <h3>{t.about.values[3].title}</h3>
+            <p>{t.about.values[3].body}</p>
+          </article>
+        </div>
 
-    <div class="callout" style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
-      <div>
-        <strong>{t.brand.proposedNote}</strong>
+        <a class="about-card about-moments-card" href={getRoute('gallery', locale)}>
+          <img
+            src="/images/framing-inspiration-monochrome-room.png"
+            alt={isSn ? 'Mienzaniso yemafuremu ekushongedza imba' : 'Illustrative framed art in a home setting'}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="about-moments-shade"></span>
+          <span class="about-moments-copy">
+            <strong>{isSn ? 'Ona mienzaniso yekufurema' : 'Explore framing inspiration'}</strong>
+            <span class="about-moments-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-        <a class="btn btn--primary" href={getRoute('quote', locale)}>{t.cta.requestQuote}</a>
-        <a class="btn btn--secondary" href={getRoute('services', locale)}>{t.cta.viewServices}</a>
-      </div>
-    </div>
+    </section>
+
+    <p class="about-image-note">
+      {imageNote}
+      <span>
+        {isSn
+          ? ' Nguva yekupedza basa inotsinhirwa pamutengo wega wega.'
+          : ' Typical turnaround is confirmed in each individual quote.'}
+      </span>
+    </p>
   </div>
 </section>
+
+<style>
+  .about-section {
+    padding: clamp(2rem, 5vw, 4.5rem) var(--gutter);
+    background: #f2f2f0;
+  }
+
+  .about-shell {
+    width: min(100%, 1160px);
+    margin-inline: auto;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 14px 50px rgba(23, 20, 18, 0.045);
+  }
+
+  .about-intro-heading {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.7fr) minmax(0, 2fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin-bottom: 1.6rem;
+  }
+
+  .about-tag {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.45rem 0.8rem;
+    background: #f7f7f6;
+    color: #242424;
+    font-size: 0.73rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .about-intro-heading h1 {
+    max-width: 31ch;
+    margin: -0.15rem 0 0;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.055em;
+  }
+
+  .about-intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .about-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #f8f8f7;
+  }
+
+  .about-story-card {
+    display: flex;
+    min-height: 242px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.15rem;
+  }
+
+  .about-story-icon {
+    width: 23px;
+    height: 23px;
+    margin-bottom: auto;
+    stroke: #202020;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .about-story-card > p {
+    margin: 1.15rem 0 0.8rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .about-story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 0.9rem;
+    margin-bottom: 0.9rem;
+    color: #4a4a48;
+    font-size: 0.66rem;
+    line-height: 1.25;
+  }
+
+  .about-story-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+  }
+
+  .about-story-meta svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+
+  .about-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .about-contact-link > span:first-child {
+    border-radius: 999px;
+    padding: 0.68rem 1rem;
+    background: #171717;
+  }
+
+  .about-contact-arrow,
+  .about-moments-arrow {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 50%;
+    background: #171717;
+    color: #fff;
+    font-size: 1rem;
+    transition: transform 180ms ease;
+  }
+
+  .about-contact-link:hover .about-contact-arrow,
+  .about-moments-card:hover .about-moments-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .about-feature-photo,
+  .about-moments-card {
+    position: relative;
+    min-height: 242px;
+  }
+
+  .about-feature-photo img,
+  .about-moments-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-photo-shade,
+  .about-moments-shade {
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.58));
+  }
+
+  .about-feature-photo h2 {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    margin: 0;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .about-inspiration-card {
+    display: flex;
+    min-height: 242px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.1rem;
+  }
+
+  .about-photo-stack {
+    position: relative;
+    min-height: 145px;
+    flex: 1;
+  }
+
+  .about-photo-stack img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 35%;
+    height: 72%;
+    border: 4px solid #fff;
+    border-radius: 5px;
+    object-fit: cover;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .about-photo-stack img:first-child {
+    transform: translate(-112%, -42%) rotate(-12deg);
+  }
+
+  .about-photo-stack img:nth-child(2) {
+    z-index: 1;
+    transform: translate(-52%, -55%) rotate(2deg);
+  }
+
+  .about-photo-stack img:last-child {
+    transform: translate(7%, -43%) rotate(12deg);
+  }
+
+  .about-inspiration-card > p {
+    max-width: 32ch;
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.45;
+  }
+
+  .about-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 680px;
+    margin: 1.35rem auto 0;
+    gap: 0.8rem;
+    text-align: center;
+  }
+
+  .about-fact {
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+  }
+
+  .about-fact strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+
+  .about-fact span {
+    max-width: 18ch;
+    color: #555551;
+    font-size: 0.66rem;
+    line-height: 1.35;
+  }
+
+  .about-why {
+    margin-top: clamp(4rem, 10vw, 8rem);
+  }
+
+  .about-why-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin: 0 0 1.35rem;
+    padding-inline: 1rem;
+  }
+
+  .about-why-heading > div {
+    max-width: 470px;
+  }
+
+  .about-why-heading h2 {
+    margin: 0.8rem 0 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.06em;
+  }
+
+  .about-why-heading > p {
+    max-width: 35ch;
+    margin: 0 0 0.2rem;
+    color: #4c4c49;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  .about-reasons-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.95fr 0.95fr;
+    min-height: 270px;
+    gap: 0.65rem;
+  }
+
+  .about-local-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.1rem;
+  }
+
+  .about-map-pattern {
+    position: relative;
+    height: 145px;
+    overflow: hidden;
+    background-image: radial-gradient(circle, rgba(40, 50, 42, 0.16) 1.15px, transparent 1.4px);
+    background-position: center;
+    background-size: 8px 8px;
+    mask-image: radial-gradient(ellipse 52% 43% at 50% 50%, #000 18%, transparent 100%);
+  }
+
+  .about-map-pin {
+    position: absolute;
+    top: 50%;
+    left: 53%;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #4b7458;
+    box-shadow: 0 0 0 5px rgba(75, 116, 88, 0.16);
+  }
+
+  .about-local-card h3,
+  .about-reason-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .about-local-card p,
+  .about-reason-card p {
+    margin: 0;
+    color: #4d4d49;
+    font-size: 0.74rem;
+    line-height: 1.45;
+  }
+
+  .about-reason-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .about-reason-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .about-moments-card {
+    display: block;
+    min-height: 270px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .about-moments-shade {
+    inset: 45% 0 0;
+  }
+
+  .about-moments-copy {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  .about-moments-copy strong {
+    max-width: 18ch;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .about-moments-arrow {
+    flex: none;
+    background: #fff;
+    color: #171717;
+  }
+
+  .about-image-note {
+    margin: 1.2rem 0 0;
+    color: #676762;
+    font-size: 0.68rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .about-intro-heading {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .about-intro-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-story-card {
+      grid-row: span 2;
+    }
+
+    .about-inspiration-card {
+      grid-column: 2;
+    }
+
+    .about-reasons-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-moments-card {
+      min-height: 240px;
+    }
+
+    .about-reason-stack {
+      grid-row: span 2;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .about-section {
+      padding-inline: 0.75rem;
+    }
+
+    .about-shell {
+      padding: 1rem;
+      border-radius: 16px;
+    }
+
+    .about-intro-heading h1 {
+      font-size: clamp(1.7rem, 8vw, 2.2rem);
+    }
+
+    .about-intro-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-story-card,
+    .about-inspiration-card,
+    .about-feature-photo {
+      min-height: 225px;
+    }
+
+    .about-inspiration-card {
+      grid-column: auto;
+    }
+
+    .about-story-card {
+      grid-row: auto;
+    }
+
+    .about-story-icon {
+      margin-bottom: 0;
+    }
+
+    .about-story-card > p {
+      margin-top: 1rem;
+    }
+
+    .about-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.1rem;
+    }
+
+    .about-why {
+      margin-top: 4rem;
+    }
+
+    .about-why-heading {
+      display: grid;
+      gap: 0.9rem;
+      padding-inline: 0;
+    }
+
+    .about-why-heading > p {
+      text-align: left;
+    }
+
+    .about-reasons-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-local-card {
+      min-height: 235px;
+    }
+
+    .about-reason-stack {
+      grid-row: auto;
+      grid-template-rows: auto auto;
+    }
+
+    .about-reason-card {
+      min-height: 125px;
+    }
+
+    .about-moments-card {
+      min-height: 270px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-contact-arrow,
+    .about-moments-arrow {
+      transition: none;
+    }
+  }
+</style>
