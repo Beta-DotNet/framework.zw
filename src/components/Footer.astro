@@ -1,17 +1,14 @@
 ---
 import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/site';
 import { getDict } from '@/i18n';
-import { getAlternateRoute, getRoute, type Locale } from '@/i18n/routes';
+import { getRoute, type Locale } from '@/i18n/routes';
 
 interface Props {
   locale: Locale;
-  currentPath: string;
 }
 
-const { locale, currentPath } = Astro.props;
+const { locale } = Astro.props;
 const t = getDict(locale);
-const targetLocale: Locale = locale === 'en' ? 'sn' : 'en';
-const alternateUrl = getAlternateRoute(currentPath, targetLocale);
 const waHref = buildWhatsAppUrl(
   locale === 'sn'
     ? 'Mhoro Frameworkz, ndinoda kubvunza nezvekufurema.'
@@ -98,10 +95,6 @@ const servicesSectionHref = `${getRoute('home', locale)}#services`;
             <li><span>{SITE_CONFIG.collection.locationName}</span></li>
             <li><span>{locale === 'sn' ? 'Kutora nekuronga chete' : 'Collection by arrangement'}</span></li>
           </ul>
-          <a class="footer-language" href={alternateUrl} data-lang-switch={targetLocale}>
-            {locale === 'en' ? 'Read in Shona (Draft)' : 'Read in English'}
-            <iconify-icon icon="mdi:arrow-top-right" aria-hidden="true"></iconify-icon>
-          </a>
         </div>
       </div>
 
@@ -298,21 +291,6 @@ const servicesSectionHref = `${getRoute('home', locale)}#services`;
     color: var(--color-walnut-deep);
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  .footer-language {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    margin-top: 1rem;
-    color: var(--color-walnut-deep);
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .footer-language iconify-icon {
-    font-size: 0.85rem;
   }
 
   .footer-bottom {

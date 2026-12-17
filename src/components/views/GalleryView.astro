@@ -218,19 +218,15 @@ const filterEntries = Object.entries(t.gallery.filters).filter(([key]) => {
     height: var(--sample-height);
     aspect-ratio: 210 / 297;
     flex: 0 0 auto;
-    padding: 7px;
-    background: linear-gradient(135deg, #87613b, #392718 52%, #68482c);
-    box-shadow: 0 10px 24px rgba(23, 20, 18, 0.22);
   }
 
   .frame-size-card__mat {
     width: 100%;
     height: 100%;
-    padding: 5px;
-    background: #faf6ee;
   }
 
   .frame-size-card__mat img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;

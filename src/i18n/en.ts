@@ -6,7 +6,7 @@ export const en = {
 
   brand: {
     name: 'Frameworkz',
-    tagline: 'Every story deserves a frame.',
+    tagline: "Let's Frame Your Story.",
     proposedNote: 'Proposed brand wording — pending owner sign-off.',
     onlineFirst: 'Online-first custom wooden framing studio serving Zimbabwe nationwide.',
     collectionPointShort: 'Collection by arrangement at Vassan Building, Harare CBD (no public walk-in shop).',
@@ -29,10 +29,10 @@ export const en = {
   },
 
   cta: {
-    requestQuote: 'Craft Your Frame',
+    requestQuote: "Let's Get Started",
     exploreWork: 'Explore Our Work',
     viewServices: 'View Our Services',
-    chatWithUs: 'Chat With Us',
+    chatWithUs: "Let's Talk.",
     whatsappLabel: 'Chat on WhatsApp',
     corporateQuote: 'Request a Corporate Quote',
     howItWorks: 'See How It Works',
@@ -40,7 +40,7 @@ export const en = {
 
   hero: {
     eyebrow: 'Zimbabwean Custom Wooden Framing Studio • Est. 2026',
-    headline: 'Frame the moments that matter',
+    headline: "Let's Frame Your Story.",
     subheadline:
       'Premium custom wooden frames, crafted to give your memories, artwork, certificates, and keepsakes a lasting place.',
   },
@@ -130,7 +130,7 @@ export const en = {
 
   gallery: {
     eyebrow: 'Portfolio & Craftsmanship',
-    title: 'Frameworkz Gallery',
+    title: "Inspired by Something? Let's Create Yours.",
     subtitle: 'Real custom wooden framing projects across photographs, artwork, certificates, jerseys, corporate work, and restorations.',
     filters: {
       all: 'All Work',
@@ -186,7 +186,7 @@ export const en = {
 
   corporate: {
     eyebrow: 'For Businesses & Institutions',
-    title: 'Corporate, school, church & bulk custom framing',
+    title: "Let's Bring Your Vision to Life.",
     subtitle:
       'Dedicated multi-frame ordering for offices, schools, churches, sports clubs, photographers, interior designers, and event organisers across Zimbabwe.',
     benefits: [

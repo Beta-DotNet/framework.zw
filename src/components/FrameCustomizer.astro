@@ -13,6 +13,7 @@ const finishes = [
     value: 'arctic-silver',
     en: 'Arctic silver',
     sn: 'Sirivha (Arctic silver)',
+    available: false,
     background:
       'linear-gradient(135deg, #f5f5f2 0%, #b9bdc0 18%, #ececea 36%, #989da0 58%, #e2e3e1 78%, #aeb2b4 100%)',
   },
@@ -20,6 +21,7 @@ const finishes = [
     value: 'matte-black',
     en: 'Matte black',
     sn: 'Nhema yakanatswa (Matte black)',
+    available: true,
     background:
       'linear-gradient(135deg, #111111 0%, #363431 24%, #1b1a18 48%, #45433f 72%, #171614 100%)',
   },
@@ -27,6 +29,7 @@ const finishes = [
     value: 'natural-oak',
     en: 'Natural oak',
     sn: 'Muoki wechisikigo (Natural oak)',
+    available: false,
     background:
       'linear-gradient(135deg, #ead7b9 0%, #c69b68 22%, #e6c99c 42%, #b98c5d 66%, #e0c49a 100%)',
   },
@@ -34,6 +37,7 @@ const finishes = [
     value: 'walnut',
     en: 'Warm walnut',
     sn: 'Walnut inodziya (Warm walnut)',
+    available: false,
     background:
       'linear-gradient(135deg, #573723 0%, #895837 25%, #4b2d1e 50%, #9a6844 74%, #593824 100%)',
   },
@@ -41,6 +45,7 @@ const finishes = [
     value: 'warm-white',
     en: 'Warm white',
     sn: 'Chena inodziya (Warm white)',
+    available: true,
     background:
       'linear-gradient(135deg, #fffefa 0%, #e7e2d9 22%, #faf8f3 44%, #d8d3ca 68%, #f8f6f0 100%)',
   },
@@ -91,7 +96,13 @@ const mats = [
       <label class="field__label" for="frame-artwork-upload">
         {isSn ? 'Isa mufananidzo wako kuti uone chitarisiko' : 'Upload artwork to preview'}
       </label>
-      <input class="input" id="frame-artwork-upload" type="file" accept="image/*" data-artwork-upload />
+      <input
+        class="input frame-customizer__upload"
+        id="frame-artwork-upload"
+        type="file"
+        accept="image/*"
+        data-artwork-upload
+      />
       <p class="field__hint">
         {isSn
           ? 'Mufananidzo unoramba uri mubrowser yako uye hautumirwi. Unogona kuuwedzera paWhatsApp.'
@@ -118,7 +129,7 @@ const mats = [
     <fieldset class="frame-control">
       <legend class="field__label">{isSn ? 'Ruvara rwefuremu' : 'Frame finish'}</legend>
       <div class="frame-customizer__swatches">
-        {finishes.map((finish, index) => (
+        {finishes.map((finish) => (
           <button
             class="frame-swatch"
             type="button"
@@ -126,7 +137,8 @@ const mats = [
             data-finish-value={finish.value}
             data-finish-name={isSn ? finish.sn : finish.en}
             data-finish-background={finish.background}
-            aria-pressed={index === 0 ? 'true' : 'false'}
+            aria-pressed={finish.value === 'matte-black' ? 'true' : 'false'}
+            disabled={!finish.available}
             style={`--swatch-background: ${finish.background};`}
           >
             <span class="frame-swatch__sample" aria-hidden="true"></span>
@@ -139,7 +151,7 @@ const mats = [
     <fieldset class="frame-control">
       <legend class="field__label">{isSn ? 'Ruvara rwemount' : 'Matboard colour'}</legend>
       <div class="frame-customizer__swatches frame-customizer__swatches--mats">
-        {mats.map((mat, index) => (
+        {mats.map((mat) => (
           <button
             class="mat-swatch"
             type="button"
@@ -147,7 +159,8 @@ const mats = [
             data-mat-value={mat.value}
             data-mat-name={isSn ? mat.sn : mat.en}
             data-mat-color={mat.color}
-            aria-pressed={index === 0 ? 'true' : 'false'}
+            aria-pressed={mat.value === 'none' ? 'true' : 'false'}
+            disabled={mat.value !== 'none'}
           >
             <span class="mat-swatch__sample" style={`--mat-swatch-color: ${mat.color};`} aria-hidden="true"></span>
             <span>{isSn ? mat.sn : mat.en}</span>
@@ -423,6 +436,36 @@ const mats = [
     font-size: var(--text-xs);
   }
 
+  .frame-customizer__upload::file-selector-button {
+    min-height: 44px;
+    margin-right: 0.75rem;
+    padding: 0.72rem 1.45rem;
+    border: 1px solid rgba(23, 20, 18, 0.32);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .frame-customizer__upload::file-selector-button:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-ink);
+    background: var(--color-bg-linen);
+    box-shadow: 0 7px 18px rgba(23, 20, 18, 0.14);
+  }
+
+  .frame-customizer__upload::file-selector-button:active {
+    transform: translateY(0) scale(0.98);
+  }
+
   .frame-customizer__controls {
     display: grid;
     gap: 1rem;
@@ -461,6 +504,12 @@ const mats = [
     font-size: var(--text-xs);
     text-align: left;
     cursor: pointer;
+  }
+
+  .frame-swatch:disabled,
+  .mat-swatch:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   .frame-swatch[aria-pressed='true'],
