@@ -41,7 +41,7 @@ body {
   font-size: var(--text-base);
   line-height: 1.65;
   color: var(--color-ink);
-  background-color: var(--color-bg-cream);
+  background-color: #ffffff;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -51,6 +51,14 @@ picture,
 svg {
   display: block;
   max-width: 100%;
+}
+
+iconify-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1;
 }
 
 button,
@@ -231,13 +239,13 @@ p:last-child {
 }
 
 .section--ivory {
-  background-color: var(--color-bg-ivory);
+  background-color: #ffffff;
   border-top: var(--border-subtle);
   border-bottom: var(--border-subtle);
 }
 
 .section--linen {
-  background-color: var(--color-bg-linen);
+  background-color: #ffffff;
   border-top: var(--border-subtle);
   border-bottom: var(--border-subtle);
 }
@@ -261,6 +269,51 @@ p:last-child {
 
 .section--dark .eyebrow {
   color: var(--color-brass);
+}
+
+button:not(:disabled),
+input[type='button']:not(:disabled),
+input[type='submit']:not(:disabled),
+[role='button'],
+.btn,
+a.about-primary,
+a.about-secondary,
+a.home-service-card__link,
+.floating-wa {
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    filter var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  input[type='button']:not(:disabled):hover,
+  input[type='submit']:not(:disabled):hover,
+  [role='button']:hover,
+  .btn:hover,
+  a.about-primary:hover,
+  a.about-secondary:hover,
+  a.home-service-card__link:hover,
+  .floating-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(23, 20, 18, 0.14);
+  }
+}
+
+button:not(:disabled):active,
+input[type='button']:not(:disabled):active,
+input[type='submit']:not(:disabled):active,
+[role='button']:active,
+.btn:active,
+a.about-primary:active,
+a.about-secondary:active,
+a.home-service-card__link:active,
+.floating-wa:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* Buttons */
@@ -288,7 +341,8 @@ p:last-child {
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(23, 20, 18, 0.14);
 }
 
 .btn--primary {

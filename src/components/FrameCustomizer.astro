@@ -67,7 +67,9 @@ const mats = [
           <div class="frame-preview__art">
             <img data-artwork-image alt={isSn ? 'Mufananidzo wako wakaiswa kuti uone mufuremu' : 'Your uploaded artwork shown in the frame preview'} hidden />
             <div class="frame-preview__placeholder" data-artwork-placeholder>
-              <span class="frame-preview__placeholder-mark" aria-hidden="true">+</span>
+              <span class="frame-preview__placeholder-mark" aria-hidden="true">
+                <iconify-icon icon="mdi:plus"></iconify-icon>
+              </span>
               <span>{isSn ? 'Mufananidzo wako uchaonekwa pano' : 'Your artwork will appear here'}</span>
             </div>
           </div>

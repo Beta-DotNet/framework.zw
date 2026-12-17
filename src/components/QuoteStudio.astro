@@ -338,10 +338,12 @@ const fulfilmentOptions = [
 
         <div class="wizard-nav">
           <button type="button" class="btn btn--secondary" id="wizard-prev" hidden>
-            ← {isSn ? 'Dzokera' : 'Back'}
+            <iconify-icon icon="mdi:arrow-left" aria-hidden="true"></iconify-icon>
+            {isSn ? 'Dzokera' : 'Back'}
           </button>
           <button type="button" class="btn btn--primary" id="wizard-next">
-            {isSn ? 'Enderera Mberi' : 'Continue'} →
+            {isSn ? 'Enderera Mberi' : 'Continue'}
+            <iconify-icon icon="mdi:arrow-right" aria-hidden="true"></iconify-icon>
           </button>
         </div>
       </form>

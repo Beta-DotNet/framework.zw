@@ -16,7 +16,9 @@ const { items, locale } = Astro.props;
     <details class="faq-item">
       <summary class="faq-question">
         <span>{pickText(item.question, locale)}</span>
-        <span class="faq-icon" aria-hidden="true">+</span>
+        <span class="faq-icon" aria-hidden="true">
+          <iconify-icon icon="mdi:plus"></iconify-icon>
+        </span>
       </summary>
       <div class="faq-answer">
         <p>{pickText(item.answer, locale)}</p>
@@ -65,6 +67,12 @@ const { items, locale } = Astro.props;
     color: var(--color-ink);
     flex-shrink: 0;
     transition: transform var(--transition-fast);
+  }
+
+  .faq-icon iconify-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
   }
 
   .faq-item[open] .faq-icon {

@@ -63,17 +63,16 @@ const dummyTestimonials = [
       aria-label={t.brand.collectionPointShort}
     >
       <span class="hero-location__pin" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M19 10.1c0 5.2-7 11.4-7 11.4S5 15.3 5 10.1a7 7 0 1 1 14 0Z" />
-          <circle cx="12" cy="10" r="2.3" />
-        </svg>
+        <iconify-icon icon="mdi:map-marker"></iconify-icon>
       </span>
       <span class="hero-location__copy">
         <span>{locale === 'sn' ? 'Kutora nekuronga' : 'Collection by arrangement'}</span>
         <strong>Vassan Building</strong>
         <span>Harare CBD</span>
       </span>
-      <span class="hero-location__arrow" aria-hidden="true">↗</span>
+      <span class="hero-location__arrow" aria-hidden="true">
+        <iconify-icon icon="mdi:arrow-top-right"></iconify-icon>
+      </span>
     </a>
   </div>
 </section>
@@ -320,6 +319,13 @@ const dummyTestimonials = [
     margin-left: auto;
     font-size: 1rem;
     color: var(--color-ink-subtle);
+  }
+
+  .hero-location__arrow iconify-icon,
+  .hero-location__pin iconify-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
   }
 
   @media (max-width: 919px) {
