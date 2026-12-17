@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 
 export default defineConfig({
   site: 'https://frameworkz.co.zw',
@@ -8,6 +9,7 @@ export default defineConfig({
     '/services': '/#services',
   },
   integrations: [
+    react(),
     sitemap({
       i18n: {
         defaultLocale: 'en',

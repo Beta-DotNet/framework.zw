@@ -1,5 +1,5 @@
 ---
-import DriftWall from '@/components/DriftWall.astro';
+import { Carousel } from '@/components/Carousel';
 import type { Locale } from '@/i18n/routes';
 
 interface Props {
@@ -8,14 +8,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const isSn = locale === 'sn';
-const inspirationItems = [
-  { image: '/images/framing-inspiration-held-print.webp', title: 'Framed portrait inspiration' },
-  { image: '/images/framing-inspiration-prints.webp', title: 'Fine art print inspiration' },
-  { image: '/images/framing-inspiration-gallery.webp', title: 'Gallery wall inspiration' },
-  { image: '/images/framing-inspiration-certificates.webp', title: 'Certificate framing inspiration' },
-  { image: '/images/framing-inspiration-collectibles.webp', title: 'Keepsake framing inspiration' },
-  { image: '/images/framing-inspiration-monochrome-room.png', title: 'Interior framing inspiration' },
-];
 ---
 
 <section class="framing-inspiration" aria-labelledby="framing-inspiration-title">
@@ -30,25 +22,7 @@ const inspirationItems = [
     </p>
   </div>
   <div class="framing-inspiration__stage">
-    <DriftWall
-      items={inspirationItems}
-      columns={6}
-      tileWidth={200}
-      tileHeight={132}
-      gap={18}
-      tilt={16}
-      turn={-14}
-      perspective={1200}
-      depth={120}
-      speed={42}
-      direction="up"
-      variance={0.45}
-      parallax={0.6}
-      lift={64}
-      fade={0.6}
-      dim={0.55}
-      overlayColor="#08080e"
-    />
+    <Carousel client:visible />
   </div>
 </section>
 
@@ -72,9 +46,27 @@ const inspirationItems = [
   }
 
   .framing-inspiration__stage {
-    height: clamp(420px, 68vh, 600px);
-    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 380px;
+    place-items: center;
     border-radius: var(--radius-lg);
-    background: #08080e;
+    background: var(--color-bg-ivory);
+  }
+
+  @media (max-width: 560px) {
+    .framing-inspiration__stage {
+      min-height: 320px;
+    }
+
+    .framing-inspiration__stage :global(.car) {
+      transform: scale(0.7);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .framing-inspiration__stage :global(.car) {
+      transform: scale(0.6);
+    }
   }
 </style>
