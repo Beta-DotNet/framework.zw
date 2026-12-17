@@ -175,7 +175,6 @@ export const sn = {
       'Mamwe Mashoko',
       'Tarisa & Tumira',
     ],
-    canvasWarning: 'Yeuka: Frameworkz haikwevi machira ecanvas (no canvas stretching).',
     privacyGateTitle: 'Usati wavhura WhatsApp',
     privacyGateBody:
       'Nekuenda kuWhatsApp (071 924 5537), uri kusarudza kutumira ruzivo urwu kuFrameworkz kuti upewe mutengo. Hapana mifananidzo kana ruzivo runochengetwa pawebsite iyi. Yeuka kuwedzera mufananidzo wechinhu chako mukati meWhatsApp.',

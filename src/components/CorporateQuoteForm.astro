@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from '@/config/site';
+import { ZIMBABWE_LOCATION_GROUPS } from '@/data/zimbabweLocations';
 import { getDict } from '@/i18n';
 import { getRoute, type Locale } from '@/i18n/routes';
 
@@ -26,10 +27,6 @@ const corpServices = [
 <div class="card" data-corp-form-wrapper data-locale={locale}>
   <h2>{t.corporate.formTitle}</h2>
   <p class="lead" style="font-size: var(--text-base);">{t.corporate.formSubtitle}</p>
-
-  <div class="callout callout--warning">
-    <strong>{t.quoteStudio.canvasWarning}</strong>
-  </div>
 
   <form id="corporate-quote-form" class="corp-form" novalidate>
     <div class="grid grid--2">
@@ -124,7 +121,23 @@ const corpServices = [
         <label class="field__label" for="corpTown">
           {isSn ? 'Guta / Nzvimbo *' : 'Town / location *'}
         </label>
-        <input class="input" id="corpTown" name="town" type="text" required placeholder="e.g. Harare, Bulawayo, Mutare" />
+        <select class="select" id="corpTown" name="town" required>
+          <option value="" selected disabled>
+            {isSn ? 'Sarudza guta kana nzvimbo' : 'Select a town or city'}
+          </option>
+          {ZIMBABWE_LOCATION_GROUPS.map(({ province, towns }) => (
+            <optgroup label={province}>
+              {towns.map((town) => <option value={town}>{town}</option>)}
+            </optgroup>
+          ))}
+          <option value="Other">{isSn ? 'Rimwe guta (nyora zita)' : 'Other town or city'}</option>
+        </select>
+        <div class="field" id="corp-other-town-wrap" hidden>
+          <label class="field__label" for="corpOtherTown">
+            {isSn ? 'Nyora zita reguta kana nzvimbo' : 'Enter your town or city'}
+          </label>
+          <input class="input" id="corpOtherTown" name="otherTown" type="text" disabled />
+        </div>
         <p class="field__error" data-corp-error="town"></p>
       </div>
 
@@ -208,6 +221,9 @@ const corpServices = [
 
   const wrapper = document.querySelector<HTMLElement>('[data-corp-form-wrapper]');
   const form = document.getElementById('corporate-quote-form') as HTMLFormElement | null;
+  const townSelect = form?.querySelector<HTMLSelectElement>('#corpTown') ?? null;
+  const otherTownWrap = form?.querySelector<HTMLElement>('#corp-other-town-wrap') ?? null;
+  const otherTownInput = form?.querySelector<HTMLInputElement>('#corpOtherTown') ?? null;
   const reviewPanel = document.getElementById('corp-review-panel');
   const msgArea = document.getElementById('corp-editable-msg') as HTMLTextAreaElement | null;
   const waLink = document.getElementById('corp-wa-link') as HTMLAnchorElement | null;
@@ -215,6 +231,18 @@ const corpServices = [
 
   if (wrapper && form && reviewPanel && msgArea && waLink) {
     const locale = (wrapper.getAttribute('data-locale') === 'sn' ? 'sn' : 'en') as 'en' | 'sn';
+
+    const syncTownSelection = () => {
+      const isOtherTown = townSelect?.value === 'Other';
+      if (otherTownWrap) otherTownWrap.hidden = !isOtherTown;
+      if (otherTownInput) {
+        otherTownInput.disabled = !isOtherTown;
+        otherTownInput.required = Boolean(isOtherTown);
+      }
+    };
+
+    townSelect?.addEventListener('change', syncTownSelection);
+    syncTownSelection();
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -224,6 +252,7 @@ const corpServices = [
       const data = new FormData(form);
       const services = data.getAll('requiredServices').map((s) => String(s));
 
+      const selectedTown = String(data.get('town') || '');
       const payload: CorporateQuoteInput = {
         organisationName: String(data.get('organisationName') || ''),
         contactPerson: String(data.get('contactPerson') || ''),
@@ -234,7 +263,7 @@ const corpServices = [
         sizeDetails: String(data.get('sizeDetails') || ''),
         requiredServices: services,
         preferredCompletionDate: String(data.get('preferredCompletionDate') || ''),
-        town: String(data.get('town') || ''),
+        town: selectedTown === 'Other' ? String(data.get('otherTown') || '') : selectedTown,
         fulfilment: String(data.get('fulfilment') || ''),
         installationRequirements: String(data.get('installationRequirements') || ''),
         notes: String(data.get('notes') || ''),

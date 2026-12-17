@@ -1,5 +1,6 @@
 ---
 import { SITE_CONFIG } from '@/config/site';
+import { ZIMBABWE_LOCATION_GROUPS } from '@/data/zimbabweLocations';
 import FrameCustomizer from '@/components/FrameCustomizer.astro';
 import { getDict } from '@/i18n';
 import { getRoute, type Locale } from '@/i18n/routes';
@@ -65,10 +66,6 @@ const fulfilmentOptions = [
     <p class="eyebrow">{t.quoteStudio.eyebrow}</p>
     <h1>{t.quoteStudio.title}</h1>
     <p class="lead">{t.quoteStudio.subtitle}</p>
-
-    <div class="callout callout--warning" style="margin-block: 1.5rem;">
-      <strong>{t.quoteStudio.canvasWarning}</strong>
-    </div>
 
     <div class="quote-studio card" data-quote-studio data-locale={locale} data-wa-base={SITE_CONFIG.whatsapp.baseUrl}>
       <div class="progress-bar" aria-label="Quote Studio steps">
@@ -235,14 +232,32 @@ const fulfilmentOptions = [
               <label class="field__label" for="town">
                 {isSn ? 'Guta kana Nzvimbo *' : 'Town or City *'}
               </label>
-              <input class="input" type="text" id="town" name="town" required placeholder="e.g. Harare, Bulawayo, Mutare, Gweru" />
+              <select class="select" id="town" name="town" required>
+                <option value="" selected disabled>
+                  {isSn ? 'Sarudza guta kana nzvimbo' : 'Select a town or city'}
+                </option>
+                {ZIMBABWE_LOCATION_GROUPS.map(({ province, towns }) => (
+                  <optgroup label={province}>
+                    {towns.map((town) => (
+                      <option value={town} data-province={province}>{town}</option>
+                    ))}
+                  </optgroup>
+                ))}
+                <option value="Other">{isSn ? 'Rimwe guta (nyora zita)' : 'Other town or city'}</option>
+              </select>
+              <div class="field" id="other-town-wrap" hidden>
+                <label class="field__label" for="otherTown">
+                  {isSn ? 'Nyora zita reguta kana nzvimbo' : 'Enter your town or city'}
+                </label>
+                <input class="input" type="text" id="otherTown" name="otherTown" disabled />
+              </div>
               <p class="field__error" data-error-for="town"></p>
             </div>
             <div class="field">
               <label class="field__label" for="province">
                 {isSn ? 'Dunhu / Province (optional)' : 'Province (optional)'}
               </label>
-              <input class="input" type="text" id="province" name="province" placeholder="e.g. Harare, Bulawayo, Manicaland" />
+              <input class="input" type="text" id="province" name="province" placeholder={isSn ? 'Inozadzwa kana wasarudza guta riri pamusoro' : 'Filled automatically for listed towns'} />
             </div>
           </div>
         </fieldset>
@@ -372,6 +387,10 @@ const fulfilmentOptions = [
     const progressFill = form.parentElement?.querySelector<HTMLElement>('[data-progress-fill]');
     const otherWrap = document.getElementById('other-item-wrap');
     const customDimsWrap = document.getElementById('custom-dims-wrap');
+    const townSelect = form.querySelector<HTMLSelectElement>('#town');
+    const otherTownWrap = form.querySelector<HTMLElement>('#other-town-wrap');
+    const otherTownInput = form.querySelector<HTMLInputElement>('#otherTown');
+    const provinceInput = form.querySelector<HTMLInputElement>('#province');
     const summaryBox = document.getElementById('quote-summary-preview');
     const editableMsg = document.getElementById('editable-wa-message') as HTMLTextAreaElement;
     const waLaunch = document.getElementById('quote-wa-launch') as HTMLAnchorElement;
@@ -380,6 +399,24 @@ const fulfilmentOptions = [
 
     let currentStep = 1;
     const totalSteps = steps.length;
+
+    const syncTownSelection = () => {
+      const selectedTown = townSelect?.value ?? '';
+      const isOtherTown = selectedTown === 'Other';
+      if (otherTownWrap) otherTownWrap.hidden = !isOtherTown;
+      if (otherTownInput) {
+        otherTownInput.disabled = !isOtherTown;
+        otherTownInput.required = isOtherTown;
+      }
+      if (provinceInput) {
+        provinceInput.value = isOtherTown
+          ? ''
+          : townSelect?.selectedOptions[0]?.dataset.province ?? '';
+      }
+    };
+
+    townSelect?.addEventListener('change', syncTownSelection);
+    syncTownSelection();
 
     // Pre-fill from URL query parameters (?service=... or ?size=...)
     const params = new URLSearchParams(window.location.search);
@@ -408,7 +445,10 @@ const fulfilmentOptions = [
         service: String(data.get('service') || 'Custom framing'),
         frameDesign: String(data.get('frameDesign') || ''),
         preferences: String(data.get('preferences') || ''),
-        town: String(data.get('town') || ''),
+        town:
+          String(data.get('town') || '') === 'Other'
+            ? String(data.get('otherTown') || '')
+            : String(data.get('town') || ''),
         province: String(data.get('province') || ''),
         fulfilment: String(data.get('fulfilment') || ''),
         notes: String(data.get('notes') || ''),

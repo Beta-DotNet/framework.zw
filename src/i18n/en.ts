@@ -175,7 +175,6 @@ export const en = {
       'Notes',
       'Review & Send',
     ],
-    canvasWarning: 'Reminder: Frameworkz does not offer canvas stretching.',
     privacyGateTitle: 'Before opening WhatsApp',
     privacyGateBody:
       'By continuing to WhatsApp (071 924 5537), you choose to share these project details directly with Frameworkz to prepare an individual quotation. No files or personal details are stored on this website. Please remember to attach a photo or reference image of your item inside WhatsApp.',

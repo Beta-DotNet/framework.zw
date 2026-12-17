@@ -54,19 +54,40 @@ const isSn = locale === 'sn';
     background: var(--color-bg-ivory);
   }
 
-  @media (max-width: 560px) {
-    .framing-inspiration__stage {
-      min-height: 320px;
-    }
-
+  @media (max-width: 800px) {
     .framing-inspiration__stage :global(.car) {
       transform: scale(0.7);
     }
   }
 
-  @media (max-width: 400px) {
+  @media (max-width: 650px) {
+    .framing-inspiration__stage :global(.car) {
+      transform: scale(0.68);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .framing-inspiration__stage {
+      min-height: 320px;
+    }
+  }
+
+  @media (max-width: 560px) {
     .framing-inspiration__stage :global(.car) {
       transform: scale(0.6);
     }
   }
+
+  @media (max-width: 480px) {
+    .framing-inspiration__stage :global(.car) {
+      transform: scale(0.51);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .framing-inspiration__stage :global(.car) {
+      transform: scale(0.48);
+    }
+  }
+
 </style>

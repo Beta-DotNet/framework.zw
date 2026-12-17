@@ -158,6 +158,8 @@ const SHOTS: { name: string; src: string }[] = [
   { name: "gallery", src: "/images/framing-inspiration-gallery.webp" },
   { name: "certificate", src: "/images/framing-inspiration-certificates.webp" },
   { name: "keepsake", src: "/images/framing-inspiration-collectibles.webp" },
+  { name: "interior", src: "/images/framing-inspiration-monochrome-room.png" },
+  { name: "studio", src: "/images/frameworkz-hero-living-room.png" },
 ];
 
 /* ══ Carousel ═════════════════════════════════════════════
@@ -247,7 +249,7 @@ const CARD_H = 292;
 const STAGE_W = 476;
 const STAGE_H = 340;
 
-const ORBIT = 138;
+const ORBIT = 320;
 /* ── how much smaller the back of the ring is ──────────────
    Read as a percentage of the way to half size: 100 puts the
    card at the back at 0.5, which is where this sits. The knob
@@ -302,14 +304,14 @@ const BASE = 620;
    on one ring reads as a bug rather than as a setting. So the
    number of cards is `SHOTS.length` and nothing else —
    add a file, run the script, and the ring has another
-   position. Five today.
+   position. Seven today.
 
-   Five is also the better ring. With four, one card sits at
-   180 degrees, which is directly behind the front one and out
-   of sight; at 72-degree steps nothing is ever exactly
-   behind anything, so every card is at least partly visible
-   at rest and the ring reads as a ring rather than as three
-   cards and a rumour.
+   Seven is also the better ring. With six, one card sits at
+   180 degrees, directly behind the front one and out of sight.
+   At roughly 51-degree steps nothing is ever exactly behind
+   anything, so every card is at least partly visible at rest
+   and the ring reads as a ring rather than as three cards and
+   a rumour.
 
    They are inlined by scripts/carousel.sh — drop new files in
    src/assets/carousel and run it. The order is the filenames
@@ -337,8 +339,8 @@ const OPENS_ON = (() => {
    photographs somebody put down.
 
    There is one per picture. It has to be — `i % ANGLE.length`
-   would wrap a fifth card onto the first card's angle, and
-   two of five sharing an angle is the pattern this list
+   would wrap an eighth card onto the first card's angle, and
+   two of seven sharing an angle is the pattern this list
    exists to avoid.
 
    They can be this generous again now the cards are on a
@@ -347,11 +349,11 @@ const OPENS_ON = (() => {
    spread knob's floor had to pay for it. Cards at different
    depths are allowed to overlap; that is what depth looks
    like. */
-const ANGLE = [-4.2, 2.6, -1.4, 3.8, 1.7];
+const ANGLE = [-4.2, 2.6, -1.4, 3.8, 1.7, -3.1, 0.8];
 
 /* the drift's periods, deliberately awkward so no two cards
    are ever doing the same thing. See the note in index.css. */
-const PERIOD = [4.7, 5.9, 6.7, 5.3, 7.1, 6.1];
+const PERIOD = [4.7, 5.9, 6.7, 5.3, 7.1, 6.1, 7.7];
 
 type Spot = { x: number; y: number; s: number; z: number };
 
