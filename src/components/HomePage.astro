@@ -14,19 +14,10 @@ const { locale } = Astro.props;
 const t = getDict(locale);
 
 const featuredFaqs = FAQS.filter((f) => f.active && f.featuredOnHome).slice(0, 6);
-const dummyTestimonials = [
-  {
-    quote: 'Joining the community has been a life-changing experience for me. The warmth and support from the community have helped me grow in my faith and find true belonging.',
-    name: 'Sarah M.',
-  },
-  {
-    quote: 'The conversations here always inspire and motivate me to live faithfully. I leave feeling uplifted and ready to make a difference in the world around me.',
-    name: 'John T.',
-  },
-  {
-    quote: 'This community has given me a renewed sense of purpose and a welcoming place to grow.',
-    name: 'Michael S.',
-  },
+const illustrativeTestimonials = [
+  'A custom frame gave our family portrait a finished look and a place of honour on the wall.',
+  'The simple, clean frame made my certificate easy to display while helping protect it.',
+  'Framing the jersey turned a favourite piece of memorabilia into something we can proudly display.',
 ];
 ---
 
@@ -38,7 +29,7 @@ const dummyTestimonials = [
     loop
     playsinline
     preload="auto"
-    poster="/images/frameworkz-hero-living-room.png"
+    poster="/images/frameworkz-hero-living-room-optimized.webp"
     aria-hidden="true"
   >
     <source src="/videos/frameworkz-hero.mp4" type="video/mp4" />
@@ -83,42 +74,23 @@ const dummyTestimonials = [
   </div>
 </section>
 
-<section class="section highlights-section">
+<section class="section highlights-section" aria-labelledby="testimonial-heading">
   <div class="container">
     <div class="testimonial-heading">
-      <p class="testimonial-eyebrow">Testimonial</p>
-      <h2>How lives are transformed<br />through love, and faith.</h2>
+      <p class="testimonial-eyebrow">Illustrative samples</p>
+      <h2 id="testimonial-heading">Thoughtful framing for pieces that matter.</h2>
+      <p class="testimonial-disclaimer">
+        These sample quotes are fictional examples, not feedback from actual Frameworkz customers.
+      </p>
     </div>
 
     <div class="testimonial-layout">
-      {dummyTestimonials.slice(0, 2).map((item) => (
+      {illustrativeTestimonials.map((quote) => (
         <article class="testimonial-card">
-          <span class="testimonial-avatar" aria-hidden="true">
-            {item.name.charAt(0)}
-          </span>
-          <blockquote>“{item.quote}”</blockquote>
-          <footer>{item.name}</footer>
+          <blockquote>“{quote}”</blockquote>
+          <footer>Illustrative sample</footer>
         </article>
       ))}
-
-      <article class="testimonial-card testimonial-card--image">
-        <img
-          src="/images/framing-inspiration-monochrome-room.png"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="testimonial-card__overlay"></div>
-        <span class="testimonial-avatar testimonial-avatar--photo" aria-hidden="true">M</span>
-        <blockquote>“{dummyTestimonials[2].quote}”</blockquote>
-        <footer>{dummyTestimonials[2].name}</footer>
-      </article>
-
-      <div class="testimonial-progress" aria-hidden="true">
-        <span class="testimonial-progress__active"></span>
-        <span></span>
-        <span></span>
-      </div>
     </div>
   </div>
 </section>
@@ -129,7 +101,7 @@ const dummyTestimonials = [
   <div class="container service-cta__inner">
     <div class="service-cta__visual" aria-hidden="true">
       <img
-        src="/images/framing-inspiration-held-print.webp"
+        src="/images/framing-inspiration-held-print-optimized.webp"
         alt=""
         loading="lazy"
         decoding="async"
@@ -396,16 +368,6 @@ const dummyTestimonials = [
     border-radius: var(--radius-sm);
   }
 
-  .testimonial-card {
-    margin: 0;
-  }
-
-  .testimonial-card footer {
-    margin-top: auto;
-    font-size: var(--text-xs);
-    color: var(--color-ink-subtle);
-  }
-
   .highlights-section {
     background: #f1f2f4;
   }
@@ -432,107 +394,44 @@ const dummyTestimonials = [
     letter-spacing: -0.045em;
   }
 
+  .testimonial-disclaimer {
+    max-width: 72ch;
+    margin: 0.75rem 0 0;
+    color: #55575a;
+    font-size: var(--text-sm);
+  }
+
   .testimonial-layout {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
 
   .testimonial-card {
-    position: relative;
     display: grid;
-    min-height: 300px;
-    margin: 0;
+    min-height: 230px;
     align-content: start;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: 1fr auto;
+    margin: 0;
     padding: clamp(1.25rem, 2.5vw, 1.75rem);
     border: 1px solid rgba(23, 20, 18, 0.06);
     border-radius: 8px;
     background: #ffffff;
   }
 
-  .testimonial-avatar {
-    display: grid;
-    width: 42px;
-    height: 42px;
-    margin-bottom: 1.1rem;
-    place-items: center;
-    border-radius: 50%;
-    background: #dfe4ea;
-    color: #29313a;
-    font-size: var(--text-sm);
-    font-weight: 700;
-  }
-
-  .testimonial-avatar--0 {
-    background: #d8e1ed;
-  }
-
-  .testimonial-avatar--1 {
-    background: #d7d4cb;
-  }
-
   .testimonial-card blockquote {
-    align-self: start;
     margin: 0;
     color: #26282b;
     font-family: var(--font-sans);
     font-size: clamp(0.9rem, 1.15vw, 1.02rem);
-    font-style: normal;
-    line-height: 1.45;
+    line-height: 1.55;
   }
 
   .testimonial-card footer {
     margin-top: 1.25rem;
-    color: #25272a;
-    font-size: var(--text-sm);
-  }
-
-  .testimonial-card--image {
-    min-height: 300px;
-    overflow: hidden;
-    border: 0;
-    color: #ffffff;
-  }
-
-  .testimonial-card--image img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .testimonial-card__overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(19, 25, 29, 0.08) 20%, rgba(12, 16, 18, 0.82) 100%);
-  }
-
-  .testimonial-card--image .testimonial-avatar,
-  .testimonial-card--image blockquote,
-  .testimonial-card--image footer {
-    position: relative;
-    z-index: 2;
-  }
-
-  .testimonial-avatar--photo {
-    display: none;
-  }
-
-  .testimonial-card--image blockquote {
-    align-self: end;
-    color: #ffffff;
-  }
-
-  .testimonial-card--image footer {
-    margin-top: 1rem;
-    color: #ffffff;
-  }
-
-  .testimonial-progress {
-    display: none;
+    color: var(--color-ink-subtle);
+    font-size: var(--text-xs);
+    font-weight: 600;
   }
 
   .service-cta {
@@ -611,32 +510,11 @@ const dummyTestimonials = [
   @media (min-width: 760px) {
     .testimonial-layout {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
     }
 
     .testimonial-card {
-      min-height: clamp(300px, 29vw, 330px);
-    }
-
-    .testimonial-progress {
-      position: absolute;
-      right: -1.25rem;
-      top: 50%;
-      display: grid;
-      gap: 0.25rem;
-      transform: translateY(-50%);
-    }
-
-    .testimonial-progress span {
-      width: 3px;
-      height: 9px;
-      border-radius: 999px;
-      background: #bfc1c4;
-    }
-
-    .testimonial-progress__active {
-      height: 18px !important;
-      background: #7a7d80 !important;
+      min-height: clamp(230px, 24vw, 290px);
     }
   }
+
 </style>

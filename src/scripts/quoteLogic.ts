@@ -11,14 +11,11 @@ export type QuoteSizeOption =
   | 'Need help measuring';
 
 export interface IndividualQuoteInput {
-  itemType: string;
-  otherItemDetail?: string;
   sizeOption: QuoteSizeOption;
   customWidth?: number | string;
   customHeight?: number | string;
   unit?: 'cm' | 'inches';
   quantity: number | string;
-  service: string;
   frameDesign?: string;
   preferences?: string;
   town: string;
@@ -68,10 +65,6 @@ export function validateIndividualQuote(
   const errors: Record<string, string> = {};
   const isSn = locale === 'sn';
 
-  if (!input.itemType?.trim()) {
-    errors.itemType = isSn ? 'Sarudza rudzi rwechinhu.' : 'Please select what you would like framed.';
-  }
-
   if (input.sizeOption === 'Custom') {
     const w = validatePositiveNumber(input.customWidth);
     const h = validatePositiveNumber(input.customHeight);
@@ -97,10 +90,6 @@ export function validateIndividualQuote(
       : 'Enter a whole number quantity of 1 or more.';
   }
 
-  if (!input.service?.trim()) {
-    errors.service = isSn ? 'Sarudza basa raunoda.' : 'Please select a service.';
-  }
-
   if (!input.town?.trim()) {
     errors.town = isSn ? 'Isa guta kana nzvimbo yako.' : 'Please enter your town or city.';
   }
@@ -119,11 +108,6 @@ export function formatIndividualQuoteMessage(
   input: IndividualQuoteInput,
   locale: Locale = 'en',
 ): string {
-  const itemDisplay =
-    input.itemType === 'Other' && input.otherItemDetail?.trim()
-      ? `Other (${input.otherItemDetail.trim()})`
-      : input.itemType;
-
   let sizeDisplay: string = input.sizeOption;
   if (input.sizeOption === 'Custom') {
     const w = validatePositiveNumber(input.customWidth);
@@ -145,10 +129,8 @@ export function formatIndividualQuoteMessage(
       ? 'Ndinoda kukumbira mutengo wekufurema:'
       : 'I would like to request a quotation.',
     '',
-    `Item: ${itemDisplay}`,
     `Frame size: ${sizeDisplay}`,
     `Quantity: ${input.quantity}`,
-    `Service: ${input.service}`,
   ];
 
   if (input.frameDesign?.trim()) {

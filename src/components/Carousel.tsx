@@ -153,13 +153,13 @@ const rate = (speed: number) => 1.6 - (speed / 100) * 1.2;
 /* SHOTS was Bencho's own pictures, which is not licensed
    to travel. Point this at yours. */
 const SHOTS: { name: string; src: string }[] = [
-  { name: "portrait", src: "/images/framing-inspiration-held-print.webp" },
-  { name: "artwork", src: "/images/framing-inspiration-prints.webp" },
-  { name: "gallery", src: "/images/framing-inspiration-gallery.webp" },
-  { name: "certificate", src: "/images/framing-inspiration-certificates.webp" },
-  { name: "keepsake", src: "/images/framing-inspiration-collectibles.webp" },
-  { name: "interior", src: "/images/framing-inspiration-monochrome-room.png" },
-  { name: "studio", src: "/images/frameworkz-hero-living-room.png" },
+  { name: "portrait", src: "/images/framing-inspiration-held-print-optimized.webp" },
+  { name: "artwork", src: "/images/framing-inspiration-prints-optimized.webp" },
+  { name: "gallery", src: "/images/framing-inspiration-gallery-optimized.webp" },
+  { name: "certificate", src: "/images/framing-inspiration-certificates-optimized.webp" },
+  { name: "keepsake", src: "/images/framing-inspiration-collectibles-optimized.webp" },
+  { name: "interior", src: "/images/framing-inspiration-monochrome-room-optimized.webp" },
+  { name: "studio", src: "/images/frameworkz-hero-living-room-optimized.webp" },
 ];
 
 /* ══ Carousel ═════════════════════════════════════════════

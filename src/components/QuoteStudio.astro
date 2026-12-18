@@ -14,16 +14,6 @@ const t = getDict(locale);
 const isSn = locale === 'sn';
 const privacyUrl = getRoute('privacy', locale);
 
-const itemTypes = [
-  { value: 'Photograph', en: 'Photograph', sn: 'Mufananidzo (Photograph)' },
-  { value: 'Painting', en: 'Painting', sn: 'Pendi (Painting)' },
-  { value: 'Artwork', en: 'Artwork', sn: 'Basa reUnyanzvi (Artwork)' },
-  { value: 'Certificate', en: 'Certificate', sn: 'Chitupa (Certificate)' },
-  { value: 'Jersey', en: 'Sports Jersey', sn: 'Jesi reMutambo (Jersey)' },
-  { value: 'Memorabilia', en: 'Memorabilia', sn: 'Chinhu cheKuyeuka (Memorabilia)' },
-  { value: 'Other', en: 'Other', sn: 'Zvimwe (Other)' },
-];
-
 const sizeOptions = [
   { value: 'A4', en: 'A4 (21.0 × 29.7 cm)', sn: 'A4 (21.0 × 29.7 cm)' },
   { value: 'A3', en: 'A3 (29.7 × 42.0 cm)', sn: 'A3 (29.7 × 42.0 cm)' },
@@ -32,14 +22,6 @@ const sizeOptions = [
   { value: 'A0', en: 'A0 (84.1 × 118.9 cm)', sn: 'A0 (84.1 × 118.9 cm)' },
   { value: 'Custom', en: 'Custom dimensions', sn: 'Hukuru hwakasarudzika (Custom)' },
   { value: 'Need help measuring', en: 'I need help measuring', sn: 'Ndinoda rubatsiro pakuyera' },
-];
-
-const serviceOptions = [
-  { value: 'Custom framing', en: 'Custom framing', sn: 'Kufurema kutsva (Custom framing)' },
-  { value: 'Mounting', en: 'Mounting', sn: 'Kuisa mount (Mounting)' },
-  { value: 'Glass replacement', en: 'Glass replacement', sn: 'Kutsiva girazi (Glass replacement)' },
-  { value: 'Frame restoration', en: 'Frame restoration', sn: 'Kugadziridza furemu (Restoration)' },
-  { value: 'Other requirements', en: 'Other requirements', sn: 'Zvimwewo (Other)' },
 ];
 
 const fulfilmentOptions = [
@@ -70,45 +52,18 @@ const fulfilmentOptions = [
     <div class="quote-studio card" data-quote-studio data-locale={locale} data-wa-base={SITE_CONFIG.whatsapp.baseUrl}>
       <div class="progress-bar" aria-label="Quote Studio steps">
         <span class="progress-text" data-step-indicator>
-          {isSn ? 'Nhanho 1 pa 9' : 'Step 1 of 9'}
+          {isSn ? 'Nhanho 1 pa 6' : 'Step 1 of 6'}
         </span>
         <div class="progress-track">
-          <div class="progress-fill" data-progress-fill style="width: 11.1%"></div>
+          <div class="progress-fill" data-progress-fill style="width: 16.7%"></div>
         </div>
       </div>
 
       <form id="quote-studio-form" novalidate>
-        {/* Step 1: Item Type */}
+        {/* Step 1: Frame Size & Quantity */}
         <fieldset class="studio-step" data-step="1">
           <legend class="step-legend">
-            {isSn ? '1. Chii chaunoda kufurema?' : '1. What would you like framed?'}
-          </legend>
-          <div class="choice-grid">
-            {itemTypes.map((item, idx) => (
-              <label class="choice-card">
-                <input
-                  type="radio"
-                  name="itemType"
-                  value={item.value}
-                  checked={idx === 0}
-                />
-                <span>{isSn ? item.sn : item.en}</span>
-              </label>
-            ))}
-          </div>
-          <div class="field" id="other-item-wrap" hidden style="margin-top: 1rem;">
-            <label class="field__label" for="otherItemDetail">
-              {isSn ? 'Tsanangura chinhu chacho' : 'Please describe the item'}
-            </label>
-            <input class="input" type="text" id="otherItemDetail" name="otherItemDetail" placeholder={isSn ? 'Sokuti: Medal kana mirror' : 'e.g. Framed vinyl, tapestry, or medal'} />
-          </div>
-          <p class="field__error" data-error-for="itemType"></p>
-        </fieldset>
-
-        {/* Step 2: Frame Size */}
-        <fieldset class="studio-step" data-step="2" hidden>
-          <legend class="step-legend">
-            {isSn ? '2. Sarudza saizi yefuremu' : '2. Select the frame size'}
+            {isSn ? '1. Saizi yefuremu nehuwandu' : '1. Frame size and quantity'}
           </legend>
           <div class="choice-grid">
             {sizeOptions.map((sz, idx) => (
@@ -152,14 +107,8 @@ const fulfilmentOptions = [
               </div>
             </div>
           </div>
-        </fieldset>
 
-        {/* Step 3: Quantity */}
-        <fieldset class="studio-step" data-step="3" hidden>
-          <legend class="step-legend">
-            {isSn ? '3. Unoda mafuremu mangani?' : '3. How many frames do you require?'}
-          </legend>
-          <div class="field" style="max-width: 240px;">
+          <div class="field" style="max-width: 240px; margin-top: 1rem;">
             <label class="field__label" for="quantity">
               {isSn ? 'Huwandu (Quantity)' : 'Quantity'}
             </label>
@@ -173,31 +122,10 @@ const fulfilmentOptions = [
           </div>
         </fieldset>
 
-        {/* Step 4: Service Requirements */}
-        <fieldset class="studio-step" data-step="4" hidden>
+        {/* Step 2: Frame Preferences */}
+        <fieldset class="studio-step" data-step="2" hidden>
           <legend class="step-legend">
-            {isSn ? '4. Ndeipi sevhisi yaunoda?' : '4. Select the service required'}
-          </legend>
-          <div class="choice-grid">
-            {serviceOptions.map((srv, idx) => (
-              <label class="choice-card">
-                <input
-                  type="radio"
-                  name="service"
-                  value={srv.value}
-                  checked={idx === 0}
-                />
-                <span>{isSn ? srv.sn : srv.en}</span>
-              </label>
-            ))}
-          </div>
-          <p class="field__error" data-error-for="service"></p>
-        </fieldset>
-
-        {/* Step 5: Frame Preferences */}
-        <fieldset class="studio-step" data-step="5" hidden>
-          <legend class="step-legend">
-            {isSn ? '5. Gadzirisa chitarisiko chefuremu yako' : '5. Customize your frame preview'}
+            {isSn ? '2. Gadzirisa chitarisiko chefuremu yako' : '2. Customize your frame preview'}
           </legend>
           <FrameCustomizer locale={locale} />
           <div class="field">
@@ -222,10 +150,10 @@ const fulfilmentOptions = [
           </div>
         </fieldset>
 
-        {/* Step 6: Location */}
-        <fieldset class="studio-step" data-step="6" hidden>
+        {/* Step 3: Location */}
+        <fieldset class="studio-step" data-step="3" hidden>
           <legend class="step-legend">
-            {isSn ? '6. Unogara muguta ripi?' : '6. Your town or city'}
+            {isSn ? '3. Unogara muguta ripi?' : '3. Your town or city'}
           </legend>
           <div class="grid grid--2">
             <div class="field">
@@ -262,10 +190,10 @@ const fulfilmentOptions = [
           </div>
         </fieldset>
 
-        {/* Step 7: Fulfilment */}
-        <fieldset class="studio-step" data-step="7" hidden>
+        {/* Step 4: Fulfilment */}
+        <fieldset class="studio-step" data-step="4" hidden>
           <legend class="step-legend">
-            {isSn ? '7. Nzira yekutora kana kutumirwa' : '7. Fulfilment preference'}
+            {isSn ? '4. Nzira yekutora kana kutumirwa' : '4. Fulfilment preference'}
           </legend>
           <div class="choice-grid choice-grid--single">
             {fulfilmentOptions.map((opt, idx) => (
@@ -287,10 +215,10 @@ const fulfilmentOptions = [
           </p>
         </fieldset>
 
-        {/* Step 8: Additional Notes */}
-        <fieldset class="studio-step" data-step="8" hidden>
+        {/* Step 5: Additional Notes */}
+        <fieldset class="studio-step" data-step="5" hidden>
           <legend class="step-legend">
-            {isSn ? '8. Mamwe mashoko (optional)' : '8. Additional information (optional)'}
+            {isSn ? '5. Mamwe mashoko (optional)' : '5. Additional information (optional)'}
           </legend>
           <div class="field">
             <label class="field__label" for="notes">
@@ -307,10 +235,10 @@ const fulfilmentOptions = [
           </div>
         </fieldset>
 
-        {/* Step 9: Review & WhatsApp Handoff */}
-        <fieldset class="studio-step" data-step="9" hidden>
+        {/* Step 6: Review & WhatsApp Handoff */}
+        <fieldset class="studio-step" data-step="6" hidden>
           <legend class="step-legend">
-            {isSn ? '9. Tarisa chikumbiro chako & WhatsApp' : '9. Review & open WhatsApp'}
+            {isSn ? '6. Tarisa chikumbiro chako & WhatsApp' : '6. Review & open WhatsApp'}
           </legend>
 
           <div class="summary-box" id="quote-summary-preview"></div>
@@ -385,7 +313,6 @@ const fulfilmentOptions = [
     const nextBtn = document.getElementById('wizard-next') as HTMLButtonElement;
     const stepIndicator = form.parentElement?.querySelector<HTMLElement>('[data-step-indicator]');
     const progressFill = form.parentElement?.querySelector<HTMLElement>('[data-progress-fill]');
-    const otherWrap = document.getElementById('other-item-wrap');
     const customDimsWrap = document.getElementById('custom-dims-wrap');
     const townSelect = form.querySelector<HTMLSelectElement>('#town');
     const otherTownWrap = form.querySelector<HTMLElement>('#other-town-wrap');
@@ -418,31 +345,22 @@ const fulfilmentOptions = [
     townSelect?.addEventListener('change', syncTownSelection);
     syncTownSelection();
 
-    // Pre-fill from URL query parameters (?service=... or ?size=...)
+    // Keep service links to delivery and installation pointed at the right fulfilment choice.
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get('service');
-    if (serviceParam) {
-      const matchedItem = form.querySelector<HTMLInputElement>(`input[name="itemType"][value="${CSS.escape(serviceParam)}"]`);
-      if (matchedItem) matchedItem.checked = true;
-      const matchedService = form.querySelector<HTMLInputElement>(`input[name="service"][value="${CSS.escape(serviceParam)}"]`);
-      if (matchedService) matchedService.checked = true;
-      if (serviceParam === 'Delivery & Installation') {
-        const matchedFulfilment = form.querySelector<HTMLInputElement>('input[name="fulfilment"][value="Delivery and installation enquiry"]');
-        if (matchedFulfilment) matchedFulfilment.checked = true;
-      }
+    if (serviceParam === 'Delivery & Installation') {
+      const matchedFulfilment = form.querySelector<HTMLInputElement>('input[name="fulfilment"][value="Delivery and installation enquiry"]');
+      if (matchedFulfilment) matchedFulfilment.checked = true;
     }
 
     const readPayload = (): IndividualQuoteInput => {
       const data = new FormData(form);
       return {
-        itemType: String(data.get('itemType') || ''),
-        otherItemDetail: String(data.get('otherItemDetail') || ''),
         sizeOption: (String(data.get('sizeOption') || 'A4') as QuoteSizeOption),
         customWidth: String(data.get('customWidth') || ''),
         customHeight: String(data.get('customHeight') || ''),
         unit: (String(data.get('unit') || 'cm') as 'cm' | 'inches'),
         quantity: String(data.get('quantity') || '1'),
-        service: String(data.get('service') || 'Custom framing'),
         frameDesign: String(data.get('frameDesign') || ''),
         preferences: String(data.get('preferences') || ''),
         town:
@@ -456,9 +374,6 @@ const fulfilmentOptions = [
     };
 
     const syncConditionalFields = () => {
-      const itemVal = (form.querySelector('input[name="itemType"]:checked') as HTMLInputElement | null)?.value;
-      if (otherWrap) otherWrap.hidden = itemVal !== 'Other';
-
       const sizeVal = (form.querySelector('input[name="sizeOption"]:checked') as HTMLInputElement | null)?.value;
       if (customDimsWrap) customDimsWrap.hidden = sizeVal !== 'Custom';
     };
@@ -476,12 +391,9 @@ const fulfilmentOptions = [
       const result = validateIndividualQuote(payload, locale);
 
       const stepFieldMap: Record<number, string[]> = {
-        1: ['itemType'],
-        2: ['customWidth', 'customHeight', 'unit'],
-        3: ['quantity'],
-        4: ['service'],
-        6: ['town'],
-        7: ['fulfilment'],
+        1: ['customWidth', 'customHeight', 'unit', 'quantity'],
+        3: ['town'],
+        4: ['fulfilment'],
       };
 
       const relevant = stepFieldMap[currentStep] || [];
@@ -514,10 +426,8 @@ const fulfilmentOptions = [
 
         summaryBox.innerHTML = '';
         const rows = [
-          [locale === 'sn' ? 'Chinhu' : 'Item', payload.itemType === 'Other' && payload.otherItemDetail ? `Other (${payload.otherItemDetail})` : payload.itemType],
           [locale === 'sn' ? 'Saizi' : 'Size', sizeLabel],
           [locale === 'sn' ? 'Huwandu' : 'Quantity', String(payload.quantity)],
-          [locale === 'sn' ? 'Basa' : 'Service', payload.service],
           ...(payload.frameDesign ? [[locale === 'sn' ? 'Chitarisiko chefuremu' : 'Frame preview', payload.frameDesign]] : []),
           [locale === 'sn' ? 'Nzvimbo' : 'Location', payload.province ? `${payload.town}, ${payload.province}` : payload.town],
           [locale === 'sn' ? 'Kutora/Kutumira' : 'Fulfilment', payload.fulfilment],
@@ -728,5 +638,9 @@ const fulfilmentOptions = [
     margin-top: 1.75rem;
     padding-top: 1.25rem;
     border-top: var(--border-subtle);
+  }
+
+  .wizard-nav > button[hidden] {
+    display: none;
   }
 </style>

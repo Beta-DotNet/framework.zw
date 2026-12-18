@@ -15,11 +15,11 @@ const isSn = locale === 'sn';
 const publishedProjects = GALLERY_PROJECTS.filter((p) => p.published && p.permissionConfirmed);
 const availableCategories = new Set(publishedProjects.map((p) => p.category));
 const frameSizes = [
-  { size: 'A4', dimensions: '21 × 29.7 cm', sampleHeight: 65, image: '/images/framing-inspiration-certificates.webp' },
-  { size: 'A3', dimensions: '29.7 × 42 cm', sampleHeight: 92, image: '/images/framing-inspiration-prints.webp' },
-  { size: 'A2', dimensions: '42 × 59.4 cm', sampleHeight: 130, image: '/images/framing-inspiration-held-print.webp' },
-  { size: 'A1', dimensions: '59.4 × 84.1 cm', sampleHeight: 184, image: '/images/framing-inspiration-gallery.webp' },
-  { size: 'A0', dimensions: '84.1 × 118.9 cm', sampleHeight: 260, image: '/images/framing-inspiration-collectibles.webp' },
+  { size: 'A4', dimensions: '21 × 29.7 cm', sampleHeight: 65, image: '/images/framing-inspiration-certificates-optimized.webp' },
+  { size: 'A3', dimensions: '29.7 × 42 cm', sampleHeight: 92, image: '/images/framing-inspiration-prints-optimized.webp' },
+  { size: 'A2', dimensions: '42 × 59.4 cm', sampleHeight: 130, image: '/images/framing-inspiration-held-print-optimized.webp' },
+  { size: 'A1', dimensions: '59.4 × 84.1 cm', sampleHeight: 184, image: '/images/framing-inspiration-gallery-optimized.webp' },
+  { size: 'A0', dimensions: '84.1 × 118.9 cm', sampleHeight: 260, image: '/images/framing-inspiration-collectibles-optimized.webp' },
 ];
 
 const filterEntries = Object.entries(t.gallery.filters).filter(([key]) => {
